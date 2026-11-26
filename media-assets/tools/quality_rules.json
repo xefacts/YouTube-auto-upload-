@@ -1,0 +1,42 @@
+{
+  "images": {
+    "extensions": [".png", ".jpg", ".jpeg", ".webp"],
+    "min_width": 1920,
+    "min_height": 1080,
+    "recommended_width": 3840,
+    "recommended_height": 2160
+  },
+  "alpha_overlays": {
+    "extensions": [".png"],
+    "min_width": 1920,
+    "min_height": 1080,
+    "require_alpha": true
+  },
+  "green_screen": {
+    "extensions": [".mp4", ".mov", ".mkv", ".webm"],
+    "min_width": 1920,
+    "min_height": 1080,
+    "min_fps": 30,
+    "green_tolerance": 60,
+    "min_green_corner_ratio": 0.95
+  },
+  "video": {
+    "extensions": [".mp4", ".mov", ".mkv", ".webm"],
+    "min_width": 1920,
+    "min_height": 1080,
+    "min_fps": 24
+  },
+  "audio": {
+    "extensions": [".wav", ".mp3", ".flac"],
+    "min_sample_rate": 44100
+  },
+  "lut": {
+    "extensions": [".cube"],
+    "min_lut_size": 16
+  },
+  "github": {
+    "hard_file_limit_mb": 100,
+    "warn_file_mb": 50,
+    "lfs_recommended_mb": 10
+  }
+}

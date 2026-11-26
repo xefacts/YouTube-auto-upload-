@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 .venv/
+.venv-assets/
 venv/
 work/
 client_secret.json
@@ -8,6 +9,12 @@ youtube_token.json
 *.mp4
 *.mov
 *.mkv
+# HQ Media Assets library is the exception: its media files ARE the project
+# (tracked via Git LFS, see media-assets/.gitattributes)
+!media-assets/**/*.mp4
+!media-assets/**/*.mov
+!media-assets/**/*.mkv
+!media-assets/**/*.webm
 .env
 .DS_Store
 

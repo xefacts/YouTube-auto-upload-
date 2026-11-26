@@ -1,0 +1,191 @@
+{
+  "generated_by": "tools/build_catalog.py",
+  "count": 13,
+  "assets": [
+    {
+      "file": "assets/green-screen/green-screen-lower-banner.mp4",
+      "category": "green-screen",
+      "type": "mp4",
+      "size_mb": 0.018,
+      "grade": "Full HD",
+      "md5": "4a2b06e078",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "frames": 120,
+      "duration_s": 4.0,
+      "green_corner_ratio": 1.0,
+      "corner_bgr": [
+        1,
+        255,
+        0
+      ],
+      "preview": "previews/green-screen-green-screen-lower-banner.jpg"
+    },
+    {
+      "file": "assets/green-screen/green-screen-play-pop.mp4",
+      "category": "green-screen",
+      "type": "mp4",
+      "size_mb": 0.085,
+      "grade": "Full HD",
+      "md5": "2208f6508e",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "frames": 120,
+      "duration_s": 4.0,
+      "green_corner_ratio": 1.0,
+      "corner_bgr": [
+        1,
+        255,
+        0
+      ],
+      "preview": "previews/green-screen-green-screen-play-pop.jpg"
+    },
+    {
+      "file": "assets/images/4k-backgrounds/finance-growth-chart-4k.jpg",
+      "category": "4k-backgrounds",
+      "type": "jpg",
+      "size_mb": 0.446,
+      "grade": "4K UHD",
+      "md5": "85d0481fb3",
+      "width": 3840,
+      "height": 2160,
+      "mode": "RGB",
+      "has_alpha": false,
+      "preview": "previews/4k-backgrounds-finance-growth-chart-4k.jpg"
+    },
+    {
+      "file": "assets/images/4k-backgrounds/studio-blue-gradient-4k.png",
+      "category": "4k-backgrounds",
+      "type": "png",
+      "size_mb": 9.32,
+      "grade": "4K UHD",
+      "md5": "c398daf645",
+      "width": 3840,
+      "height": 2160,
+      "mode": "RGB",
+      "has_alpha": false,
+      "preview": "previews/4k-backgrounds-studio-blue-gradient-4k.jpg"
+    },
+    {
+      "file": "assets/images/overlays-alpha/lower-third-finance.png",
+      "category": "overlays-alpha",
+      "type": "png",
+      "size_mb": 0.009,
+      "grade": "Full HD",
+      "md5": "c9e961bece",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "preview": "previews/overlays-alpha-lower-third-finance.jpg"
+    },
+    {
+      "file": "assets/images/thumbnails/thumbnail-red-alert-bg.jpg",
+      "category": "thumbnails",
+      "type": "jpg",
+      "size_mb": 0.124,
+      "grade": "QHD",
+      "md5": "e9f6d16f6c",
+      "width": 2560,
+      "height": 1440,
+      "mode": "RGB",
+      "has_alpha": false,
+      "preview": "previews/thumbnails-thumbnail-red-alert-bg.jpg"
+    },
+    {
+      "file": "assets/video-editing/lower-thirds/lower-third-finance.png",
+      "category": "lower-thirds",
+      "type": "png",
+      "size_mb": 0.009,
+      "grade": "Full HD",
+      "md5": "c9e961bece",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "preview": "previews/lower-thirds-lower-third-finance.jpg"
+    },
+    {
+      "file": "assets/video-editing/luts/teal-orange-cinematic.cube",
+      "category": "luts",
+      "type": "cube",
+      "size_mb": 0.885,
+      "grade": "-",
+      "md5": "83c23d246a",
+      "lut_size": 32,
+      "preview": null
+    },
+    {
+      "file": "assets/video-editing/overlays/arrow-pointer-red.png",
+      "category": "overlays",
+      "type": "png",
+      "size_mb": 0.011,
+      "grade": "Full HD",
+      "md5": "cc177ab16c",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "preview": "previews/overlays-arrow-pointer-red.jpg"
+    },
+    {
+      "file": "assets/video-editing/overlays/rounded-frame-white.png",
+      "category": "overlays",
+      "type": "png",
+      "size_mb": 0.012,
+      "grade": "Full HD",
+      "md5": "1b62afe7f3",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "preview": "previews/overlays-rounded-frame-white.jpg"
+    },
+    {
+      "file": "assets/video-editing/sfx/pop-ui.wav",
+      "category": "sfx",
+      "type": "wav",
+      "size_mb": 0.017,
+      "grade": "-",
+      "md5": "e8387aae30",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_s": 0.18,
+      "preview": null
+    },
+    {
+      "file": "assets/video-editing/sfx/whoosh-soft.wav",
+      "category": "sfx",
+      "type": "wav",
+      "size_mb": 0.048,
+      "grade": "-",
+      "md5": "63c258d120",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_s": 0.5,
+      "preview": null
+    },
+    {
+      "file": "assets/video-editing/transitions/wipe-luma-matte.mp4",
+      "category": "transitions",
+      "type": "mp4",
+      "size_mb": 0.006,
+      "grade": "Full HD",
+      "md5": "d54c245e3c",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "frames": 30,
+      "duration_s": 1.0,
+      "green_corner_ratio": 0.0,
+      "corner_bgr": [
+        0,
+        0,
+        0
+      ],
+      "preview": "previews/transitions-wipe-luma-matte.jpg"
+    }
+  ]
+}

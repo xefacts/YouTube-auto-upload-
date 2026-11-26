@@ -174,3 +174,11 @@ python main.py --validate-credentials
 python main.py --doctor
 DRY_RUN=true python main.py
 ```
+
+## HQ Media Assets Library
+
+High-quality images, green screens aur video-editing assets ke liye ek
+organized, quality-checked library isi repo mein hai: **[media-assets/](media-assets/)**
+(4K backgrounds, alpha overlays, 1080p green screens, transitions, LUTs, SFX —
+Git LFS + automatic quality gate + auto catalog). Shuru karne ke liye
+`media-assets/README.md` parhein.

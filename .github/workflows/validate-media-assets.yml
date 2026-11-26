@@ -1,0 +1,36 @@
+name: Validate HQ Media Assets
+
+# Jab bhi media-assets/ mein kuch push ho, har asset quality gate se guzre.
+# Low-quality (chhoti resolution, ganda green screen, oversized) file par
+# check fail ho jata hai taake library hamesha high-quality rahe.
+"on":
+  push:
+    paths: ["media-assets/**"]
+  pull_request:
+    paths: ["media-assets/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install probing deps
+        run: pip install Pillow numpy opencv-python-headless
+      - name: Quality gate (images / green screens / video / audio / LUTs)
+        working-directory: media-assets
+        run: python tools/check_quality.py
+      - name: Catalog up-to-date hai?
+        working-directory: media-assets
+        run: |
+          python tools/build_catalog.py
+          git diff --exit-code -- catalog.json CATALOG.md previews \
+            || (echo "::warning::Catalog purana hai — tools/build_catalog.py chala kar commit karein" && exit 0)
