@@ -1,6 +1,21 @@
 # Asset Catalog (auto-generated — haath se edit na karein)
 
-Total assets: **13**
+Total assets: **35**
+
+## 3d-models
+
+| Preview | File | Type | Quality | Resolution | Size |
+| --- | --- | --- | --- | --- | --- |
+| - | `assets/3d-models/arrow-3d.glb` | glb | - | - | 0.004 MB |
+| - | `assets/3d-models/arrow-3d.obj` | obj | - | - | 0.007 MB |
+| - | `assets/3d-models/coin.glb` | glb | - | - | 0.005 MB |
+| - | `assets/3d-models/coin.obj` | obj | - | - | 0.009 MB |
+| - | `assets/3d-models/crate.glb` | glb | - | - | 0.001 MB |
+| - | `assets/3d-models/crate.obj` | obj | - | - | 0.001 MB |
+| - | `assets/3d-models/play-plaque.glb` | glb | - | - | 0.002 MB |
+| - | `assets/3d-models/play-plaque.obj` | obj | - | - | 0.001 MB |
+| - | `assets/3d-models/podium.glb` | glb | - | - | 0.005 MB |
+| - | `assets/3d-models/podium.obj` | obj | - | - | 0.009 MB |
 
 ## 4k-backgrounds
 
@@ -47,6 +62,23 @@ Total assets: **13**
 | --- | --- | --- | --- | --- | --- |
 | - | `assets/video-editing/sfx/pop-ui.wav` | wav | - | - | 0.017 MB |
 | - | `assets/video-editing/sfx/whoosh-soft.wav` | wav | - | - | 0.048 MB |
+
+## textures
+
+| Preview | File | Type | Quality | Resolution | Size |
+| --- | --- | --- | --- | --- | --- |
+| ![](previews/textures-brick-wall.jpg) | `assets/textures/brick-wall.jpg` | jpg | Full HD | 2048x2048 | 0.394 MB |
+| ![](previews/textures-brick-wall_normal.jpg) | `assets/textures/brick-wall_normal.png` | png | Full HD | 2048x2048 | 0.081 MB |
+| ![](previews/textures-brushed-metal.jpg) | `assets/textures/brushed-metal.jpg` | jpg | Full HD | 2048x2048 | 0.319 MB |
+| ![](previews/textures-brushed-metal_normal.jpg) | `assets/textures/brushed-metal_normal.png` | png | Full HD | 2048x2048 | 0.019 MB |
+| ![](previews/textures-carbon-fiber.jpg) | `assets/textures/carbon-fiber.jpg` | jpg | Full HD | 2048x2048 | 0.557 MB |
+| ![](previews/textures-carbon-fiber_normal.jpg) | `assets/textures/carbon-fiber_normal.png` | png | Full HD | 2048x2048 | 0.131 MB |
+| ![](previews/textures-grunge-dark.jpg) | `assets/textures/grunge-dark.jpg` | jpg | Full HD | 2048x2048 | 0.248 MB |
+| ![](previews/textures-grunge-dark_normal.jpg) | `assets/textures/grunge-dark_normal.png` | png | Full HD | 2048x2048 | 0.791 MB |
+| ![](previews/textures-marble-white.jpg) | `assets/textures/marble-white.jpg` | jpg | Full HD | 2048x2048 | 0.407 MB |
+| ![](previews/textures-marble-white_normal.jpg) | `assets/textures/marble-white_normal.png` | png | Full HD | 2048x2048 | 1.561 MB |
+| ![](previews/textures-wood-planks.jpg) | `assets/textures/wood-planks.jpg` | jpg | Full HD | 2048x2048 | 0.419 MB |
+| ![](previews/textures-wood-planks_normal.jpg) | `assets/textures/wood-planks_normal.png` | png | Full HD | 2048x2048 | 0.404 MB |
 
 ## thumbnails
 

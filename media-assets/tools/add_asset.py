@@ -28,6 +28,8 @@ CATEGORY_DIRS = {
     "music": "video-editing/music",
     "fonts": "video-editing/fonts",
     "icons": "video-editing/icons",
+    "textures": "textures",
+    "3d-models": "3d-models",
 }
 
 

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "note": "Machine-readable skill manifest. Har skill us app/topic ka standard workflow define karti hai jiske mutabiq is repo ke tools aur editors kaam karte hain. SKILL.md insaan + AI dono ke liye hai.",
+  "skills": [
+    {"id": "davinci-resolve", "file": "davinci-resolve/SKILL.md", "app": "DaVinci Resolve", "kind": "desktop-app", "runs_on": "user-machine", "automation": "Python/Fusion scripting (Studio)", "integration": "integrations/davinci-resolve/import_media_assets.py"},
+    {"id": "blender", "file": "blender/SKILL.md", "app": "Blender", "kind": "desktop-app", "runs_on": "user-machine (headless possible)", "automation": "bpy Python scripts", "integration": "integrations/blender/"},
+    {"id": "capcut", "file": "capcut/SKILL.md", "app": "CapCut / JianYing", "kind": "desktop/mobile-app", "runs_on": "user-machine", "automation": "draft generation via pyJianYingDraft (vendored)", "integration": "integrations/capcut/make_draft.py"},
+    {"id": "premiere-pro", "file": "premiere-pro/SKILL.md", "app": "Adobe Premiere Pro", "kind": "desktop-app", "runs_on": "user-machine", "automation": "Pymiere (vendored) / ExtendScript", "integration": "integrations/premiere-pro/pymiere_build_timeline.py"},
+    {"id": "ffmpeg", "file": "ffmpeg/SKILL.md", "app": "FFmpeg", "kind": "cli", "runs_on": "server/CI — yahin automate hota hai", "automation": "shell scripts", "integration": "integrations/ffmpeg/"},
+    {"id": "textures-pbr", "file": "textures-pbr/SKILL.md", "app": "Textures (PBR)", "kind": "asset-craft", "runs_on": "generator: server; use: Blender/editors", "automation": "tools/generate_textures.py", "integration": "media-assets/assets/textures/"},
+    {"id": "3d-models", "file": "3d-models/SKILL.md", "app": "3D Models (OBJ/GLB)", "kind": "asset-craft", "runs_on": "generator: server; use: Blender/editors", "automation": "tools/generate_models.py", "integration": "media-assets/assets/3d-models/"},
+    {"id": "green-screen-chroma", "file": "green-screen-chroma/SKILL.md", "app": "Green Screen / Chroma Key", "kind": "technique", "runs_on": "all editors + ffmpeg", "automation": "media-assets quality gate (green corner check)", "integration": "media-assets/assets/green-screen/"},
+    {"id": "luts-color", "file": "luts-color/SKILL.md", "app": "LUTs & Color", "kind": "technique", "runs_on": "all editors + ffmpeg lut3d", "automation": "media-assets LUT check (size >= 16)", "integration": "media-assets/assets/video-editing/luts/"},
+    {"id": "youtube-editing-workflow", "file": "youtube-editing-workflow/SKILL.md", "app": "YouTube End-to-End", "kind": "workflow", "runs_on": "repo pipeline (main.py)", "automation": "GitHub Actions uploader", "integration": "media-assets/ + main.py"}
+  ]
+}

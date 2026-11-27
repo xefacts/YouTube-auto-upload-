@@ -19,6 +19,8 @@ media-assets/
 │   │   ├── 4k-backgrounds/     # 3840×2160 backgrounds (PNG/JPG)
 │   │   ├── thumbnails/         # 1920×1080+ thumbnail art
 │   │   └── overlays-alpha/     # transparent PNG overlays
+├── textures/                   # seamless PBR textures 2048² (albedo + normal) — git-train se generated
+├── 3d-models/                  # OBJ/GLB props (crate, coin, arrow, play plaque, podium)
 │   ├── green-screen/           # 1080p/4K chroma-key videos (pure green)
 │   └── video-editing/
 │       ├── overlays/           # alpha overlays, frames, arrows

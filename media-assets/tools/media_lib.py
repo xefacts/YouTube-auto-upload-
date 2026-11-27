@@ -28,10 +28,13 @@ CATEGORY_RULES = {
     "luts": "lut",
     "fonts": "passthrough",
     "icons": "passthrough",
+    "textures": "images",
+    "3d-models": "model",
 }
 
 MEDIA_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".mp4", ".mov", ".mkv",
-              ".webm", ".wav", ".mp3", ".flac", ".cube", ".svg"}
+              ".webm", ".wav", ".mp3", ".flac", ".cube", ".svg",
+              ".obj", ".glb"}
 
 
 def category_of(path: Path) -> str:
@@ -92,6 +95,18 @@ def probe_audio(path: Path) -> dict:
     return {"sample_rate": None}  # mp3/flac: extension-level check only
 
 
+def probe_model(path: Path) -> dict:
+    if path.suffix.lower() == ".obj":
+        verts = faces = 0
+        for line in path.read_bytes().splitlines():
+            if line.startswith(b"v "):
+                verts += 1
+            elif line.startswith(b"f "):
+                faces += 1
+        return {"vertices": verts, "faces": faces, "format": "obj"}
+    return {"format": path.suffix.lower().lstrip(".")}  # glb: binary, size-only
+
+
 def probe_lut(path: Path) -> dict:
     size = 0
     for line in path.read_text(errors="ignore").splitlines():
@@ -110,6 +125,8 @@ def probe(path: Path) -> dict:
         return probe_audio(path)
     if ext == ".cube":
         return probe_lut(path)
+    if ext in (".obj", ".glb"):
+        return probe_model(path)
     return {}
 
 
@@ -145,6 +162,8 @@ def validate(path: Path) -> list[str]:
         family = "audio"
     elif ext == ".cube":
         family = "lut"
+    elif ext in (".obj", ".glb"):
+        family = "model"
 
     if size_mb > hard:
         problems.append(f"file {size_mb:.1f} MB > GitHub {hard} MB hard limit "
@@ -184,6 +203,12 @@ def validate(path: Path) -> list[str]:
     elif family == "lut":
         if info.get("lut_size", 0) < RULES["lut"]["min_lut_size"]:
             problems.append(f"LUT size {info.get('lut_size', 0)} < {RULES['lut']['min_lut_size']}")
+
+    elif family == "model":
+        if info.get("format") == "obj" and info.get("vertices", 0) < 8:
+            problems.append(f"OBJ mein sirf {info.get('vertices', 0)} vertices — model khaali lagta hai")
+        if size_mb > 25:
+            problems.append(f"model {size_mb:.1f} MB > 25 MB — video props halke rakho (decimate karo)")
     return problems
 
 

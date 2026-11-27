@@ -182,3 +182,11 @@ organized, quality-checked library isi repo mein hai: **[media-assets/](media-as
 (4K backgrounds, alpha overlays, 1080p green screens, transitions, LUTs, SFX —
 Git LFS + automatic quality gate + auto catalog). Shuru karne ke liye
 `media-assets/README.md` parhein.
+
+## Git Train — Skills & App Integrations
+
+DaVinci Resolve, Blender, CapCut, Premiere aur FFmpeg ki skill files,
+GitHub repos ki live registry (77 repos), selected open-source clones aur
+har app ke ready integration scripts: **[git-train/](git-train/)**.
+Textures (seamless PBR) aur 3D models (OBJ/GLB) ab `media-assets/assets/`
+mein bhi hain — shuru karne ke liye `git-train/README.md` parhein.
