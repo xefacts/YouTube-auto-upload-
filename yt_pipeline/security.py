@@ -33,16 +33,35 @@ _SECRET_PATTERNS: tuple[re.Pattern[str], ...] = (
 )
 
 
-def _iter_strings(node: Any) -> Iterable[str]:
-    if isinstance(node, str):
-        if len(node) >= 10:
-            yield node
-    elif isinstance(node, dict):
-        for val in node.values():
-            yield from _iter_strings(val)
+SENSITIVE_JSON_KEYS: frozenset[str] = frozenset(
+    {
+        "private_key",
+        "private_key_id",
+        "client_secret",
+        "refresh_token",
+        "access_token",
+        "token",
+        "api_key",
+        "apikey",
+        "secret",
+        "password",
+    }
+)
+
+
+def _iter_sensitive_json_strings(node: Any) -> Iterable[str]:
+    if isinstance(node, dict):
+        for key, val in node.items():
+            low = str(key).lower()
+            if isinstance(val, str) and len(val) >= 8 and (
+                low in SENSITIVE_JSON_KEYS or "secret" in low or "token" in low or "key" in low
+            ):
+                yield val
+            elif isinstance(val, (dict, list, tuple)):
+                yield from _iter_sensitive_json_strings(val)
     elif isinstance(node, (list, tuple)):
         for val in node:
-            yield from _iter_strings(val)
+            yield from _iter_sensitive_json_strings(val)
 
 
 def collect_known_secrets(
@@ -61,7 +80,7 @@ def collect_known_secrets(
             except (json.JSONDecodeError, TypeError):
                 parsed = None
             if parsed is not None:
-                values.update(_iter_strings(parsed))
+                values.update(_iter_sensitive_json_strings(parsed))
     for item in extra_secrets:
         if item and len(item) >= 8:
             values.add(item)

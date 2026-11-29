@@ -245,9 +245,9 @@ def run_doctor(config: PipelineConfig) -> int:
                 model=config.gemini_model,
                 api_base=config.gemini_api_base,
                 api_version=config.gemini_api_version,
-                max_model_attempts=min(2, config.max_gemini_model_attempts),
+                max_model_attempts=min(3, config.max_gemini_model_attempts),
                 quota_tracker=quota,
-                request_timeout=25,
+                request_timeout=30,
                 max_retries=1,
             )
             model = client.resolve_model()

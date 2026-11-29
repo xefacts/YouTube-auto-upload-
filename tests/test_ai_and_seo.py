@@ -272,3 +272,36 @@ def test_gemini_client_auto_discovers_model_and_embeds_text():
     vec = client.embed_text("compound interest basics")
     assert vec == [0.12346, 0.65432]
 
+
+def test_gemini_client_falls_back_to_next_model_on_read_timeout():
+    import requests
+
+    client = GeminiRestClient(
+        "test-key",
+        model="gemini-3.8-flash",
+        quota_tracker=QuotaTracker(max_gemini_calls=5),
+        max_retries=1,
+        request_timeout=10,
+    )
+    seen_urls: list[str] = []
+
+    class FakeOk:
+        status_code = 200
+
+        def json(self):
+            return {"candidates": [{"content": {"parts": [{"text": "OK"}]}}]}
+
+    def fake_req(method, url, json=None, timeout=None):
+        seen_urls.append(url)
+        if "gemini-3.8-flash:" in url:
+            raise requests.ReadTimeout("timed out")
+        return FakeOk()
+
+    client.session.request = fake_req  # type: ignore[method-assign]
+    out = client.generate_text([{"text": "hi"}], json_mode=False)
+    assert out == "OK"
+    assert len(seen_urls) == 2
+    assert "gemini-3.8-flash:" in seen_urls[0]
+    assert "gemini-3.7-flash:" in seen_urls[1]
+
+

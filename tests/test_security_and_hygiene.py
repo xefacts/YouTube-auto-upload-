@@ -148,3 +148,21 @@ def test_public_repo_static_hygiene_audit():
     gitignore = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
     for required_pattern in (".env", "*.mp4", "work/", "client_secret*.json", "youtube_token*.json"):
         assert required_pattern in gitignore, f".gitignore missing required rule: {required_pattern}"
+
+
+def test_redact_secrets_preserves_public_service_account_metadata():
+    """Public metadata like universe_domain='googleapis.com' must not scramble hostnames in logs."""
+    sa_blob = json.dumps(
+        {
+            "type": "service_account",
+            "universe_domain": "googleapis.com",
+            "private_key": "-----BEGIN PRIVATE KEY-----\nTOPSECRETKEYDATA\n-----END PRIVATE KEY-----\n",
+            "private_key_id": "secretkeyid123456",
+            "client_email": "bot@proj.iam.gserviceaccount.com",
+        }
+    )
+    msg = "Timeout connecting to generativelanguage.googleapis.com with key secretkeyid123456"
+    redacted = redact_secrets(msg, env={"GOOGLE_SERVICE_ACCOUNT_JSON": sa_blob})
+    assert "generativelanguage.googleapis.com" in redacted
+    assert "secretkeyid123456" not in redacted
+

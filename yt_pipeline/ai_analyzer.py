@@ -344,6 +344,10 @@ class GeminiRestClient:
             if status == 429 or "quota" in msg.lower() or "RESOURCE_EXHAUSTED" in msg:
                 raise QuotaExhaustedError(f"Gemini quota exhausted ({status}): {msg}") from None
             raise GeminiAPIError(f"Gemini API error ({status}): {msg}") from None
+        except requests.RequestException as exc:
+            # Wrap network timeouts/connection resets as GeminiAPIError so generate_text()
+            # can cleanly fall back to the next healthy Gemini model.
+            raise GeminiAPIError(f"Gemini network error: {describe_error(exc)}") from None
 
     def list_models(self) -> list[str]:
         url = f"{self.api_base}/{self.api_version}/models"
