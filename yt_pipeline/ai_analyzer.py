@@ -282,6 +282,8 @@ class GeminiRestClient:
         api_version: str = "v1beta",
         max_model_attempts: int = 3,
         quota_tracker: QuotaTracker | None = None,
+        request_timeout: int = 180,
+        max_retries: int = 4,
     ) -> None:
         if not api_key.strip():
             raise ValueError("GEMINI_API_KEY is required for live Gemini analysis.")
@@ -292,6 +294,8 @@ class GeminiRestClient:
         self.api_version = api_version.strip("/")
         self.max_model_attempts = max(1, max_model_attempts)
         self.quota_tracker = quota_tracker or QuotaTracker()
+        self.request_timeout = max(5, int(request_timeout))
+        self.max_retries = max(1, int(max_retries))
         self.session = requests.Session()
         self.session.headers.update(
             {"x-goog-api-key": self.api_key, "Content-Type": "application/json"}
@@ -317,10 +321,12 @@ class GeminiRestClient:
         *,
         payload: dict[str, Any] | None = None,
         label: str,
-        timeout: int = 180,
+        timeout: int | None = None,
     ) -> dict[str, Any]:
+        eff_timeout = self.request_timeout if timeout is None else min(timeout, self.request_timeout)
+
         def _call() -> dict[str, Any]:
-            resp = self.session.request(method, url, json=payload, timeout=timeout)
+            resp = self.session.request(method, url, json=payload, timeout=eff_timeout)
             if resp.status_code >= 400:
                 raise requests.HTTPError(
                     f"HTTP {resp.status_code}: {self._extract_error_message(resp)}",
@@ -329,7 +335,9 @@ class GeminiRestClient:
             return resp.json()
 
         try:
-            return retry_with_backoff(_call, label=label, max_attempts=4, base_delay=2.0)
+            return retry_with_backoff(
+                _call, label=label, max_attempts=self.max_retries, base_delay=2.0
+            )
         except requests.HTTPError as exc:
             status = exc.response.status_code if exc.response is not None else 0
             msg = self._extract_error_message(exc.response)

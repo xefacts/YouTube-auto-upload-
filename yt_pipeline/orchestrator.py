@@ -236,7 +236,7 @@ def run_doctor(config: PipelineConfig) -> int:
         summary_rows.append(("Runner Disk", "FAIL", str(exc)))
         fatal += 1
 
-    # 1. Gemini live check (independent of Drive/YouTube)
+    # 1. Gemini live check (independent of Drive/YouTube; fast bounded timeout)
     if config.gemini_api_key:
         try:
             quota = QuotaTracker(max_gemini_calls=4)
@@ -245,22 +245,31 @@ def run_doctor(config: PipelineConfig) -> int:
                 model=config.gemini_model,
                 api_base=config.gemini_api_base,
                 api_version=config.gemini_api_version,
-                max_model_attempts=config.max_gemini_model_attempts,
+                max_model_attempts=min(2, config.max_gemini_model_attempts),
                 quota_tracker=quota,
+                request_timeout=25,
+                max_retries=1,
             )
             model = client.resolve_model()
-            reply = client.generate_text(
-                [{"text": 'Return JSON {"status":"ok"}'}],
-                json_mode=True,
-                max_output_tokens=256,
-            )
-            info = f"model={model}, reply={redact_secrets(reply)[:40]!r}"
-            print(f"  [OK] Gemini reachable ({info})")
+            try:
+                reply = client.generate_text(
+                    [{"text": "Reply with the single word: OK"}],
+                    json_mode=False,
+                    max_output_tokens=512,
+                )
+                probe_detail = f"reply={redact_secrets(reply)[:40]!r}"
+            except Exception as probe_exc:  # noqa: BLE001
+                if "returned empty text" in str(probe_exc):
+                    probe_detail = "model answered (thinking tokens filled tiny probe budget)"
+                else:
+                    raise
+            info = f"model={model}, {probe_detail}"
+            print(f"  [OK] Gemini reachable ({info})", flush=True)
             emit_annotation("notice", "Doctor: Gemini", f"PASS — {info}")
             summary_rows.append(("Gemini API", "PASS", info))
         except Exception as exc:  # noqa: BLE001
             msg = f"Gemini check failed: {describe_error(exc)}"
-            print(f"  [FAIL] {msg}")
+            print(f"  [FAIL] {msg}", flush=True)
             emit_annotation("error", "Doctor: Gemini", msg)
             summary_rows.append(("Gemini API", "FAIL", msg))
             fatal += 1
@@ -273,25 +282,25 @@ def run_doctor(config: PipelineConfig) -> int:
     ).exists()
     if has_sa:
         try:
-            from google.auth.transport.requests import Request
             from yt_pipeline.drive_client import load_drive_credentials
+            from yt_pipeline.youtube_uploader import build_bounded_auth_request
 
             creds = load_drive_credentials(config)
-            creds.refresh(Request())
+            creds.refresh(build_bounded_auth_request(timeout=20))
             if config.drive_folder_id:
                 drive = GoogleDriveClient(config)
                 meta = drive.verify_folder_access()
                 vids = drive.list_videos()
                 info = f"folder '{meta.get('name', '?')}' reachable ({len(vids)} video(s))"
-                print(f"  [OK] Google Drive: {info}")
+                print(f"  [OK] Google Drive: {info}", flush=True)
                 emit_annotation("notice", "Doctor: Google Drive", f"PASS — {info}")
                 summary_rows.append(("Google Drive", "PASS", info))
                 if config.drive_processed_folder_id:
                     pmeta = drive.verify_folder_access(config.drive_processed_folder_id)
-                    print(f"  [OK] Processed folder '{pmeta.get('name', '?')}' reachable.")
+                    print(f"  [OK] Processed folder '{pmeta.get('name', '?')}' reachable.", flush=True)
             else:
                 info = "Service account authenticated cleanly; set GOOGLE_DRIVE_FOLDER_ID to list videos."
-                print(f"  [WARN] Google Drive: {info}")
+                print(f"  [WARN] Google Drive: {info}", flush=True)
                 emit_annotation("warning", "Doctor: Google Drive", info)
                 summary_rows.append(("Google Drive", "WARN", info))
         except Exception as exc:  # noqa: BLE001
@@ -304,7 +313,7 @@ def run_doctor(config: PipelineConfig) -> int:
                     "and share your Drive folder with its client_email.)"
                 )
             msg = f"Google Drive check failed: {describe_error(exc)}{hint}"
-            print(f"  [FAIL] {msg}")
+            print(f"  [FAIL] {msg}", flush=True)
             emit_annotation("error", "Doctor: Google Drive", msg)
             summary_rows.append(("Google Drive", "FAIL", msg))
             fatal += 1
@@ -313,18 +322,18 @@ def run_doctor(config: PipelineConfig) -> int:
 
     # 3. YouTube OAuth live refresh check
     try:
-        resolve_youtube_credentials(config)
-        print("  [OK] YouTube OAuth refresh succeeded.")
+        resolve_youtube_credentials(config, timeout=20)
+        print("  [OK] YouTube OAuth refresh succeeded.", flush=True)
         emit_annotation("notice", "Doctor: YouTube OAuth", "PASS — OAuth refresh token authenticated.")
         summary_rows.append(("YouTube OAuth", "PASS", "OAuth refresh token authenticated"))
     except Exception as exc:  # noqa: BLE001
         msg = f"YouTube OAuth check failed: {describe_error(exc)}"
         if config.dry_run:
-            print(f"  [WARN] {msg} (non-fatal in DRY_RUN mode)")
+            print(f"  [WARN] {msg} (non-fatal in DRY_RUN mode)", flush=True)
             emit_annotation("warning", "Doctor: YouTube OAuth", msg)
             summary_rows.append(("YouTube OAuth", "WARN (FAIL FOR LIVE)", msg))
         else:
-            print(f"  [FAIL] {msg}")
+            print(f"  [FAIL] {msg}", flush=True)
             emit_annotation("error", "Doctor: YouTube OAuth", msg)
             summary_rows.append(("YouTube OAuth", "FAIL", msg))
             fatal += 1

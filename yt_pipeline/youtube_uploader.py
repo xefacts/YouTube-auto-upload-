@@ -98,7 +98,25 @@ def load_youtube_oauth_payload(config: PipelineConfig) -> dict[str, Any] | None:
     return None
 
 
-def resolve_youtube_credentials(config: PipelineConfig) -> UserCredentials:
+def build_bounded_auth_request(timeout: int = 25) -> Request:
+    """Return a google-auth Request whose HTTP calls always enforce a bounded timeout."""
+    base_req = Request()
+
+    class _BoundedRequest(Request):
+        def __call__(self, url, method="GET", body=None, headers=None, timeout=timeout, **kwargs):
+            return base_req(
+                url,
+                method=method,
+                body=body,
+                headers=headers,
+                timeout=timeout,
+                **kwargs,
+            )
+
+    return _BoundedRequest()
+
+
+def resolve_youtube_credentials(config: PipelineConfig, *, timeout: int = 25) -> UserCredentials:
     """Resolve and refresh YouTube OAuth 2.0 user credentials with clear error diagnosis."""
     payload = load_youtube_oauth_payload(config)
     usable, msg = diagnose_youtube_oauth_shape(
@@ -129,7 +147,12 @@ def resolve_youtube_credentials(config: PipelineConfig) -> UserCredentials:
         if not creds.refresh_token:
             raise RuntimeError("YouTube access token is expired and no refresh_token is configured.")
         try:
-            retry_with_backoff(lambda: creds.refresh(Request()), label="youtube oauth refresh")
+            auth_req = build_bounded_auth_request(timeout=timeout)
+            retry_with_backoff(
+                lambda: creds.refresh(auth_req),
+                label="youtube oauth refresh",
+                max_attempts=2,
+            )
         except Exception as exc:  # noqa: BLE001
             detail = describe_error(exc)
             hint = f" {INVALID_GRANT_GUIDE}" if "invalid_grant" in str(exc).lower() else ""

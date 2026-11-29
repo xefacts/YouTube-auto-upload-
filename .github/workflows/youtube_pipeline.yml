@@ -35,8 +35,8 @@ on:
     branches: ["arena/**"]
 
 concurrency:
-  group: youtube-auto-upload-pipeline
-  cancel-in-progress: false
+  group: youtube-auto-upload-pipeline-${{ github.ref_name }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 permissions:
   contents: write
@@ -189,7 +189,7 @@ jobs:
               python main.py --simulate
               ;;
             doctor)
-              DRY_RUN=true python main.py --doctor
+              PYTHONUNBUFFERED=1 DRY_RUN=true timeout 120 python main.py --doctor
               ;;
             dry_run)
               python main.py --dry-run
