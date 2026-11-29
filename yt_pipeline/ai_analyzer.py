@@ -40,6 +40,9 @@ from yt_pipeline.retry import (
 from yt_pipeline.security import redact_secrets
 
 DEFAULT_GEMINI_MODELS: tuple[str, ...] = (
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
+    "gemini-3.5-flash",
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
     "gemini-2.0-flash",
@@ -363,7 +366,12 @@ class GeminiRestClient:
 
     def _candidate_models(self) -> list[str]:
         primary = self.resolve_model()
-        ordered = [primary] + [m for m in DEFAULT_GEMINI_MODELS if m != primary]
+        if primary in DEFAULT_GEMINI_MODELS:
+            idx = DEFAULT_GEMINI_MODELS.index(primary)
+            # Fall back downward to lighter/older models first (never escalate on quota hit)
+            ordered = list(DEFAULT_GEMINI_MODELS[idx:]) + list(DEFAULT_GEMINI_MODELS[:idx])
+        else:
+            ordered = [primary] + list(DEFAULT_GEMINI_MODELS)
         return ordered[: self.max_model_attempts]
 
     def generate_text(

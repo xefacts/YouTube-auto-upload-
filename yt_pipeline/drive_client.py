@@ -83,6 +83,20 @@ def load_drive_credentials(config: PipelineConfig):
     )
 
 
+def _describe_drive_error(exc: Exception) -> RuntimeError | None:
+    """Return a mobile-friendly RuntimeError for known Google Service Account auth failures."""
+    text = str(exc).lower()
+    if "account not found" in text:
+        return RuntimeError(
+            "Google Drive Service Account authentication failed ('Invalid grant: account not found'). "
+            "The Service Account inside GOOGLE_SERVICE_ACCOUNT_JSON / GOOGLE_CREDENTIALS_JSON was "
+            "deleted or its Google Cloud project was removed. Create a new Service Account JSON key "
+            "in Google Cloud Console, update the GitHub Secret, and share your Drive folder with its "
+            "client_email (Editor). See docs/MOBILE_SETUP_CHECKLIST.md."
+        )
+    return None
+
+
 class GoogleDriveClient:
     """Watches a designated Google Drive folder and streams video files safely."""
 
@@ -99,16 +113,22 @@ class GoogleDriveClient:
 
     def verify_folder_access(self, folder_id: str | None = None) -> dict:
         target = folder_id or self.config.drive_folder_id
-        return retry_with_backoff(
-            lambda: self.service.files()
-            .get(
-                fileId=target,
-                fields="id, name, mimeType, capabilities(canListChildren, canAddChildren)",
-                supportsAllDrives=True,
+        try:
+            return retry_with_backoff(
+                lambda: self.service.files()
+                .get(
+                    fileId=target,
+                    fields="id, name, mimeType, capabilities(canListChildren, canAddChildren)",
+                    supportsAllDrives=True,
+                )
+                .execute(),
+                label=f"drive folder check ({target[:8]}...)",
             )
-            .execute(),
-            label=f"drive folder check ({target[:8]}...)",
-        )
+        except Exception as exc:  # noqa: BLE001
+            friendly = _describe_drive_error(exc)
+            if friendly is not None:
+                raise friendly from exc
+            raise
 
     def list_videos(self) -> list[DriveVideo]:
         query = (
@@ -119,23 +139,29 @@ class GoogleDriveClient:
         videos: list[DriveVideo] = []
         page_token: str | None = None
         while True:
-            resp = retry_with_backoff(
-                lambda tok=page_token: self.service.files()
-                .list(
-                    q=query,
-                    pageSize=100,
-                    orderBy="createdTime asc",
-                    fields=(
-                        "nextPageToken, "
-                        "files(id, name, mimeType, size, createdTime, modifiedTime, md5Checksum)"
-                    ),
-                    pageToken=tok,
-                    supportsAllDrives=True,
-                    includeItemsFromAllDrives=True,
+            try:
+                resp = retry_with_backoff(
+                    lambda tok=page_token: self.service.files()
+                    .list(
+                        q=query,
+                        pageSize=100,
+                        orderBy="createdTime asc",
+                        fields=(
+                            "nextPageToken, "
+                            "files(id, name, mimeType, size, createdTime, modifiedTime, md5Checksum)"
+                        ),
+                        pageToken=tok,
+                        supportsAllDrives=True,
+                        includeItemsFromAllDrives=True,
+                    )
+                    .execute(),
+                    label="drive list folder videos",
                 )
-                .execute(),
-                label="drive list folder videos",
-            )
+            except Exception as exc:  # noqa: BLE001
+                friendly = _describe_drive_error(exc)
+                if friendly is not None:
+                    raise friendly from exc
+                raise
             for item in resp.get("files") or []:
                 name = str(item.get("name") or "")
                 mime = str(item.get("mimeType") or "")

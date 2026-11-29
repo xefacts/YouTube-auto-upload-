@@ -206,87 +206,139 @@ def validate_config_offline(config: PipelineConfig) -> tuple[bool, list[str], li
 
 
 def run_doctor(config: PipelineConfig) -> int:
-    """Live preflight diagnostics for Drive, Gemini, YouTube OAuth, disk space, and ledger."""
+    """Live preflight diagnostics for Drive, Gemini, YouTube OAuth, disk space, and ledger.
+
+    Tests every configured integration independently so a single missing variable
+    (like GOOGLE_DRIVE_FOLDER_ID) never hides the live status of Gemini or YouTube OAuth.
+    """
     print("=" * 68)
     print(f"Preflight Doctor | mode={'DRY_RUN' if config.dry_run else 'LIVE'}")
     print("=" * 68)
     fatal = 0
+    summary_rows: list[tuple[str, str, str]] = []
 
     ok_offline, ok_list, prob_list = validate_config_offline(config)
     for item in ok_list:
         print(f"  [OK] {item}")
     for item in prob_list:
         print(f"  [FAIL] {item}")
+        emit_annotation("error", "Doctor: Config", item)
+        summary_rows.append(("Config", "FAIL", item))
         fatal += 1
 
     # Disk space check
     try:
         free_mb = check_free_disk_space(config.work_dir, config.min_free_disk_mb)
         print(f"  [OK] Free runner disk space: {free_mb} MB")
+        summary_rows.append(("Runner Disk", "OK", f"{free_mb} MB free"))
     except OSError as exc:
         print(f"  [FAIL] {exc}")
+        summary_rows.append(("Runner Disk", "FAIL", str(exc)))
         fatal += 1
 
-    if not ok_offline:
-        print("=" * 68)
-        print("Doctor stopped early: fix the missing secrets/config above first.")
-        return 1
+    # 1. Gemini live check (independent of Drive/YouTube)
+    if config.gemini_api_key:
+        try:
+            quota = QuotaTracker(max_gemini_calls=4)
+            client = GeminiRestClient(
+                config.gemini_api_key,
+                model=config.gemini_model,
+                api_base=config.gemini_api_base,
+                api_version=config.gemini_api_version,
+                max_model_attempts=config.max_gemini_model_attempts,
+                quota_tracker=quota,
+            )
+            model = client.resolve_model()
+            reply = client.generate_text(
+                [{"text": 'Return JSON {"status":"ok"}'}],
+                json_mode=True,
+                max_output_tokens=256,
+            )
+            info = f"model={model}, reply={redact_secrets(reply)[:40]!r}"
+            print(f"  [OK] Gemini reachable ({info})")
+            emit_annotation("notice", "Doctor: Gemini", f"PASS — {info}")
+            summary_rows.append(("Gemini API", "PASS", info))
+        except Exception as exc:  # noqa: BLE001
+            msg = f"Gemini check failed: {describe_error(exc)}"
+            print(f"  [FAIL] {msg}")
+            emit_annotation("error", "Doctor: Gemini", msg)
+            summary_rows.append(("Gemini API", "FAIL", msg))
+            fatal += 1
+    else:
+        summary_rows.append(("Gemini API", "SKIP", "GEMINI_API_KEY not set"))
 
-    # 1. Google Drive live check
-    try:
-        drive = GoogleDriveClient(config)
-        meta = drive.verify_folder_access()
-        vids = drive.list_videos()
-        print(
-            f"  [OK] Google Drive folder '{meta.get('name', '?')}' reachable "
-            f"({len(vids)} video file(s) visible)."
-        )
-        if config.drive_processed_folder_id:
-            pmeta = drive.verify_folder_access(config.drive_processed_folder_id)
-            print(f"  [OK] Processed folder '{pmeta.get('name', '?')}' reachable.")
-    except Exception as exc:  # noqa: BLE001
-        msg = f"Google Drive check failed: {describe_error(exc)}"
-        print(f"  [FAIL] {msg}")
-        emit_annotation("error", "Doctor: Google Drive", msg)
-        fatal += 1
+    # 2. Google Drive live check (tests Service Account auth even if folder ID isn't set yet)
+    has_sa = bool(config.google_service_account_json.strip()) or Path(
+        config.google_service_account_file
+    ).exists()
+    if has_sa:
+        try:
+            from google.auth.transport.requests import Request
+            from yt_pipeline.drive_client import load_drive_credentials
 
-    # 2. Gemini live check
-    try:
-        quota = QuotaTracker(max_gemini_calls=4)
-        client = GeminiRestClient(
-            config.gemini_api_key,
-            model=config.gemini_model,
-            api_base=config.gemini_api_base,
-            api_version=config.gemini_api_version,
-            max_model_attempts=config.max_gemini_model_attempts,
-            quota_tracker=quota,
-        )
-        model = client.resolve_model()
-        reply = client.generate_text(
-            [{"text": 'Return JSON {"status":"ok"}'}],
-            json_mode=True,
-            max_output_tokens=64,
-        )
-        print(f"  [OK] Gemini reachable (model={model}, reply={redact_secrets(reply)[:40]!r})")
-    except Exception as exc:  # noqa: BLE001
-        msg = f"Gemini check failed: {describe_error(exc)}"
-        print(f"  [FAIL] {msg}")
-        emit_annotation("error", "Doctor: Gemini", msg)
-        fatal += 1
+            creds = load_drive_credentials(config)
+            creds.refresh(Request())
+            if config.drive_folder_id:
+                drive = GoogleDriveClient(config)
+                meta = drive.verify_folder_access()
+                vids = drive.list_videos()
+                info = f"folder '{meta.get('name', '?')}' reachable ({len(vids)} video(s))"
+                print(f"  [OK] Google Drive: {info}")
+                emit_annotation("notice", "Doctor: Google Drive", f"PASS — {info}")
+                summary_rows.append(("Google Drive", "PASS", info))
+                if config.drive_processed_folder_id:
+                    pmeta = drive.verify_folder_access(config.drive_processed_folder_id)
+                    print(f"  [OK] Processed folder '{pmeta.get('name', '?')}' reachable.")
+            else:
+                info = "Service account authenticated cleanly; set GOOGLE_DRIVE_FOLDER_ID to list videos."
+                print(f"  [WARN] Google Drive: {info}")
+                emit_annotation("warning", "Doctor: Google Drive", info)
+                summary_rows.append(("Google Drive", "WARN", info))
+        except Exception as exc:  # noqa: BLE001
+            raw_err = str(exc)
+            hint = ""
+            if "account not found" in raw_err.lower():
+                hint = (
+                    " (The Google Service Account in GOOGLE_SERVICE_ACCOUNT_JSON / GOOGLE_CREDENTIALS_JSON "
+                    "was deleted or its Cloud project was removed — create a new Service Account JSON key "
+                    "and share your Drive folder with its client_email.)"
+                )
+            msg = f"Google Drive check failed: {describe_error(exc)}{hint}"
+            print(f"  [FAIL] {msg}")
+            emit_annotation("error", "Doctor: Google Drive", msg)
+            summary_rows.append(("Google Drive", "FAIL", msg))
+            fatal += 1
+    else:
+        summary_rows.append(("Google Drive", "SKIP", "GOOGLE_SERVICE_ACCOUNT_JSON not set"))
 
     # 3. YouTube OAuth live refresh check
     try:
         resolve_youtube_credentials(config)
         print("  [OK] YouTube OAuth refresh succeeded.")
+        emit_annotation("notice", "Doctor: YouTube OAuth", "PASS — OAuth refresh token authenticated.")
+        summary_rows.append(("YouTube OAuth", "PASS", "OAuth refresh token authenticated"))
     except Exception as exc:  # noqa: BLE001
         msg = f"YouTube OAuth check failed: {describe_error(exc)}"
         if config.dry_run:
             print(f"  [WARN] {msg} (non-fatal in DRY_RUN mode)")
             emit_annotation("warning", "Doctor: YouTube OAuth", msg)
+            summary_rows.append(("YouTube OAuth", "WARN (FAIL FOR LIVE)", msg))
         else:
             print(f"  [FAIL] {msg}")
             emit_annotation("error", "Doctor: YouTube OAuth", msg)
+            summary_rows.append(("YouTube OAuth", "FAIL", msg))
             fatal += 1
+
+    # Write mobile-readable Markdown summary
+    md_lines = [
+        "## Preflight Doctor Report",
+        "",
+        "| Component | Status | Details |",
+        "| --- | --- | --- |",
+    ]
+    for comp, st, det in summary_rows:
+        md_lines.append(f"| {comp} | `{st}` | {redact_secrets(det).replace('|', '/')} |")
+    write_step_summary("\n".join(md_lines) + "\n")
 
     print("=" * 68)
     print("Doctor result: FAILED" if fatal else "Doctor result: ALL CHECKS PASSED")

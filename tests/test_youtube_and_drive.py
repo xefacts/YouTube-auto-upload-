@@ -201,3 +201,40 @@ def test_drive_client_move_and_download(tmp_path: Path):
     assert out == dest
     assert dest.exists()
 
+
+def test_drive_client_surfaces_actionable_account_not_found_error():
+    fake_service = Mock()
+    fake_service.files.return_value.list.return_value.execute.side_effect = RuntimeError(
+        "invalid_grant: Invalid grant: account not found"
+    )
+    client = GoogleDriveClient(PipelineConfig(drive_folder_id="raw-id"), service=fake_service)
+    with pytest.raises(RuntimeError) as ctx:
+        client.list_videos()
+    msg = str(ctx.value)
+    assert "account not found" in msg.lower()
+    assert "client_email" in msg
+
+
+def test_run_doctor_tests_gemini_even_when_drive_folder_id_missing(tmp_path: Path):
+    from yt_pipeline.orchestrator import run_doctor
+
+    cfg = PipelineConfig(
+        gemini_api_key="AIzaSyFakeDoctorKey1234567890",
+        drive_folder_id="",
+        google_service_account_json="",
+        youtube_oauth_json="",
+        dry_run=True,
+        work_dir=tmp_path / "work",
+        state_ledger_path=tmp_path / "state" / "published_history.json",
+    )
+    fake_client = Mock()
+    fake_client.resolve_model.return_value = "gemini-3.8-flash"
+    fake_client.generate_text.return_value = '{"status":"ok"}'
+
+    with patch("yt_pipeline.orchestrator.GeminiRestClient", return_value=fake_client):
+        rc = run_doctor(cfg)
+
+    assert rc == 1  # missing folder/SA still fails overall doctor
+    fake_client.generate_text.assert_called_once()  # Gemini was still probed!
+
+

@@ -27,6 +27,12 @@ on:
           - private
           - unlisted
           - public
+  # Allows triggering via GitHub API (e.g. from Arena / mobile shortcuts) without Actions:write
+  repository_dispatch:
+    types: [pipeline]
+  # Branch pushes run read-only doctor preflight only (never uploads, never commits ledger)
+  push:
+    branches: ["arena/**"]
 
 concurrency:
   group: youtube-auto-upload-pipeline
@@ -53,6 +59,9 @@ jobs:
           INPUT_MODE: ${{ inputs.mode }}
           INPUT_MAX_UPLOADS: ${{ inputs.max_uploads }}
           INPUT_PRIVACY: ${{ inputs.privacy_status }}
+          DISPATCH_MODE: ${{ github.event.client_payload.mode }}
+          DISPATCH_MAX_UPLOADS: ${{ github.event.client_payload.max_uploads }}
+          DISPATCH_PRIVACY: ${{ github.event.client_payload.privacy_status }}
           VAR_MAX_UPLOADS: ${{ vars.MAX_UPLOADS_PER_RUN }}
           VAR_PRIVACY: ${{ vars.YOUTUBE_PRIVACY_STATUS }}
           SECRET_GEMINI: ${{ secrets.GEMINI_API_KEY }}
@@ -66,6 +75,14 @@ jobs:
             run_mode="live"
             max_uploads="${VAR_MAX_UPLOADS:-1}"
             privacy="${VAR_PRIVACY:-private}"
+          elif [ "$EVENT_NAME" = "repository_dispatch" ]; then
+            run_mode="${DISPATCH_MODE:-doctor}"
+            max_uploads="${DISPATCH_MAX_UPLOADS:-${VAR_MAX_UPLOADS:-1}}"
+            privacy="${DISPATCH_PRIVACY:-${VAR_PRIVACY:-private}}"
+          elif [ "$EVENT_NAME" = "push" ]; then
+            run_mode="doctor"
+            max_uploads="1"
+            privacy="private"
           else
             run_mode="${INPUT_MODE:-dry_run}"
             max_uploads="${INPUT_MAX_UPLOADS:-1}"
@@ -123,7 +140,7 @@ jobs:
           python -m pip check
 
       - name: Validate offline configuration & credential shapes
-        if: steps.mode.outputs.paused != 'true' && steps.mode.outputs.run_mode != 'simulate'
+        if: steps.mode.outputs.paused != 'true' && steps.mode.outputs.run_mode != 'simulate' && steps.mode.outputs.run_mode != 'doctor'
         env:
           DRY_RUN: ${{ steps.mode.outputs.run_mode != 'live' && 'true' || 'false' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
