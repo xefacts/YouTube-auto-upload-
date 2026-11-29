@@ -27,16 +27,13 @@ on:
           - private
           - unlisted
           - public
-  # Allows triggering via GitHub API (e.g. from Arena / mobile shortcuts) without Actions:write
+  # Allows triggering via GitHub API (e.g. mobile shortcuts / automation webhooks)
   repository_dispatch:
     types: [pipeline]
-  # Branch pushes run read-only doctor preflight only (never uploads, never commits ledger)
-  push:
-    branches: ["arena/**"]
 
 concurrency:
-  group: youtube-auto-upload-pipeline-${{ github.ref_name }}-${{ github.event_name }}
-  cancel-in-progress: ${{ github.event_name == 'push' }}
+  group: youtube-auto-upload-pipeline-${{ github.ref_name }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -79,10 +76,6 @@ jobs:
             run_mode="${DISPATCH_MODE:-doctor}"
             max_uploads="${DISPATCH_MAX_UPLOADS:-${VAR_MAX_UPLOADS:-1}}"
             privacy="${DISPATCH_PRIVACY:-${VAR_PRIVACY:-private}}"
-          elif [ "$EVENT_NAME" = "push" ]; then
-            run_mode="doctor"
-            max_uploads="1"
-            privacy="private"
           else
             run_mode="${INPUT_MODE:-dry_run}"
             max_uploads="${INPUT_MAX_UPLOADS:-1}"
