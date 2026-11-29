@@ -1,0 +1,196 @@
+"""Google Drive v3 folder watcher, chunked downloader, and optional folder organizer."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Protocol
+
+from google.auth.transport.requests import Request
+from google.oauth2 import service_account
+from google.oauth2.credentials import Credentials as UserCredentials
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaIoBaseDownload
+
+from yt_pipeline.config import PipelineConfig
+from yt_pipeline.models import DriveVideo
+from yt_pipeline.retry import retry_with_backoff
+from yt_pipeline.security import (
+    extract_oauth_fields,
+    parse_json_secret,
+    validate_service_account_shape,
+)
+
+DRIVE_SCOPES: tuple[str, ...] = ("https://www.googleapis.com/auth/drive",)
+VIDEO_EXTENSIONS: frozenset[str] = frozenset({".mp4", ".mov", ".mkv", ".avi", ".webm", ".m4v"})
+
+
+class DriveProviderProtocol(Protocol):
+    """Interface implemented by GoogleDriveClient and MockDriveProvider."""
+
+    def list_videos(self) -> list[DriveVideo]: ...
+
+    def download_video(self, video: DriveVideo, dest_path: Path) -> Path: ...
+
+    def move_video(self, file_id: str, dest_folder_id: str) -> None: ...
+
+
+def load_drive_credentials(config: PipelineConfig):
+    """Build Google Drive credentials from Service Account JSON (preferred) or OAuth JSON."""
+    raw_sa = config.google_service_account_json.strip()
+    if not raw_sa and config.google_service_account_file:
+        sa_path = Path(config.google_service_account_file)
+        if sa_path.exists():
+            raw_sa = sa_path.read_text(encoding="utf-8").strip()
+
+    if raw_sa:
+        payload = parse_json_secret(raw_sa, "GOOGLE_SERVICE_ACCOUNT_JSON")
+        ok, msg = validate_service_account_shape(payload)
+        if not ok:
+            raise ValueError(f"Invalid Google Service Account JSON: {msg}")
+        return service_account.Credentials.from_service_account_info(
+            payload, scopes=list(DRIVE_SCOPES)
+        )
+
+    # Optional fallback: reuse User OAuth credentials if Drive scope was granted
+    raw_oauth = config.youtube_oauth_json.strip()
+    if not raw_oauth and config.youtube_oauth_file:
+        oauth_path = Path(config.youtube_oauth_file)
+        if oauth_path.exists():
+            raw_oauth = oauth_path.read_text(encoding="utf-8").strip()
+
+    oauth_payload = parse_json_secret(raw_oauth, "YOUTUBE_OAUTH_JSON") if raw_oauth else None
+    fields = extract_oauth_fields(
+        oauth_payload,
+        client_id_override=config.youtube_client_id,
+        client_secret_override=config.youtube_client_secret,
+        refresh_token_override=config.youtube_refresh_token,
+    )
+    if fields.get("refresh_token") and fields.get("client_id") and fields.get("client_secret"):
+        creds = UserCredentials(
+            token=fields.get("token"),
+            refresh_token=fields["refresh_token"],
+            token_uri=fields.get("token_uri") or "https://oauth2.googleapis.com/token",
+            client_id=fields["client_id"],
+            client_secret=fields["client_secret"],
+            scopes=list(DRIVE_SCOPES),
+        )
+        retry_with_backoff(lambda: creds.refresh(Request()), label="drive oauth token refresh")
+        return creds
+
+    raise RuntimeError(
+        "No Google Drive credentials configured. Set GOOGLE_SERVICE_ACCOUNT_JSON "
+        "(recommended) in GitHub Secrets. See docs/MOBILE_SETUP_CHECKLIST.md."
+    )
+
+
+class GoogleDriveClient:
+    """Watches a designated Google Drive folder and streams video files safely."""
+
+    def __init__(self, config: PipelineConfig, service=None) -> None:
+        self.config = config
+        if not config.drive_folder_id:
+            raise ValueError(
+                "GOOGLE_DRIVE_FOLDER_ID is not set. Configure it in GitHub Secrets or Variables."
+            )
+        if service is None:
+            creds = load_drive_credentials(config)
+            service = build("drive", "v3", credentials=creds, cache_discovery=False)
+        self.service = service
+
+    def verify_folder_access(self, folder_id: str | None = None) -> dict:
+        target = folder_id or self.config.drive_folder_id
+        return retry_with_backoff(
+            lambda: self.service.files()
+            .get(
+                fileId=target,
+                fields="id, name, mimeType, capabilities(canListChildren, canAddChildren)",
+                supportsAllDrives=True,
+            )
+            .execute(),
+            label=f"drive folder check ({target[:8]}...)",
+        )
+
+    def list_videos(self) -> list[DriveVideo]:
+        query = (
+            f"'{self.config.drive_folder_id}' in parents "
+            "and trashed = false "
+            "and mimeType != 'application/vnd.google-apps.folder'"
+        )
+        videos: list[DriveVideo] = []
+        page_token: str | None = None
+        while True:
+            resp = retry_with_backoff(
+                lambda tok=page_token: self.service.files()
+                .list(
+                    q=query,
+                    pageSize=100,
+                    orderBy="createdTime asc",
+                    fields=(
+                        "nextPageToken, "
+                        "files(id, name, mimeType, size, createdTime, modifiedTime, md5Checksum)"
+                    ),
+                    pageToken=tok,
+                    supportsAllDrives=True,
+                    includeItemsFromAllDrives=True,
+                )
+                .execute(),
+                label="drive list folder videos",
+            )
+            for item in resp.get("files") or []:
+                name = str(item.get("name") or "")
+                mime = str(item.get("mimeType") or "")
+                ext = Path(name).suffix.lower()
+                if not (mime.startswith("video/") or ext in VIDEO_EXTENSIONS):
+                    continue
+                try:
+                    size_bytes = int(item.get("size") or 0)
+                except (TypeError, ValueError):
+                    size_bytes = 0
+                videos.append(
+                    DriveVideo(
+                        file_id=str(item["id"]),
+                        name=name,
+                        mime_type=mime or "video/mp4",
+                        size_bytes=size_bytes,
+                        created_time=str(item.get("createdTime") or ""),
+                        modified_time=str(item.get("modifiedTime") or ""),
+                        md5_checksum=str(item.get("md5Checksum") or ""),
+                    )
+                )
+            page_token = resp.get("nextPageToken")
+            if not page_token:
+                break
+        return videos
+
+    def download_video(self, video: DriveVideo, dest_path: Path) -> Path:
+        dest_path.parent.mkdir(parents=True, exist_ok=True)
+        request = self.service.files().get_media(fileId=video.file_id, supportsAllDrives=True)
+        with dest_path.open("wb") as fh:
+            downloader = MediaIoBaseDownload(fh, request, chunksize=8 * 1024 * 1024)
+            done = False
+            while not done:
+                status, done = retry_with_backoff(
+                    downloader.next_chunk,
+                    label=f"drive download chunk ({video.name})",
+                    max_attempts=4,
+                    base_delay=2.0,
+                )
+                if status and int(status.progress() * 100) in {25, 50, 75, 100}:
+                    print(f"    [drive] download {int(status.progress() * 100)}%")
+        return dest_path
+
+    def move_video(self, file_id: str, dest_folder_id: str) -> None:
+        if not dest_folder_id:
+            return
+        retry_with_backoff(
+            lambda: self.service.files()
+            .update(
+                fileId=file_id,
+                addParents=dest_folder_id,
+                removeParents=self.config.drive_folder_id,
+                fields="id, parents",
+                supportsAllDrives=True,
+            )
+            .execute(),
+            label="drive move file",
+        )

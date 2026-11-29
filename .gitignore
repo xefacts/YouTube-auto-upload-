@@ -1,14 +1,54 @@
+# Python caches & virtual environments
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
 .venv/
 venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets, credentials & environment files (NEVER commit to a public repo)
+.env
+.env.*
+!.env.example
+client_secret*.json
+*credentials*.json
+*service_account*.json
+youtube_token*.json
+*oauth*token*.json
+*.pem
+*.key
+
+# Temporary media, downloads & runner scratch space (NEVER commit private videos)
 work/
-client_secret.json
-youtube_token.json
+tmp/
+downloads/
+artifacts/
 *.mp4
 *.mov
 *.mkv
-.env
-.DS_Store
+*.avi
+*.webm
+*.m4v
+*.flv
+*.wmv
+*.wav
+*.mp3
+*.aac
+*.m4a
+*.flac
+*.ogg
 
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Existing studio deps
 .studio_deps/
