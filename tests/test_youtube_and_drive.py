@@ -281,3 +281,40 @@ def test_bounded_auth_request_forces_short_timeout():
         req("https://oauth2.googleapis.com/token", method="POST", body=b"")
 
     assert seen["timeout"] == 17
+
+
+def test_load_drive_credentials_falls_back_to_oauth_when_service_account_is_dead():
+    """A leftover deleted Service Account key must not block Drive when OAuth works."""
+    from google.auth.exceptions import RefreshError
+
+    from yt_pipeline.drive_client import load_drive_credentials
+
+    dead_sa = (
+        '{"type":"service_account","project_id":"p","private_key":"-----BEGIN PRIVATE KEY-----\\n'
+        'MIIBOgIBAAJBAK\\n-----END PRIVATE KEY-----\\n","client_email":"bot@p.iam.gserviceaccount.com",'
+        '"token_uri":"https://oauth2.googleapis.com/token"}'
+    )
+    cfg = PipelineConfig(
+        google_service_account_json=dead_sa,
+        youtube_client_id="cid.apps.googleusercontent.com",
+        youtube_client_secret="csecret",
+        youtube_refresh_token="1//refresh-token-value",
+    )
+
+    dead_creds = Mock()
+    dead_creds.refresh.side_effect = RefreshError(
+        "invalid_grant: Invalid grant: account not found"
+    )
+    good_creds = Mock()
+    good_creds.refresh = Mock()
+
+    with (
+        patch(
+            "yt_pipeline.drive_client.service_account.Credentials.from_service_account_info",
+            return_value=dead_creds,
+        ),
+        patch("yt_pipeline.drive_client.UserCredentials", return_value=good_creds) as oauth_ctor,
+    ):
+        assert load_drive_credentials(cfg) is good_creds
+
+    assert oauth_ctor.call_args.kwargs["refresh_token"] == "1//refresh-token-value"

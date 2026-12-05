@@ -12,7 +12,11 @@ from googleapiclient.http import MediaIoBaseDownload
 
 from yt_pipeline.config import PipelineConfig
 from yt_pipeline.models import DriveVideo
-from yt_pipeline.retry import build_bounded_auth_request, retry_with_backoff
+from yt_pipeline.retry import (
+    build_bounded_auth_request,
+    describe_error,
+    retry_with_backoff,
+)
 from yt_pipeline.security import (
     extract_oauth_fields,
     parse_json_secret,
@@ -33,52 +37,106 @@ class DriveProviderProtocol(Protocol):
     def move_video(self, file_id: str, dest_folder_id: str) -> None: ...
 
 
-def load_drive_credentials(config: PipelineConfig):
-    """Build Google Drive credentials from Service Account JSON (preferred) or OAuth JSON."""
+def _read_service_account_json(config: PipelineConfig) -> str:
     raw_sa = config.google_service_account_json.strip()
     if not raw_sa and config.google_service_account_file:
         sa_path = Path(config.google_service_account_file)
         if sa_path.exists():
             raw_sa = sa_path.read_text(encoding="utf-8").strip()
+    return raw_sa
 
-    if raw_sa:
-        payload = parse_json_secret(raw_sa, "GOOGLE_SERVICE_ACCOUNT_JSON")
-        ok, msg = validate_service_account_shape(payload)
-        if not ok:
-            raise ValueError(f"Invalid Google Service Account JSON: {msg}")
-        return service_account.Credentials.from_service_account_info(
-            payload, scopes=list(DRIVE_SCOPES)
-        )
 
-    # Optional fallback: reuse User OAuth credentials if Drive scope was granted
+def _read_oauth_payload(config: PipelineConfig) -> dict | None:
     raw_oauth = config.youtube_oauth_json.strip()
     if not raw_oauth and config.youtube_oauth_file:
         oauth_path = Path(config.youtube_oauth_file)
         if oauth_path.exists():
             raw_oauth = oauth_path.read_text(encoding="utf-8").strip()
+    return parse_json_secret(raw_oauth, "YOUTUBE_OAUTH_JSON") if raw_oauth else None
 
-    oauth_payload = parse_json_secret(raw_oauth, "YOUTUBE_OAUTH_JSON") if raw_oauth else None
+
+def _has_oauth_credentials(config: PipelineConfig) -> bool:
     fields = extract_oauth_fields(
-        oauth_payload,
+        _read_oauth_payload(config),
         client_id_override=config.youtube_client_id,
         client_secret_override=config.youtube_client_secret,
         refresh_token_override=config.youtube_refresh_token,
     )
-    if fields.get("refresh_token") and fields.get("client_id") and fields.get("client_secret"):
-        creds = UserCredentials(
-            token=fields.get("token"),
-            refresh_token=fields["refresh_token"],
-            token_uri=fields.get("token_uri") or "https://oauth2.googleapis.com/token",
-            client_id=fields["client_id"],
-            client_secret=fields["client_secret"],
-            scopes=list(DRIVE_SCOPES),
-        )
-        retry_with_backoff(
-            lambda: creds.refresh(build_bounded_auth_request(timeout=25)),
-            label="drive oauth token refresh",
-            max_attempts=2,
-        )
-        return creds
+    return bool(
+        fields.get("refresh_token") and fields.get("client_id") and fields.get("client_secret")
+    )
+
+
+def _build_service_account_credentials(raw_sa: str):
+    payload = parse_json_secret(raw_sa, "GOOGLE_SERVICE_ACCOUNT_JSON")
+    ok, msg = validate_service_account_shape(payload)
+    if not ok:
+        raise ValueError(f"Invalid Google Service Account JSON: {msg}")
+    return service_account.Credentials.from_service_account_info(
+        payload, scopes=list(DRIVE_SCOPES)
+    )
+
+
+def _build_oauth_credentials(config: PipelineConfig):
+    fields = extract_oauth_fields(
+        _read_oauth_payload(config),
+        client_id_override=config.youtube_client_id,
+        client_secret_override=config.youtube_client_secret,
+        refresh_token_override=config.youtube_refresh_token,
+    )
+    if not (
+        fields.get("refresh_token") and fields.get("client_id") and fields.get("client_secret")
+    ):
+        return None
+    creds = UserCredentials(
+        token=fields.get("token"),
+        refresh_token=fields["refresh_token"],
+        token_uri=fields.get("token_uri") or "https://oauth2.googleapis.com/token",
+        client_id=fields["client_id"],
+        client_secret=fields["client_secret"],
+        scopes=list(DRIVE_SCOPES),
+    )
+    retry_with_backoff(
+        lambda: creds.refresh(build_bounded_auth_request(timeout=25)),
+        label="drive oauth token refresh",
+        max_attempts=2,
+    )
+    return creds
+
+
+def load_drive_credentials(config: PipelineConfig):
+    """Build Google Drive credentials.
+
+    Order of preference:
+    1. Service Account JSON, if it actually authenticates.
+    2. User OAuth (YouTube client ID/secret + refresh token) that also carries the Drive scope.
+
+    Service Account takes priority, but if it is deleted/revoked (``invalid_grant:
+    account not found``) we transparently fall back to the OAuth token so a stale
+    leftover secret never blocks the whole run.
+    """
+    raw_sa = _read_service_account_json(config)
+    oauth_available = _has_oauth_credentials(config)
+
+    if raw_sa:
+        try:
+            creds = _build_service_account_credentials(raw_sa)
+            # Prove the key still works (deleted keys only fail on the network call).
+            creds.refresh(build_bounded_auth_request(timeout=20))
+            return creds
+        except ValueError:
+            raise  # structurally invalid JSON must always be surfaced to the user
+        except Exception as exc:  # noqa: BLE001
+            if not oauth_available:
+                raise (_describe_drive_error(exc) or exc) from exc
+            print(
+                "  [WARN] Service Account auth failed "
+                f"({describe_error(exc)}); falling back to YouTube OAuth credentials for Drive.",
+                flush=True,
+            )
+
+    if oauth_available:
+        return _build_oauth_credentials(config)
 
     raise RuntimeError(
         "No Google Drive credentials configured. Set GOOGLE_SERVICE_ACCOUNT_JSON (Service Account JSON) "
