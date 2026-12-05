@@ -166,6 +166,17 @@ def _describe_drive_error(exc: Exception) -> RuntimeError | None:
             "in Google Cloud Console, update the GitHub Secret, and share your Drive folder with its "
             "client_email (Editor). See docs/MOBILE_SETUP_CHECKLIST.md."
         )
+    if "unauthorized_client" in text:
+        return RuntimeError(
+            "Google Drive auth failed with 'unauthorized_client': the refresh token does not belong to "
+            "the OAuth Client ID configured in YOUTUBE_CLIENT_ID, or that OAuth client was deleted/"
+            "recreated. Fix from your phone: open https://developers.google.com/oauthplayground -> gear "
+            "icon -> tick 'Use your own OAuth credentials' -> paste the EXACT Client ID + Client Secret "
+            "saved in GitHub -> Step 1 paste BOTH scopes https://www.googleapis.com/auth/youtube.upload "
+            "and https://www.googleapis.com/auth/drive -> Authorize APIs with the same Google account -> "
+            "Exchange authorization code for tokens -> update YOUTUBE_REFRESH_TOKEN. "
+            "See docs/MOBILE_SETUP_CHECKLIST.md."
+        )
     if "invalid_scope" in text or "insufficient" in text or ("scope" in text and "drive" in text):
         return RuntimeError(
             "Google Drive permission missing: the refresh token does not include the Drive scope. "

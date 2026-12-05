@@ -330,3 +330,38 @@ def test_load_drive_credentials_falls_back_to_oauth_when_service_account_is_dead
         assert load_drive_credentials(cfg) is good_creds
 
     assert oauth_ctor.call_args.kwargs["refresh_token"] == "1//refresh-token-value"
+
+
+def test_youtube_oauth_refresh_does_not_force_scopes_and_explains_unauthorized_client():
+    """Scope forcing breaks tokens minted for a different scope set; error must name the fix."""
+    from yt_pipeline.youtube_uploader import resolve_youtube_credentials
+
+    cfg = PipelineConfig(
+        youtube_client_id="cid.apps.googleusercontent.com",
+        youtube_client_secret="csecret",
+        youtube_refresh_token="1//refresh",
+    )
+    fake_creds = Mock()
+    fake_creds.token = None
+    fake_creds.expired = True
+    fake_creds.refresh_token = "1//refresh"
+    fake_creds.refresh.side_effect = RefreshError("unauthorized_client: Unauthorized")
+
+    with patch("yt_pipeline.youtube_uploader.UserCredentials", return_value=fake_creds) as ctor:
+        with pytest.raises(RuntimeError) as ctx:
+            resolve_youtube_credentials(cfg)
+
+    assert "scopes" not in ctor.call_args.kwargs
+    msg = str(ctx.value)
+    assert "unauthorized_client" in msg
+    assert "oauthplayground" in msg
+
+
+def test_drive_unauthorized_client_error_names_the_exact_fix():
+    from yt_pipeline.drive_client import _describe_drive_error
+
+    err = _describe_drive_error(Exception("unauthorized_client: Unauthorized"))
+    assert err is not None
+    msg = str(err)
+    assert "oauthplayground" in msg
+    assert "YOUTUBE_CLIENT_ID" in msg

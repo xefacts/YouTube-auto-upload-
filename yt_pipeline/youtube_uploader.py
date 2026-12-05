@@ -124,13 +124,14 @@ def resolve_youtube_credentials(config: PipelineConfig, *, timeout: int = 25) ->
         client_secret_override=config.youtube_client_secret,
         refresh_token_override=config.youtube_refresh_token,
     )
+    # NOTE: no forced scopes. Google rejects the refresh grant with 'invalid_scope' /
+    # 'unauthorized_client' when the token was minted for a different scope set.
     creds = UserCredentials(
         token=fields.get("token"),
         refresh_token=fields.get("refresh_token"),
         token_uri=fields.get("token_uri") or "https://oauth2.googleapis.com/token",
         client_id=fields.get("client_id"),
         client_secret=fields.get("client_secret"),
-        scopes=list(YOUTUBE_UPLOAD_SCOPES),
     )
     if not creds.token or creds.expired:
         if not creds.refresh_token:
@@ -144,7 +145,29 @@ def resolve_youtube_credentials(config: PipelineConfig, *, timeout: int = 25) ->
             )
         except Exception as exc:  # noqa: BLE001
             detail = describe_error(exc)
-            hint = f" {INVALID_GRANT_GUIDE}" if "invalid_grant" in str(exc).lower() else ""
+            low = str(exc).lower()
+            if "invalid_grant" in low:
+                hint = f" {INVALID_GRANT_GUIDE}"
+            elif "unauthorized_client" in low:
+                hint = (
+                    " Google returned unauthorized_client: this refresh token does NOT belong to the "
+                    "OAuth Client ID in YOUTUBE_CLIENT_ID (or that Client ID was deleted/recreated). "
+                    "Fix from your phone: open https://developers.google.com/oauthplayground -> gear icon "
+                    "-> tick 'Use your own OAuth credentials' -> paste the EXACT Client ID + Client Secret "
+                    "that are saved in GitHub -> in Step 1 paste BOTH scopes "
+                    "https://www.googleapis.com/auth/youtube.upload and "
+                    "https://www.googleapis.com/auth/drive -> Authorize APIs with the SAME Google account "
+                    "-> Exchange authorization code for tokens -> copy the new 1// token into "
+                    "YOUTUBE_REFRESH_TOKEN."
+                )
+            elif "invalid_scope" in low:
+                hint = (
+                    " Google returned invalid_scope: the refresh token lacks a required scope. Re-mint it "
+                    "in OAuth Playground with BOTH https://www.googleapis.com/auth/youtube.upload and "
+                    "https://www.googleapis.com/auth/drive."
+                )
+            else:
+                hint = ""
             raise RuntimeError(
                 f"YouTube OAuth refresh failed ({detail}; "
                 f"client_id=fp:{fingerprint(str(fields.get('client_id', '')))}, "
