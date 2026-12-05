@@ -365,3 +365,18 @@ def test_drive_unauthorized_client_error_names_the_exact_fix():
     msg = str(err)
     assert "oauthplayground" in msg
     assert "YOUTUBE_CLIENT_ID" in msg
+
+
+def test_drive_404_error_echoes_the_truncated_id_and_says_how_to_re_copy():
+    from yt_pipeline.drive_client import _describe_drive_error
+
+    err = _describe_drive_error(
+        RuntimeError(
+            '<HttpError 404 ... returned "File not found: YtW4xKp1qg1TzebJI5qlIjNKzuo_r_J.">'
+        )
+    )
+    assert err is not None
+    msg = str(err)
+    assert "YtW4xKp1qg1TzebJI5qlIjNKzuo_r_J" in msg
+    assert "GOOGLE_DRIVE_FOLDER_ID" in msg
+    assert "Copy link" in msg

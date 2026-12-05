@@ -177,6 +177,23 @@ def _describe_drive_error(exc: Exception) -> RuntimeError | None:
             "Exchange authorization code for tokens -> update YOUTUBE_REFRESH_TOKEN. "
             "See docs/MOBILE_SETUP_CHECKLIST.md."
         )
+    if "file not found" in text or "404" in text:
+        # Google's message echoes the ID it was given, so we can spot a truncated/typo ID.
+        import re as _re
+
+        m = _re.search(r"file not found:?\s+([^\s.\]]+)", str(exc), _re.IGNORECASE)
+        shown = (m.group(1) if m else "").strip()
+        detail = (
+            f" The Drive API echoed the ID as '{shown}' ({len(shown)} characters)." if shown else ""
+        )
+        return RuntimeError(
+            "Google Drive folder not found (HTTP 404). Two possible causes:" + detail +
+            " (1) GOOGLE_DRIVE_FOLDER_ID is wrong or truncated — Drive folder IDs are usually 20-45 "
+            "characters and often start with '1-' or '1'. Re-copy it from your phone: open the folder in "
+            "the Google Drive app -> 3 dots -> Copy link -> the ID is the part right after /folders/ "
+            "and before '?'. (2) The folder exists but is not shared with the Google account/token in "
+            "use — share it as Editor with that account. See docs/MOBILE_SETUP_CHECKLIST.md."
+        )
     if "invalid_scope" in text or "insufficient" in text or ("scope" in text and "drive" in text):
         return RuntimeError(
             "Google Drive permission missing: the refresh token does not include the Drive scope. "

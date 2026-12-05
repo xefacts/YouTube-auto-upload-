@@ -240,6 +240,7 @@ def run_doctor(config: PipelineConfig) -> int:
         ("YOUTUBE_CLIENT_ID", config.youtube_client_id),
         ("YOUTUBE_CLIENT_SECRET", config.youtube_client_secret),
         ("YOUTUBE_REFRESH_TOKEN", config.youtube_refresh_token),
+        ("GOOGLE_DRIVE_FOLDER_ID", config.drive_folder_id),
     ):
         if value.strip():
             fp_lines.append(f"{name}=fp:{fingerprint(value.strip())}")
