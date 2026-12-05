@@ -438,6 +438,9 @@ class PipelineOrchestrator:
         self.now_utc = now_utc
         self.persist_ledger_in_dry_run = persist_ledger_in_dry_run
         self.cleanup_stats = CleanupStats()
+        # Loaded lazily on the first run so constructing an orchestrator stays cheap.
+        self._seo_rows: list = []
+        self._seo_rows_loaded = False
 
     def _current_utc(self) -> datetime:
         return self.now_utc or datetime.now(timezone.utc)
@@ -482,8 +485,21 @@ class PipelineOrchestrator:
         report = RunReport(mode=mode, started_at=utc_now_iso())
 
         print("=" * 68)
-        print(f"YouTube Auto-Upload Pipeline | mode={mode} | niche={self.config.channel_niche}")
+        channel_label = f" | channel={self.config.channel_id}" if self.config.channel_id else ""
+        print(
+            f"YouTube Auto-Upload Pipeline | mode={mode}{channel_label} "
+            f"| niche={self.config.channel_niche}"
+        )
         print("=" * 68)
+
+        if not self._seo_rows_loaded:
+            self._seo_rows_loaded = True
+            if self.config.seo_sheet_id:
+                from yt_pipeline.sheets_client import load_sheet_rows
+
+                self._seo_rows, sheet_note = load_sheet_rows(self.config)
+                print(f"[seo-sheet] {sheet_note}")
+                report.warnings.append(sheet_note) if not self._seo_rows else None
 
         if not self.config.dry_run and self.uploader is None:
             raise RuntimeError("Live mode requires a configured YouTube uploader.")
@@ -631,6 +647,19 @@ class PipelineOrchestrator:
                         tech_report=tech,
                         recent_topics=self._recent_topics(),
                     )
+
+                    # Step 1B2: Google Sheets SEO override (Sheet wins, Gemini is fallback)
+                    if self._seo_rows:
+                        from yt_pipeline.sheets_client import apply_sheet_override
+
+                        merged_seo, sheet_note = apply_sheet_override(
+                            analysis.seo, self._seo_rows, video.name
+                        )
+                        if sheet_note:
+                            print(f"  [sheet] {sheet_note}")
+                            analysis.seo = merged_seo
+                            if merged_seo is not None:
+                                analysis.is_usable = True
 
                     if not analysis.is_usable or analysis.seo is None:
                         reason = analysis.rejection_reason or (

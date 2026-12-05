@@ -127,6 +127,8 @@ def test_public_repo_static_hygiene_audit():
         REPO_ROOT / "state" / "published_history.json",
         REPO_ROOT / "README.md",
         REPO_ROOT / "docs" / "MOBILE_SETUP_CHECKLIST.md",
+        REPO_ROOT / "docs" / "STEP_BY_STEP_ROMAN_URDU.md",
+        REPO_ROOT / "docs" / "MULTI_CHANNEL_AND_SHEETS.md",
     ]
     targets.extend((REPO_ROOT / "yt_pipeline").glob("*.py"))
     targets.extend((REPO_ROOT / ".github" / "workflows").glob("*.yml"))
