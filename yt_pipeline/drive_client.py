@@ -88,19 +88,28 @@ def _build_oauth_credentials(config: PipelineConfig):
         fields.get("refresh_token") and fields.get("client_id") and fields.get("client_secret")
     ):
         return None
+    # NOTE: deliberately no ``scopes=`` here. google-auth puts those scopes into the
+    # refresh_token grant, and Google answers ``invalid_scope`` when the minted token
+    # does not carry them (e.g. YouTube-only token). The access token inherits whatever
+    # scopes the refresh token already has, so we simply leave it unset.
     creds = UserCredentials(
         token=fields.get("token"),
         refresh_token=fields["refresh_token"],
         token_uri=fields.get("token_uri") or "https://oauth2.googleapis.com/token",
         client_id=fields["client_id"],
         client_secret=fields["client_secret"],
-        scopes=list(DRIVE_SCOPES),
     )
-    retry_with_backoff(
-        lambda: creds.refresh(build_bounded_auth_request(timeout=25)),
-        label="drive oauth token refresh",
-        max_attempts=2,
-    )
+    try:
+        retry_with_backoff(
+            lambda: creds.refresh(build_bounded_auth_request(timeout=25)),
+            label="drive oauth token refresh",
+            max_attempts=2,
+        )
+    except Exception as exc:  # noqa: BLE001
+        friendly = _describe_drive_error(exc)
+        if friendly is not None:
+            raise friendly from exc
+        raise
     return creds
 
 
@@ -157,13 +166,15 @@ def _describe_drive_error(exc: Exception) -> RuntimeError | None:
             "in Google Cloud Console, update the GitHub Secret, and share your Drive folder with its "
             "client_email (Editor). See docs/MOBILE_SETUP_CHECKLIST.md."
         )
-    if "insufficient" in text or "invalid_scope" in text or "scope" in text and "drive" in text:
+    if "invalid_scope" in text or "insufficient" in text or ("scope" in text and "drive" in text):
         return RuntimeError(
-            "Google Drive access was denied for the configured credential (missing Drive scope or the "
-            "folder is not shared with it). Re-mint the YouTube OAuth refresh token in OAuth Playground "
-            "with BOTH scopes — https://www.googleapis.com/auth/drive and "
-            "https://www.googleapis.com/auth/youtube.upload — or share the Drive folder with the "
-            "Service Account client_email as Editor. See docs/MOBILE_SETUP_CHECKLIST.md."
+            "Google Drive permission missing: the refresh token does not include the Drive scope. "
+            "Fix (2 minutes, phone only): open https://developers.google.com/oauthplayground -> gear icon "
+            "-> tick 'Use your own OAuth credentials' -> paste your Client ID + Secret -> in Step 1 paste "
+            "BOTH scopes: https://www.googleapis.com/auth/drive AND "
+            "https://www.googleapis.com/auth/youtube.upload -> Authorize APIs -> Exchange authorization code "
+            "for tokens -> copy the new 1// refresh token into the YOUTUBE_REFRESH_TOKEN GitHub secret. "
+            "See docs/MOBILE_SETUP_CHECKLIST.md."
         )
     return None
 

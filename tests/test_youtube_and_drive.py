@@ -260,8 +260,20 @@ def test_load_drive_credentials_falls_back_to_youtube_oauth_for_drive_scope():
 
     kwargs = cred_ctor.call_args.kwargs
     assert kwargs["refresh_token"] == "1//refresh-token-value"
-    assert kwargs["scopes"] == ["https://www.googleapis.com/auth/drive"]
+    # No forced scopes: passing them makes Google reject the refresh grant with
+    # 'invalid_scope' when the minted token carries a different scope set.
+    assert "scopes" not in kwargs
     fake_creds.refresh.assert_called_once()
+
+
+def test_drive_invalid_scope_error_explains_the_exact_fix():
+    from yt_pipeline.drive_client import _describe_drive_error
+
+    err = _describe_drive_error(Exception("invalid_scope: Bad Request"))
+    assert err is not None
+    msg = str(err)
+    assert "oauthplayground" in msg
+    assert "YOUTUBE_REFRESH_TOKEN" in msg
 
 
 def test_bounded_auth_request_forces_short_timeout():
