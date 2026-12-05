@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-05T11:14:41Z",
+  "updated_at": "2026-12-05T19:45:01Z",
   "channel": {
     "niche": "personal finance and business",
     "ledger_notes": "Persistent public-safe state ledger tracking uploaded videos, semantic topics, queued videos, and rejected files. Zero secrets or private media are ever stored here."
@@ -379,7 +379,7 @@
       ],
       "queued_at": "2026-12-05T11:14:26Z",
       "model_used": "gemini-3.7-flash",
-      "hold_reason": "Queued for next cycle (run cap 1 reached; preserves channel pacing)."
+      "hold_reason": "Channel pacing cooldown active (last upload 8.5h ago; waiting 3.5h more to reach 12.0h spacing)."
     },
     {
       "drive_file_id": "1YTzFsWjQJf4f34_FqD9-b2BuYFhGT7_4",
@@ -569,7 +569,7 @@
       ],
       "queued_at": "2026-12-05T11:14:38Z",
       "model_used": "gemini-3.5-flash",
-      "hold_reason": "Queued for next cycle (run cap 1 reached; preserves channel pacing)."
+      "hold_reason": "Channel pacing cooldown active (last upload 8.5h ago; waiting 3.5h more to reach 12.0h spacing)."
     }
   ],
   "rejected": [
@@ -586,9 +586,9 @@
     }
   ],
   "run_stats": {
-    "total_runs": 1,
-    "last_run_at": "2026-12-05T11:14:41Z",
+    "total_runs": 2,
+    "last_run_at": "2026-12-05T19:45:01Z",
     "last_run_mode": "live",
-    "last_run_summary": "discovered=4 uploaded=1 queued=2 rejected_quality=0 rejected_dup=1"
+    "last_run_summary": "discovered=4 uploaded=0 queued=2 rejected_quality=0 rejected_dup=0"
   }
 }
