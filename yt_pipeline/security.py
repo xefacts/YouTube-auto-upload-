@@ -244,7 +244,30 @@ def diagnose_youtube_oauth_shape(
         client_secret_override=client_secret_override,
         refresh_token_override=refresh_token_override,
     )
-    if fields.get("refresh_token") and fields.get("client_id") and fields.get("client_secret"):
+    has_all = bool(
+        fields.get("refresh_token") and fields.get("client_id") and fields.get("client_secret")
+    )
+    client_id_val = str(fields.get("client_id") or "")
+    client_secret_val = str(fields.get("client_secret") or "")
+
+    # Catch the most common copy/paste mistake BEFORE declaring the credentials ready:
+    # the Client Secret pasted into the Client ID slot (or vice versa).
+    if client_id_val.upper().startswith("GOCSPX-"):
+        return (
+            False,
+            "YOUTUBE_CLIENT_ID contains a value starting with 'GOCSPX-' — that is the Client SECRET. "
+            "Move it to YOUTUBE_CLIENT_SECRET and put the '...apps.googleusercontent.com' value in "
+            "YOUTUBE_CLIENT_ID. See docs/MOBILE_SETUP_CHECKLIST.md.",
+        )
+    if client_secret_val.lower().endswith(".apps.googleusercontent.com"):
+        return (
+            False,
+            "YOUTUBE_CLIENT_SECRET contains a value ending with '.apps.googleusercontent.com' — that is "
+            "the Client ID. Move it to YOUTUBE_CLIENT_ID and put the 'GOCSPX-...' value in "
+            "YOUTUBE_CLIENT_SECRET. See docs/MOBILE_SETUP_CHECKLIST.md.",
+        )
+
+    if has_all:
         return (
             True,
             "YouTube OAuth ready "
@@ -260,8 +283,19 @@ def diagnose_youtube_oauth_shape(
         return True, "No YouTube OAuth configured (permitted in dry-run/simulate mode)."
     present = sorted(k for k in ("client_id", "client_secret", "refresh_token") if fields.get(k))
     missing = sorted({"client_id", "client_secret", "refresh_token"} - set(present))
+
+    # Point at the exact missing piece so the fix needs no guesswork on a phone.
+    hint = ""
+    if "client_id" in missing and present:
+        hint = (
+            " The Client ID is the only missing piece: open Google Cloud Console -> APIs & Services "
+            "-> Credentials -> your OAuth client and copy the value ending in "
+            "'.apps.googleusercontent.com' into the YOUTUBE_CLIENT_ID secret."
+        )
+
     return (
         False,
         f"Incomplete YouTube OAuth credentials: missing {', '.join(missing)} "
-        f"(present: {', '.join(present) or 'none'}). See docs/MOBILE_SETUP_CHECKLIST.md.",
+        f"(present: {', '.join(present) or 'none'}).{hint} "
+        "See docs/MOBILE_SETUP_CHECKLIST.md.",
     )
