@@ -137,6 +137,11 @@ jobs:
         env:
           DRY_RUN: ${{ steps.mode.outputs.run_mode != 'live' && 'true' || 'false' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Multi-channel: one JSON blob declares every channel (optional)
+          CHANNELS_JSON: ${{ secrets.CHANNELS_JSON || vars.CHANNELS_JSON }}
+          # Google Sheets SEO override (Sheet first, Gemini fallback)
+          SEO_SHEET_ID: ${{ secrets.SEO_SHEET_ID || vars.SEO_SHEET_ID }}
+          SEO_SHEET_TAB: ${{ vars.SEO_SHEET_TAB || 'SEO' }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON || secrets.GOOGLE_CREDENTIALS_JSON }}
           YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON || secrets.YOUTUBE_TOKEN_JSON }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YOUTUBE_CLIENT_SECRET_ID || secrets.GOOGLE_CLIENT_ID || secrets.CLIENT_ID }}
@@ -145,11 +150,22 @@ jobs:
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID || secrets.DRIVE_FOLDER_ID || secrets.RAW_FOLDER_ID || vars.GOOGLE_DRIVE_FOLDER_ID || vars.DRIVE_FOLDER_ID || vars.RAW_FOLDER_ID }}
         run: python main.py --validate-config
 
+      - name: List configured channels
+        if: steps.mode.outputs.paused != 'true'
+        env:
+          CHANNELS_JSON: ${{ secrets.CHANNELS_JSON || vars.CHANNELS_JSON }}
+        run: python main.py --list-channels || true
+
       - name: Execute pipeline
         if: steps.mode.outputs.paused != 'true'
         env:
           # Secrets (NEVER hardcoded in repo)
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Multi-channel: one JSON blob declares every channel (empty = single channel)
+          CHANNELS_JSON: ${{ secrets.CHANNELS_JSON || vars.CHANNELS_JSON }}
+          # Google Sheets SEO override (Sheet first, Gemini fallback)
+          SEO_SHEET_ID: ${{ secrets.SEO_SHEET_ID || vars.SEO_SHEET_ID }}
+          SEO_SHEET_TAB: ${{ vars.SEO_SHEET_TAB || 'SEO' }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON || secrets.GOOGLE_CREDENTIALS_JSON }}
           YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON || secrets.YOUTUBE_TOKEN_JSON }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YOUTUBE_CLIENT_SECRET_ID || secrets.GOOGLE_CLIENT_ID || secrets.CLIENT_ID }}

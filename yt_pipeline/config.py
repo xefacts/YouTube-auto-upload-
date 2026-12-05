@@ -82,6 +82,14 @@ class PipelineConfig:
     youtube_refresh_token: str = ""
     gemini_api_key: str = ""
 
+    # Channel identity (multi-channel runs set this per channel; single-channel stays "")
+    channel_id: str = ""
+
+    # Google Sheets SEO override (Sheet first, Gemini fallback)
+    seo_sheet_id: str = ""
+    seo_sheet_tab: str = "SEO"
+    seo_sheet_range: str = "A:Z"
+
     # Channel & YouTube metadata defaults
     channel_niche: str = "personal finance and business"
     channel_language: str = "en"
@@ -164,6 +172,10 @@ class PipelineConfig:
             youtube_client_secret=_env_str(source, "YOUTUBE_CLIENT_SECRET"),
             youtube_refresh_token=_env_str(source, "YOUTUBE_REFRESH_TOKEN"),
             gemini_api_key=_env_str(source, "GEMINI_API_KEY"),
+            channel_id=_env_str(source, "CHANNEL_ID"),
+            seo_sheet_id=_env_str(source, "SEO_SHEET_ID"),
+            seo_sheet_tab=_env_str(source, "SEO_SHEET_TAB", default="SEO"),
+            seo_sheet_range=_env_str(source, "SEO_SHEET_RANGE", default="A:Z"),
             channel_niche=_env_str(source, "CHANNEL_NICHE", default="personal finance and business"),
             channel_language=_env_str(source, "CHANNEL_LANGUAGE", default="en"),
             default_youtube_category_id=_env_str(

@@ -4,6 +4,10 @@ A modular, public-repository-safe, mobile-first automation system powered by **G
 
 > **Zero PC required:** Configure secrets and trigger `simulate` / `doctor` / `dry_run` / `live` runs straight from a mobile browser or the GitHub Mobile app. See [`docs/STEP_BY_STEP_ROMAN_URDU.md`](docs/STEP_BY_STEP_ROMAN_URDU.md) (Roman Urdu) or [`docs/MOBILE_SETUP_CHECKLIST.md`](docs/MOBILE_SETUP_CHECKLIST.md) (English).
 
+> **Multiple channels?** One `CHANNELS_JSON` secret drives an unlimited number of YouTube channels, each with its own Drive folder, OAuth token, ledger, niche, and publish schedule. See [`docs/MULTI_CHANNEL_AND_SHEETS.md`](docs/MULTI_CHANNEL_AND_SHEETS.md).
+
+> **Review SEO in a spreadsheet?** Set `SEO_SHEET_ID` and the pipeline uses your Sheet's title/description/tags first, falling back to Gemini for anything you leave blank.
+
 ---
 
 ## Architecture Overview
@@ -77,6 +81,7 @@ Google Drive Folder (watched inbox)
 │   └── youtube_pipeline.yml             # Scheduled & mobile-dispatched Drive -> YouTube pipeline
 ├── docs/
 │   ├── STEP_BY_STEP_ROMAN_URDU.md       # Zero-PC setup guide in Roman Urdu (exact taps & links)
+│   ├── MULTI_CHANNEL_AND_SHEETS.md      # Multi-channel CHANNELS_JSON + Google Sheets SEO override
 │   └── MOBILE_SETUP_CHECKLIST.md        # Step-by-step no-PC setup & GitHub Secrets guide
 ├── tests/                               # Comprehensive unit, integration & binary media test suite
 ├── .env.example                         # Environment variable reference (placeholder values only)

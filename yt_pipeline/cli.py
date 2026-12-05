@@ -10,6 +10,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from yt_pipeline.ai_analyzer import GeminiRestClient, GeminiVideoAnalyzer
+from yt_pipeline.channels import load_channels
 from yt_pipeline.config import PipelineConfig
 from yt_pipeline.drive_client import GoogleDriveClient
 from yt_pipeline.media_inspector import inspect_video_quality
@@ -54,6 +55,17 @@ def build_parser() -> argparse.ArgumentParser:
     run_flag = parser.add_mutually_exclusive_group()
     run_flag.add_argument("--dry-run", action="store_true", help="Force dry-run mode (no YouTube upload)")
     run_flag.add_argument("--live", action="store_true", help="Force live upload mode")
+
+    parser.add_argument(
+        "--channel",
+        metavar="ID",
+        help="Run only this channel id from CHANNELS_JSON (default: every configured channel)",
+    )
+    parser.add_argument(
+        "--list-channels",
+        action="store_true",
+        help="Print every channel id discovered in CHANNELS_JSON and exit",
+    )
     return parser
 
 
@@ -106,7 +118,68 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(payload, indent=2))
         return 0 if tech.passed else 1
 
-    # Standard pipeline run (live or dry_run)
+    # ---------------------------------------------------------------
+    # Multi-channel dispatch (CHANNELS_JSON). Empty list => single channel.
+    # ---------------------------------------------------------------
+    channels, channel_problems = load_channels()
+    for problem in channel_problems:
+        print(f"[CHANNELS] {problem}")
+        emit_annotation("warning", "CHANNELS_JSON", problem)
+
+    if args.list_channels:
+        if not channels:
+            print("[CHANNELS] No CHANNELS_JSON configured (single-channel mode).")
+            return 0
+        print(f"[CHANNELS] {len(channels)} channel(s) configured:")
+        for ch in channels:
+            print(f"  - {ch.channel_id}  ({ch.name})  drive={ch.drive_folder_id}")
+        return 0
+
+    if channels:
+        selected = channels
+        if args.channel:
+            wanted = args.channel.strip().lower()
+            selected = [ch for ch in channels if ch.channel_id == wanted]
+            if not selected:
+                msg = f"Channel '{args.channel}' not found in CHANNELS_JSON."
+                print(f"[FATAL] {msg}")
+                emit_annotation("error", "Channel selection", msg)
+                return 1
+
+        failed_channels = 0
+        for channel in selected:
+            print("")
+            print("#" * 68)
+            print(f"# CHANNEL: {channel.channel_id} ({channel.name})")
+            print("#" * 68)
+            channel_config = channel.to_config(config)
+            if args.dry_run:
+                channel_config = replace(channel_config, dry_run=True)
+            elif args.live:
+                channel_config = replace(channel_config, dry_run=False)
+            try:
+                report = _run_single_channel(channel_config)
+                if report.failed_count > 0:
+                    failed_channels += 1
+            except Exception as exc:  # noqa: BLE001
+                failed_channels += 1
+                err = f"Channel '{channel.channel_id}' crashed: {describe_error(exc)}"
+                print(f"[ERROR] {err}")
+                emit_annotation("error", f"Channel {channel.channel_id}", err)
+
+        print("")
+        print(
+            f"[CHANNELS] Finished {len(selected)} channel(s); "
+            f"{failed_channels} reported failures."
+        )
+        return 1 if failed_channels else 0
+
+    report = _run_single_channel(config)
+    return 1 if report.failed_count > 0 else 0
+
+
+def _run_single_channel(config: PipelineConfig) -> "object":
+    """Build the client stack for one channel config and run a single pipeline pass."""
     quota = QuotaTracker(
         youtube_daily_limit=config.youtube_daily_quota_limit,
         youtube_upload_cost=config.youtube_upload_quota_cost,
@@ -131,8 +204,7 @@ def main(argv: list[str] | None = None) -> int:
         uploader=uploader,
         quota_tracker=quota,
     )
-    report = orchestrator.run()
-    return 1 if report.failed_count > 0 else 0
+    return orchestrator.run()
 
 
 if __name__ == "__main__":
