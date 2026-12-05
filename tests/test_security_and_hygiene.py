@@ -166,3 +166,30 @@ def test_redact_secrets_preserves_public_service_account_metadata():
     assert "generativelanguage.googleapis.com" in redacted
     assert "secretkeyid123456" not in redacted
 
+
+
+def test_diagnose_catches_client_id_and_secret_swapped():
+    from yt_pipeline.security import diagnose_youtube_oauth_shape
+
+    ok, msg = diagnose_youtube_oauth_shape(
+        None,
+        client_id_override="GOCSPX-SomethingLooksLikeSecret",
+        client_secret_override="abc.apps.googleusercontent.com",
+        refresh_token_override="1//refresh",
+    )
+    assert ok is False
+    assert "GOCSPX-" in msg
+
+
+def test_diagnose_names_missing_client_id_with_actionable_hint():
+    from yt_pipeline.security import diagnose_youtube_oauth_shape
+
+    ok, msg = diagnose_youtube_oauth_shape(
+        None,
+        client_id_override="",
+        client_secret_override="GOCSPX-realSecret",
+        refresh_token_override="1//refresh",
+    )
+    assert ok is False
+    assert "missing client_id" in msg
+    assert "apps.googleusercontent.com" in msg
