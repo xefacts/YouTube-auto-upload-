@@ -2,7 +2,7 @@
 
 A modular, public-repository-safe, mobile-first automation system powered by **GitHub Actions (free public runners)**, **Google Drive API v3**, **OpenCV + FFmpeg technical A/V quality gates**, **Gemini Multimodal AI**, **semantic topic deduplication**, **narrative sequencing**, and **YouTube Data API v3**.
 
-> **Zero PC required:** Configure secrets and trigger `simulate` / `doctor` / `dry_run` / `live` runs straight from a mobile browser or the GitHub Mobile app. See [`docs/MOBILE_SETUP_CHECKLIST.md`](docs/MOBILE_SETUP_CHECKLIST.md).
+> **Zero PC required:** Configure secrets and trigger `simulate` / `doctor` / `dry_run` / `live` runs straight from a mobile browser or the GitHub Mobile app. See [`docs/STEP_BY_STEP_ROMAN_URDU.md`](docs/STEP_BY_STEP_ROMAN_URDU.md) (Roman Urdu) or [`docs/MOBILE_SETUP_CHECKLIST.md`](docs/MOBILE_SETUP_CHECKLIST.md) (English).
 
 ---
 
@@ -76,6 +76,7 @@ Google Drive Folder (watched inbox)
 │   ├── ci_tests.yml                     # Zero-secret CI: hygiene audit + unit/integration tests + simulation
 │   └── youtube_pipeline.yml             # Scheduled & mobile-dispatched Drive -> YouTube pipeline
 ├── docs/
+│   ├── STEP_BY_STEP_ROMAN_URDU.md       # Zero-PC setup guide in Roman Urdu (exact taps & links)
 │   └── MOBILE_SETUP_CHECKLIST.md        # Step-by-step no-PC setup & GitHub Secrets guide
 ├── tests/                               # Comprehensive unit, integration & binary media test suite
 ├── .env.example                         # Environment variable reference (placeholder values only)

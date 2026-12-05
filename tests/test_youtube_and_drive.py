@@ -238,3 +238,46 @@ def test_run_doctor_tests_gemini_even_when_drive_folder_id_missing(tmp_path: Pat
     fake_client.generate_text.assert_called_once()  # Gemini was still probed!
 
 
+
+
+def test_load_drive_credentials_falls_back_to_youtube_oauth_for_drive_scope():
+    """One OAuth token minted with Drive + YouTube scopes can serve both integrations."""
+    from yt_pipeline.drive_client import load_drive_credentials
+
+    cfg = PipelineConfig(
+        google_service_account_json="",
+        youtube_client_id="cid.apps.googleusercontent.com",
+        youtube_client_secret="csecret",
+        youtube_refresh_token="1//refresh-token-value",
+    )
+
+    fake_creds = Mock()
+    fake_creds.refresh = Mock()
+    with patch(
+        "yt_pipeline.drive_client.UserCredentials", return_value=fake_creds
+    ) as cred_ctor:
+        assert load_drive_credentials(cfg) is fake_creds
+
+    kwargs = cred_ctor.call_args.kwargs
+    assert kwargs["refresh_token"] == "1//refresh-token-value"
+    assert kwargs["scopes"] == ["https://www.googleapis.com/auth/drive"]
+    fake_creds.refresh.assert_called_once()
+
+
+def test_bounded_auth_request_forces_short_timeout():
+    from yt_pipeline.retry import build_bounded_auth_request
+
+    seen: dict[str, object] = {}
+    req = build_bounded_auth_request(timeout=17)
+
+    class _Resp:
+        status = 200
+
+        def __init__(self, **kwargs):
+            seen.update(kwargs)
+
+    original = req.__class__.__mro__[1]
+    with patch.object(original, "__call__", lambda self, *a, **kw: _Resp(**kw)):
+        req("https://oauth2.googleapis.com/token", method="POST", body=b"")
+
+    assert seen["timeout"] == 17

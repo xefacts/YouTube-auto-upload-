@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from typing import Callable, TypeVar
 
 import requests
+from google.auth.transport.requests import Request
 from googleapiclient.errors import HttpError
 
 from yt_pipeline.security import redact_secrets
@@ -15,6 +16,29 @@ from yt_pipeline.security import redact_secrets
 T = TypeVar("T")
 
 RETRYABLE_HTTP_CODES: frozenset[int] = frozenset({408, 500, 502, 503, 504})
+
+
+def build_bounded_auth_request(timeout: int = 25) -> Request:
+    """Return a google-auth Request whose token HTTP calls always enforce a bounded timeout.
+
+    google-auth defaults to a 120s timeout, so a stalled token endpoint can hang a whole
+    GitHub Actions job. Wrapping it keeps credential refreshes fast and predictable.
+    """
+    base_req = Request()
+    bound = max(5, int(timeout))
+
+    class _BoundedRequest(Request):
+        def __call__(self, url, method="GET", body=None, headers=None, timeout=bound, **kwargs):
+            return base_req(
+                url,
+                method=method,
+                body=body,
+                headers=headers,
+                timeout=bound,
+                **kwargs,
+            )
+
+    return _BoundedRequest()
 
 
 class PipelineAPIError(RuntimeError):

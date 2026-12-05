@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Protocol
 
-from google.auth.transport.requests import Request
 from google.oauth2 import service_account
 from google.oauth2.credentials import Credentials as UserCredentials
 from googleapiclient.discovery import build
@@ -13,7 +12,7 @@ from googleapiclient.http import MediaIoBaseDownload
 
 from yt_pipeline.config import PipelineConfig
 from yt_pipeline.models import DriveVideo
-from yt_pipeline.retry import retry_with_backoff
+from yt_pipeline.retry import build_bounded_auth_request, retry_with_backoff
 from yt_pipeline.security import (
     extract_oauth_fields,
     parse_json_secret,
@@ -74,12 +73,18 @@ def load_drive_credentials(config: PipelineConfig):
             client_secret=fields["client_secret"],
             scopes=list(DRIVE_SCOPES),
         )
-        retry_with_backoff(lambda: creds.refresh(Request()), label="drive oauth token refresh")
+        retry_with_backoff(
+            lambda: creds.refresh(build_bounded_auth_request(timeout=25)),
+            label="drive oauth token refresh",
+            max_attempts=2,
+        )
         return creds
 
     raise RuntimeError(
-        "No Google Drive credentials configured. Set GOOGLE_SERVICE_ACCOUNT_JSON "
-        "(recommended) in GitHub Secrets. See docs/MOBILE_SETUP_CHECKLIST.md."
+        "No Google Drive credentials configured. Set GOOGLE_SERVICE_ACCOUNT_JSON (Service Account JSON) "
+        "OR provide YouTube OAuth credentials (YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / "
+        "YOUTUBE_REFRESH_TOKEN) whose refresh token was minted with the Drive scope "
+        "(https://www.googleapis.com/auth/drive). See docs/MOBILE_SETUP_CHECKLIST.md."
     )
 
 
@@ -93,6 +98,14 @@ def _describe_drive_error(exc: Exception) -> RuntimeError | None:
             "deleted or its Google Cloud project was removed. Create a new Service Account JSON key "
             "in Google Cloud Console, update the GitHub Secret, and share your Drive folder with its "
             "client_email (Editor). See docs/MOBILE_SETUP_CHECKLIST.md."
+        )
+    if "insufficient" in text or "invalid_scope" in text or "scope" in text and "drive" in text:
+        return RuntimeError(
+            "Google Drive access was denied for the configured credential (missing Drive scope or the "
+            "folder is not shared with it). Re-mint the YouTube OAuth refresh token in OAuth Playground "
+            "with BOTH scopes — https://www.googleapis.com/auth/drive and "
+            "https://www.googleapis.com/auth/youtube.upload — or share the Drive folder with the "
+            "Service Account client_email as Editor. See docs/MOBILE_SETUP_CHECKLIST.md."
         )
     return None
 

@@ -99,21 +99,10 @@ def load_youtube_oauth_payload(config: PipelineConfig) -> dict[str, Any] | None:
 
 
 def build_bounded_auth_request(timeout: int = 25) -> Request:
-    """Return a google-auth Request whose HTTP calls always enforce a bounded timeout."""
-    base_req = Request()
+    """Backwards-compatible re-export; implemented in yt_pipeline.retry."""
+    from yt_pipeline.retry import build_bounded_auth_request as _impl
 
-    class _BoundedRequest(Request):
-        def __call__(self, url, method="GET", body=None, headers=None, timeout=timeout, **kwargs):
-            return base_req(
-                url,
-                method=method,
-                body=body,
-                headers=headers,
-                timeout=timeout,
-                **kwargs,
-            )
-
-    return _BoundedRequest()
+    return _impl(timeout)
 
 
 def resolve_youtube_credentials(config: PipelineConfig, *, timeout: int = 25) -> UserCredentials:

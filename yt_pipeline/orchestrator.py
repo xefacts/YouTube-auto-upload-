@@ -276,14 +276,17 @@ def run_doctor(config: PipelineConfig) -> int:
     else:
         summary_rows.append(("Gemini API", "SKIP", "GEMINI_API_KEY not set"))
 
-    # 2. Google Drive live check (tests Service Account auth even if folder ID isn't set yet)
+    # 2. Google Drive live check (Service Account JSON, or YouTube OAuth fallback with Drive scope)
     has_sa = bool(config.google_service_account_json.strip()) or Path(
         config.google_service_account_file
     ).exists()
-    if has_sa:
+    has_oauth = bool(
+        config.youtube_refresh_token.strip() or config.youtube_oauth_json.strip()
+    ) or Path(config.youtube_oauth_file).exists()
+    if has_sa or has_oauth:
         try:
             from yt_pipeline.drive_client import load_drive_credentials
-            from yt_pipeline.youtube_uploader import build_bounded_auth_request
+            from yt_pipeline.retry import build_bounded_auth_request
 
             creds = load_drive_credentials(config)
             creds.refresh(build_bounded_auth_request(timeout=20))
@@ -318,7 +321,13 @@ def run_doctor(config: PipelineConfig) -> int:
             summary_rows.append(("Google Drive", "FAIL", msg))
             fatal += 1
     else:
-        summary_rows.append(("Google Drive", "SKIP", "GOOGLE_SERVICE_ACCOUNT_JSON not set"))
+        summary_rows.append(
+            (
+                "Google Drive",
+                "SKIP",
+                "No Drive credentials: set GOOGLE_SERVICE_ACCOUNT_JSON or YouTube OAuth secrets",
+            )
+        )
 
     # 3. YouTube OAuth live refresh check
     try:
