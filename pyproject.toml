@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=66"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yt-auto-upload-pipeline"
+version = "2.0.0"
+description = "Autonomous Google Drive -> Multimodal AI Review & Deep SEO -> Topic Deduplication & Narrative Sequencing -> YouTube Auto-Upload Pipeline"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+include = ["yt_pipeline*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra -q"

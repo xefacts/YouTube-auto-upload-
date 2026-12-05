@@ -1,0 +1,5 @@
+# Development & CI testing dependencies (no secrets required)
+-r requirements.txt
+pytest==9.2.0
+pytest-cov==7.1.0
+imageio-ffmpeg==0.8.2

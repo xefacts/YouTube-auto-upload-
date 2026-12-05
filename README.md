@@ -1,176 +1,119 @@
-# YouTube Auto-Upload Pipeline
+# Autonomous YouTube Auto-Upload Pipeline
 
-GitHub Actions + Python. Niche: **personal finance and business**.
-Saari video history Google Sheet mein rehti hai.
+A modular, public-repository-safe, mobile-first automation system powered by **GitHub Actions (free public runners)**, **Google Drive API v3**, **OpenCV + FFmpeg technical A/V quality gates**, **Gemini Multimodal AI**, **semantic topic deduplication**, **narrative sequencing**, and **YouTube Data API v3**.
 
-## Rules (fixed)
+> **Zero PC required:** Configure secrets and trigger `simulate` / `doctor` / `dry_run` / `live` runs straight from a mobile browser or the GitHub Mobile app. See [`docs/STEP_BY_STEP_ROMAN_URDU.md`](docs/STEP_BY_STEP_ROMAN_URDU.md) (Roman Urdu) or [`docs/MOBILE_SETUP_CHECKLIST.md`](docs/MOBILE_SETUP_CHECKLIST.md) (English).
 
-| Rule | Value |
-| --- | --- |
-| Niche | personal finance and business |
-| Videos per US day | max **2** |
-| Slots | **14:00 ET** and **20:00 ET** |
-| Quality gate | AI score **< 8.5/10 (85/100) → ignore** |
-| Topics | one topic = one video (Sheet history + in-batch) |
-| Topic source | first-frame on-screen text or first spoken line (not the filename) |
-| Metadata | Gemini writes title / description / tags |
-| History | Google Sheet `15jAt6HUoOrucNA-79y8u7hunq7vUUIBMrTOOeiG-618` |
+---
 
-## How runs are triggered
+## Architecture Overview
 
-| Trigger | Uploads? | Notes |
-| --- | --- | --- |
-| `schedule` (cron `0 16,23 * * *`) | yes (live) | runs before the 14:00/20:00 ET slots |
-| **Actions → Run workflow** (`workflow_dispatch`) | only if `dry_run` is unchecked | the checkbox defaults to **dry run** |
-| `repository_dispatch` (`event_type=publish`) | yes, unless `client_payload[dry_run]=true` | works with a token that only has `contents: write` |
-| `push` to `main` / `arena/**` | **never** | always a dry run, keeps merges safe |
-
-Manual dry run from the command line (Arena/GitHub App token):
-
-```bash
-gh api -X POST repos/OWNER/REPO/dispatches \
-  -f event_type=publish -f client_payload[dry_run]=true
+```text
+Google Drive Folder (watched inbox)
+        │
+        ▼
+[1] Streamed Ephemeral Download (1 video on disk at a time; immediate cleanup in finally)
+        │
+        ▼
+[2] Local Technical A/V Quality Gate (Zero API cost)
+    ├─ Corrupt / truncated container check + SHA-256 duplicate binary check
+    ├─ Duration & resolution guard
+    ├─ Multi-point black/blank frame ratio + Laplacian blur + frozen stream check
+    └─ FFmpeg audio track presence, silence (-55 dB), and clipping distortion check
+        │ (extracts timestamp-labeled storyboard + keyframes + compact audio)
+        ▼
+[3] Multimodal Gemini Review & Deep Video-Specific SEO
+    ├─ Visual + audio content quality score (0-100) & off-topic/incomplete rejection
+    ├─ Deep video-grounded title, description, verified chapters, tags & category
+    ├─ Programmatic Anti-Generic SEO Guard (+ automatic 1-shot grounded repair)
+    └─ Topic intelligence (canonical topic, theme cluster, difficulty, prereqs, next topics)
+        │
+        ▼
+[4] Multi-Layer Topic Deduplication (against published + queued + current batch)
+    └─ File ID · SHA-256 · normalized canonical topic · lexical/keyword cosine · semantic embeddings
+        │
+        ▼
+[5] Smart Narrative Sequencer & Channel Pacing
+    ├─ Cooldown hours & daily upload cap (quality + consistency over spam)
+    ├─ Foundational -> Intermediate -> Advanced progression & prerequisite ordering
+    ├─ Logical continuity boost (next_logical_topics) & theme diversity anti-repetition
+    └─ Peak-slot scheduling (optional RFC3339 publishAt)
+        │
+        ▼
+[6] YouTube Data API v3 Resumable Upload + Atomic State Ledger Update
+    ├─ Daily quota guard + exponential backoff retries
+    ├─ Immediate atomic write to state/published_history.json (committed with [skip ci])
+    ├─ Optional Drive move to Processed / Rejected folders
+    └─ Immediate deletion of all temporary media + Mobile Markdown Job Summary
 ```
 
-Live run:
+---
 
-```bash
-gh api -X POST repos/OWNER/REPO/dispatches \
-  -f event_type=publish -f client_payload[dry_run]=false
+## Repository Structure
+
+```text
+.
+├── main.py                              # Clean CLI entrypoint
+├── yt_pipeline/
+│   ├── config.py                        # Typed env-driven config (zero hardcoded secrets/IDs)
+│   ├── models.py                        # Dataclasses across all pipeline stages
+│   ├── security.py                      # Secret redaction, credential diagnostics, safe SHA-256 fingerprints
+│   ├── retry.py                         # Exponential backoff + jitter & API QuotaTracker
+│   ├── media_cleanup.py                 # Guaranteed per-video temp workspace cleanup + disk guard
+│   ├── media_inspector.py               # OpenCV + FFmpeg technical A/V quality gate & storyboard builder
+│   ├── ai_analyzer.py                   # Gemini REST multimodal review + Deep SEO + Anti-Generic Guard
+│   ├── state_ledger.py                  # Atomic Git-tracked state/published_history.json manager
+│   ├── deduplicator.py                  # 4-layer exact + lexical + semantic embedding deduplication
+│   ├── sequencer.py                     # Narrative progression, prerequisites, theme diversity & pacing
+│   ├── drive_client.py                  # Google Drive v3 folder watcher & chunked downloader
+│   ├── youtube_uploader.py              # YouTube Data API v3 OAuth + quota-guarded resumable uploader
+│   ├── orchestrator.py                  # End-to-end streaming orchestrator + mobile Markdown summary
+│   ├── simulation.py                    # Built-in zero-secret offline simulation with real synthetic MP4s
+│   └── cli.py                           # CLI command router
+├── state/
+│   └── published_history.json           # Persistent public-safe channel ledger
+├── .github/workflows/
+│   ├── ci_tests.yml                     # Zero-secret CI: hygiene audit + unit/integration tests + simulation
+│   └── youtube_pipeline.yml             # Scheduled & mobile-dispatched Drive -> YouTube pipeline
+├── docs/
+│   ├── STEP_BY_STEP_ROMAN_URDU.md       # Zero-PC setup guide in Roman Urdu (exact taps & links)
+│   └── MOBILE_SETUP_CHECKLIST.md        # Step-by-step no-PC setup & GitHub Secrets guide
+├── tests/                               # Comprehensive unit, integration & binary media test suite
+├── .env.example                         # Environment variable reference (placeholder values only)
+└── .gitignore                           # Strict public-repo safety (blocks all secrets & video files)
 ```
 
-> `gh workflow run ...` needs the `Actions: write` permission. The Arena GitHub App
-> connection only has `contents: write`, so it returns *403 Resource not accessible
-> by integration*. Use the Actions UI button or the `repository_dispatch` calls above.
+---
 
-## What a run does
+## Public Repo Safety Guarantees
 
-1. Read the Sheet history (used files, used topics, booked slots).
-2. Scan Drive `Raw_Videos` + local `videos/`.
-3. First frame (OCR) + first 20s audio (first spoken line) → Gemini.
-4. Score **< 85 (8.5/10)** → `LOW_QUALITY`; known topic → `DUPLICATE_TOPIC`.
-5. Pick the next open **14:00 / 20:00 ET** slots (max 2 per US day).
-6. Gemini SEO title / description / tags → YouTube `publishAt` (private until then).
-7. Log every decision in the Sheet; uploaded Drive files move to `Processed`.
+- **Zero hardcoded secrets or private folder IDs** anywhere in code or workflows (enforced by automated static secret-hygiene tests in CI).
+- **Automatic log redaction** strips loaded secrets and Google key/token patterns (`AIza...`, `ya29...`, `1//...`, PEM private keys) from logs, errors, step summaries, and ledger entries.
+- **Immediate ephemeral cleanup:** Only 1 video is downloaded onto the runner at a time inside an isolated temporary workspace that is deleted immediately in a `finally` block after inspection or upload — plus a final workflow cleanup sweep (`if: always()`).
+- **Safe default triggers:** Manual `workflow_dispatch` defaults to `mode: dry_run` and `privacy_status: private`. Scheduled runs pause cleanly with a notice until your secrets are configured.
 
-Dry runs write `DRY_RUN` rows and never upload, and `DRY_RUN`/`FAILED` rows stay
-retryable on the next run.
+---
 
-## Secrets
+## Mobile GitHub Actions Controls
 
-Repo → **Settings → Secrets and variables → Actions**
+Open **Actions -> YouTube Auto-Upload Pipeline -> Run workflow**:
 
-| Secret | Required | Purpose |
-| --- | --- | --- |
-| `GOOGLE_CREDENTIALS_JSON` | yes | Service account (Drive + Sheet) |
-| `GEMINI_API_KEY` | yes | Gemini |
-| `YOUTUBE_TOKEN_JSON` | yes for live runs | YouTube user OAuth JSON |
+| Mode | Uploads to YouTube? | Mutates Ledger? | Purpose |
+| --- | --- | --- | --- |
+| `simulate` | No | No | Zero-secret end-to-end test using synthetic MP4 videos |
+| `doctor` | No | No | Live check of Drive, Gemini, YouTube OAuth, ffmpeg, and disk |
+| `dry_run` *(default)* | No | No | Full Drive + quality + AI SEO + dedupe + sequencing preview |
+| `live` | **Yes** | **Yes** | Uploads approved picks and commits `state/published_history.json` |
 
-`YOUTUBE_TOKEN_JSON` must contain the OAuth fields (`client_id`, `client_secret`,
-`refresh_token`); aliases and nested `installed`/`web` client files are understood
-too, but only a refresh token keeps working long term. Two ways to provide it:
+---
 
-1. **Regenerate the JSON** locally with a Desktop OAuth client:
-
-   ```bash
-   pip install google-auth-oauthlib
-   python tools/get_youtube_token.py --client-secret client_secret_xxx.json
-   ```
-
-2. **Split secrets** (no local tooling): keep `YOUTUBE_TOKEN_JSON` as-is (it
-   already carries `client_id`/`client_secret`) and add
-   `YOUTUBE_REFRESH_TOKEN` (a refresh token minted for the *same* OAuth client,
-   e.g. via the OAuth 2.0 Playground with the `youtube.upload` scope).
-   `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` are also honoured as overrides.
-
-   The pipeline tries every combination of payload/split client credentials and
-   refresh tokens, so a refresh token minted with a *different* OAuth client than
-   the one stored in `YOUTUBE_TOKEN_JSON` still works. `invalid_grant` means the
-   refresh token itself is dead: it was revoked, it expired (consent screen still
-   in **Testing** expires refresh tokens after 7 days) or it belongs to a deleted
-   client - mint a fresh one.
-
-Service-account email ko Sheet aur Drive folders (Raw + Processed) **Editor** share karein.
-
-Sheet: `15jAt6HUoOrucNA-79y8u7hunq7vUUIBMrTOOeiG-618`
-
-Columns: Logged At · Source File · Source Id · Title · Description · Tags · Topic · Score · Status · Scheduled For (ET) · YouTube Video ID · Notes
-
-Status: `SCHEDULED`, `DRY_RUN`, `LOW_QUALITY`, `DUPLICATE_TOPIC`, `IGNORED`, `FAILED`
-
-## Diagnostics
-
-Each run performs two preflight steps before the pipeline:
-
-* `python main.py --validate-credentials` – offline JSON shape check (field **names**
-  only, never values).
-* `python main.py --doctor` – live checks: Sheet/tab access, Drive raw + processed
-  folders, Gemini model discovery + a tiny probe, YouTube token refresh, ffmpeg.
-
-A broken YouTube token is only a warning in dry-run mode (dry runs never upload)
-and a hard error in live mode. The free Gemini tier allows only **20 requests per
-model per day**, so the pipeline spends one request per video plus one doctor
-probe; pin a lighter model with the `GEMINI_MODEL` repository variable
-(Settings -> Secrets and variables -> Actions -> Variables) when the quota is
-tight, or enable billing. Failures are reported as GitHub check annotations
-and in the run's job summary; secret values are redacted from every log line.
-
-## Troubleshooting
-
-### Job fails in ~2 seconds with "recent account payments have failed"
-
-The Actions job never starts, so nothing in the repo can fix it. Open
-**Settings → Billing & plans** (user settings, not the repo) and either settle the
-failed payment or raise the Actions spending limit. Until then every scheduled,
-dispatched and push run fails instantly, and no dry-run result is produced.
-
-### `invalid_grant: Bad Request` on the YouTube token
-
-Google refuses the refresh token. The pipeline now prints the diagnosis with the
-error, and it always comes down to one of:
-
-1. **The token was minted with a different OAuth client** than the
-   `client_id` / `client_secret` used at runtime — the most common cause. In the
-   [OAuth 2.0 Playground](https://developers.google.com/oauthplayground) open the
-   gear icon and tick **Use your own OAuth credentials** *before* step 1, then use
-   that same client id/secret in `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET`.
-   `python tools/get_youtube_token.py --client-secret client_secret_xxx.json`
-   cannot hit this trap because it uses one client for both steps.
-2. **Consent screen still in Testing** — refresh tokens expire after 7 days. Move
-   the app to Production or re-mint weekly.
-3. **Revoked / recreated client** — check
-   <https://myaccount.google.com/permissions> and the Cloud Console credentials
-   list.
-
-A dead refresh token can only be replaced, never repaired. Secrets are never
-printed: the doctor log shows `client_id=fp:…` / `refresh_token=fp:…`
-fingerprints (first 12 hex chars of the SHA-256) so you can confirm which secret
-CI actually loaded:
+## Local Commands (Optional)
 
 ```bash
-# fingerprint only - the secret itself is never typed or echoed
-tr -d '\n' < refresh_token.txt | sha256sum | cut -c1-12
-```
-
-(A trailing newline is ignored, so a value pasted into a file and the value read
-from the secret produce the same fingerprint.)
-
-## Dependencies
-
-`requirements.txt` is a fully pinned CPython 3.11 runtime lock (including
-transitive dependencies). The workflow installs the wheel-only lock without
-running pip's backtracking resolver, then runs `pip check` and the rule tests.
-Gemini is called over the REST API, so the deprecated `google-generativeai`
-package is no longer needed; the model is auto-discovered for the API key
-(`GEMINI_MODEL=auto`, override with a concrete model id if required).
-
-## Local
-
-```bash
-pip install -r requirements.txt
-export GEMINI_API_KEY=...
-# client_secret.json (+ optional youtube_token.json) repo root par
-python main.py --validate-credentials
-python main.py --doctor
-DRY_RUN=true python main.py
+pip install -r requirements-dev.txt
+pytest -v                              # Run full unit + integration + hygiene test suite
+python main.py --simulate              # Run 2-cycle offline E2E simulation on real synthetic MP4s
+python main.py --inspect sample.mp4    # Inspect a single local video with the technical quality gate
+python main.py --validate-config       # Offline check of secrets & ledger schema
+DRY_RUN=true python main.py --doctor   # Preflight live API diagnostics
 ```

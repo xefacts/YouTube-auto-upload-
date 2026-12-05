@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "updated_at": null,
+  "channel": {
+    "niche": "configurable via CHANNEL_NICHE",
+    "ledger_notes": "Persistent public-safe state ledger tracking uploaded videos, semantic topics, queued videos, and rejected files. Zero secrets or private media are ever stored here."
+  },
+  "published": [],
+  "queued": [],
+  "rejected": [],
+  "run_stats": {
+    "total_runs": 0,
+    "last_run_at": null,
+    "last_run_mode": null,
+    "last_run_summary": null
+  }
+}
