@@ -35,6 +35,7 @@ from yt_pipeline.retry import QuotaExhaustedError, QuotaTracker, describe_error
 from yt_pipeline.security import (
     diagnose_youtube_oauth_shape,
     emit_annotation,
+    fingerprint,
     parse_json_secret,
     redact_secrets,
     validate_service_account_shape,
@@ -232,6 +233,18 @@ def run_doctor(config: PipelineConfig) -> int:
         ("YOUTUBE_CLIENT_SECRET", bool(config.youtube_client_secret.strip())),
         ("YOUTUBE_REFRESH_TOKEN", bool(config.youtube_refresh_token.strip())),
     ]
+
+    # Safe fingerprints help spot a swapped/updated secret across runs without leaking values.
+    fp_lines: list[str] = []
+    for name, value in (
+        ("YOUTUBE_CLIENT_ID", config.youtube_client_id),
+        ("YOUTUBE_CLIENT_SECRET", config.youtube_client_secret),
+        ("YOUTUBE_REFRESH_TOKEN", config.youtube_refresh_token),
+    ):
+        if value.strip():
+            fp_lines.append(f"{name}=fp:{fingerprint(value.strip())}")
+    if fp_lines:
+        print("  fingerprint: " + " · ".join(fp_lines), flush=True)
     print("Secret inventory (set / not set):", flush=True)
     for name, present in inventory:
         print(f"  {'[SET]   ' if present else '[MISSING]'} {name}", flush=True)
@@ -375,6 +388,14 @@ def run_doctor(config: PipelineConfig) -> int:
     ]
     for comp, st, det in summary_rows:
         md_lines.append(f"| {comp} | `{st}` | {redact_secrets(det).replace('|', '/')} |")
+
+    if fp_lines:
+        md_lines.extend(
+            ["", "### Credential fingerprints (safe hashes, not values)", "", "| Name | Fingerprint |", "| --- | --- |"]
+        )
+        for line in fp_lines:
+            name, _, fp = line.partition("=")
+            md_lines.append(f"| `{name}` | `{fp}` |")
 
     md_lines.extend(["", "### Secret inventory", "", "| Secret / Variable | State |", "| --- | --- |"])
     for name, present in inventory:
