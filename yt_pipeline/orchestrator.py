@@ -217,6 +217,25 @@ def run_doctor(config: PipelineConfig) -> int:
     fatal = 0
     summary_rows: list[tuple[str, str, str]] = []
 
+    # Secret inventory (booleans only — never values). Makes "which secret is missing"
+    # obvious right at the top of the Job Summary on a phone screen.
+    inventory = [
+        ("GEMINI_API_KEY", bool(config.gemini_api_key.strip())),
+        (
+            "GOOGLE_SERVICE_ACCOUNT_JSON",
+            bool(config.google_service_account_json.strip())
+            or Path(config.google_service_account_file).exists(),
+        ),
+        ("GOOGLE_DRIVE_FOLDER_ID", bool(config.drive_folder_id.strip())),
+        ("GOOGLE_DRIVE_PROCESSED_FOLDER_ID", bool(config.drive_processed_folder_id.strip())),
+        ("YOUTUBE_CLIENT_ID", bool(config.youtube_client_id.strip())),
+        ("YOUTUBE_CLIENT_SECRET", bool(config.youtube_client_secret.strip())),
+        ("YOUTUBE_REFRESH_TOKEN", bool(config.youtube_refresh_token.strip())),
+    ]
+    print("Secret inventory (set / not set):", flush=True)
+    for name, present in inventory:
+        print(f"  {'[SET]   ' if present else '[MISSING]'} {name}", flush=True)
+
     ok_offline, ok_list, prob_list = validate_config_offline(config)
     for item in ok_list:
         print(f"  [OK] {item}")
@@ -356,6 +375,11 @@ def run_doctor(config: PipelineConfig) -> int:
     ]
     for comp, st, det in summary_rows:
         md_lines.append(f"| {comp} | `{st}` | {redact_secrets(det).replace('|', '/')} |")
+
+    md_lines.extend(["", "### Secret inventory", "", "| Secret / Variable | State |", "| --- | --- |"])
+    for name, present in inventory:
+        md_lines.append(f"| `{name}` | {'✅ set' if present else '❌ MISSING'} |")
+
     write_step_summary("\n".join(md_lines) + "\n")
 
     print("=" * 68)
