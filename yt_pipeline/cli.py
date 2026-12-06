@@ -10,6 +10,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from yt_pipeline.ai_analyzer import GeminiRestClient, GeminiVideoAnalyzer
+from yt_pipeline.channel_report import ChannelOutcome, render_multi_channel_rollup
 from yt_pipeline.channels import load_channels
 from yt_pipeline.config import PipelineConfig
 from yt_pipeline.drive_client import GoogleDriveClient
@@ -20,7 +21,7 @@ from yt_pipeline.orchestrator import (
     validate_config_offline,
 )
 from yt_pipeline.retry import QuotaTracker, describe_error
-from yt_pipeline.security import emit_annotation
+from yt_pipeline.security import emit_annotation, write_step_summary
 from yt_pipeline.simulation import run_offline_simulation
 from yt_pipeline.youtube_uploader import YouTubeAPIUploader
 
@@ -146,36 +147,103 @@ def main(argv: list[str] | None = None) -> int:
                 emit_annotation("error", "Channel selection", msg)
                 return 1
 
-        failed_channels = 0
-        for channel in selected:
+        # One channel crashing must never stop the others. Each outcome is
+        # collected so the roll-up can be printed once, at the end.
+        outcomes: list[ChannelOutcome] = []
+        for index, channel in enumerate(selected, start=1):
             print("")
             print("#" * 68)
-            print(f"# CHANNEL: {channel.channel_id} ({channel.name})")
+            print(f"# CHANNEL {index}/{len(selected)}: {channel.channel_id} ({channel.name})")
             print("#" * 68)
             channel_config = channel.to_config(config)
             if args.dry_run:
                 channel_config = replace(channel_config, dry_run=True)
             elif args.live:
                 channel_config = replace(channel_config, dry_run=False)
+            # Safety gate: refuse to upload to the wrong channel. Only enforced
+            # when the channel pins `youtube_channel_id`; a lookup failure is
+            # fatal for live runs and a warning for dry runs.
+            blocked = _verify_target_channel(channel_config, channel.channel_id)
+            if blocked:
+                outcomes.append(
+                    ChannelOutcome(
+                        channel_id=channel.channel_id,
+                        name=channel.name,
+                        error=blocked,
+                    )
+                )
+                continue
+
             try:
                 report = _run_single_channel(channel_config)
-                if report.failed_count > 0:
-                    failed_channels += 1
+                outcomes.append(
+                    ChannelOutcome(
+                        channel_id=channel.channel_id,
+                        name=channel.name,
+                        report=report,
+                    )
+                )
             except Exception as exc:  # noqa: BLE001
-                failed_channels += 1
                 err = f"Channel '{channel.channel_id}' crashed: {describe_error(exc)}"
                 print(f"[ERROR] {err}")
                 emit_annotation("error", f"Channel {channel.channel_id}", err)
+                outcomes.append(
+                    ChannelOutcome(
+                        channel_id=channel.channel_id,
+                        name=channel.name,
+                        error=err,
+                    )
+                )
 
+        failed_channels = sum(1 for o in outcomes if not o.ok)
+        rollup = render_multi_channel_rollup(outcomes)
         print("")
+        print(rollup)
+        write_step_summary(rollup)
         print(
-            f"[CHANNELS] Finished {len(selected)} channel(s); "
+            f"[CHANNELS] Finished {len(outcomes)} channel(s); "
             f"{failed_channels} reported failures."
         )
         return 1 if failed_channels else 0
 
     report = _run_single_channel(config)
     return 1 if report.failed_count > 0 else 0
+
+
+def _verify_target_channel(config: PipelineConfig, channel_id: str) -> str:
+    """Return an error string when uploads must be blocked, else ``""``.
+
+    Catches the single most dangerous multi-channel mistake: a refresh token that
+    belongs to a different YouTube account. Cost is 1 quota unit per channel.
+    """
+    if not config.expected_channel_id.strip():
+        return ""
+    try:
+        from yt_pipeline.channel_identity import (
+            describe_identity_for_logs,
+            verify_channel_identity,
+        )
+
+        ok, result = verify_channel_identity(
+            config, expected_channel_id=config.expected_channel_id
+        )
+    except Exception as exc:  # noqa: BLE001
+        if config.dry_run:
+            print(f"  [warn] Channel identity check skipped: {describe_error(exc)}")
+            return ""
+        return f"Channel identity check failed: {describe_error(exc)}"
+
+    if ok:
+        print(f"  [identity] token -> {describe_identity_for_logs(result)}")
+        return ""
+
+    msg = describe_identity_for_logs(result)
+    print(f"  [BLOCKED] {msg}")
+    emit_annotation("error", f"Channel {channel_id}", msg)
+    if config.dry_run:
+        # A dry run publishes nothing, so surfacing the mismatch is enough.
+        return ""
+    return msg
 
 
 def _run_single_channel(config: PipelineConfig) -> "object":

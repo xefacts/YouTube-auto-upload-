@@ -73,6 +73,8 @@ class ChannelDefinition:
     min_quality_score: int = -1
     seo_sheet_id: str = ""
     seo_sheet_tab: str = ""
+    # Optional safety pin: the YouTube channel id this token must upload to.
+    youtube_channel_id: str = ""
     raw: dict[str, Any] = field(default_factory=dict, repr=False)
 
     def to_config(self, base: PipelineConfig) -> PipelineConfig:
@@ -127,6 +129,8 @@ class ChannelDefinition:
         if self.seo_sheet_id:
             overrides["seo_sheet_id"] = self.seo_sheet_id
             overrides["seo_sheet_tab"] = self.seo_sheet_tab or "SEO"
+        if self.youtube_channel_id:
+            overrides["expected_channel_id"] = self.youtube_channel_id
         # Per-channel work dir keeps concurrent downloads from colliding.
         overrides["work_dir"] = base.work_dir / self.channel_id
 
@@ -260,6 +264,9 @@ def load_channels(
                 min_quality_score=_as_int(resolved.get("min_quality_score"), -1),
                 seo_sheet_id=str(resolved.get("seo_sheet_id") or "").strip(),
                 seo_sheet_tab=str(resolved.get("seo_sheet_tab") or "").strip(),
+                youtube_channel_id=str(
+                    resolved.get("youtube_channel_id") or ""
+                ).strip(),
                 raw=dict(entry),
             )
         )

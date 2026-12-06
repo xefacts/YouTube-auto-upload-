@@ -402,6 +402,30 @@ def run_doctor(config: PipelineConfig) -> int:
     for name, present in inventory:
         md_lines.append(f"| `{name}` | {'✅ set' if present else '❌ MISSING'} |")
 
+    # Per-channel preflight. A four-channel setup with three expired tokens used
+    # to show a single green tick; now every channel is checked and listed.
+    try:
+        from yt_pipeline.channel_doctor import doctor_channels, render_channel_doctor_table
+
+        ch_results, ch_problems = doctor_channels(config)
+        for problem in ch_problems:
+            emit_annotation("warning", "CHANNELS_JSON", problem)
+            print(f"  [WARN] {problem}", flush=True)
+        table = render_channel_doctor_table(ch_results)
+        if table:
+            print(table, flush=True)
+            md_lines.append(table.rstrip())
+            for res in ch_results:
+                for comp, status, detail in res.checks:
+                    if status == "FAIL":
+                        emit_annotation("error", f"Doctor: {res.channel_id}", f"{comp}: {detail}")
+                        fatal += 1
+                    elif status == "WARN":
+                        emit_annotation("warning", f"Doctor: {res.channel_id}", f"{comp}: {detail}")
+    except Exception as exc:  # noqa: BLE001
+        # Doctor must never crash because of a diagnostic helper.
+        print(f"  [WARN] Per-channel preflight skipped: {describe_error(exc)}", flush=True)
+
     write_step_summary("\n".join(md_lines) + "\n")
 
     print("=" * 68)
