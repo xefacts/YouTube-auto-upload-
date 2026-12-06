@@ -242,6 +242,31 @@ Actions → YouTube Auto-Upload Pipeline → Run workflow → mode: doctor
   - health   (Healthy Living) drive=1PqR...
 ```
 
+### 4.1b Multi-channel roll-up (naya)
+
+Run ke aakhir me ek table aata hai — phone par foran samajh aata hai:
+
+```
+## Multi-Channel Run Summary
+
+**3 channel(s)** · 1 uploaded · 4 queued · 1 failed
+
+| Channel | Status | Discovered | Uploaded | Queued | Rejected | Failed |
+| --- | --- | --- | --- | --- | --- | --- |
+| `finance` (Money Matters) | 🎬 `UPLOADED` | 4 | 1 | 2 | 0 | 0 |
+| `gaming` (Gaming Lab) | ✅ `OK` | 2 | 0 | 2 | 0 | 0 |
+| `health` (Healthy Living) | 💥 `CRASHED` | 0 | 0 | 0 | 0 | 1 |
+```
+
+**Status ka matlab:**
+
+| Symbol | Status | Matlab |
+|---|---|---|
+| 🎬 | `UPLOADED` | Is run me is channel par video gayi |
+| ✅ | `OK` | Sab theek, is run me kuch upload nahi hua |
+| ⚠️ | `FAILED` | Upload try hua lekin fail |
+| 💥 | `CRASHED` | Channel shuru hi nahi ho paya (credential/config issue) |
+
 ### 4.2 Dry run (kuch upload nahi)
 ```
 mode: dry_run
@@ -305,6 +330,38 @@ python main.py --list-channels
 | `min_quality_score` | optional | `85` | AI quality bar (0-100) |
 | `seo_sheet_id` | optional | `"1Sheet..."` | Per-channel SEO sheet |
 | `seo_sheet_tab` | optional | `"SEO"` | Sheet tab name |
+| `youtube_channel_id` | **recommended** | `"UCxxxx..."` | Safety pin: token isi channel ka hona chahiye |
+
+---
+
+## 🛡️ Safety: `youtube_channel_id` (bohot zaroori)
+
+**Masla:** Agar galti se `gaming` ka token `finance` channel me lag jaye, to videos **galat channel** par chali jayengi. Undo nahi hota.
+
+**Hal:** Har channel me `youtube_channel_id` daal dein:
+
+```json
+{
+  "id": "finance",
+  "youtube_refresh_token": "env:YOUTUBE_REFRESH_TOKEN_FINANCE",
+  "youtube_channel_id": "UC_x8QePqx4QLs4EYcOWpPTqcg"
+}
+```
+
+Ab har run se **pehle** pipeline `channels.list?mine=true` call karti hai (sirf **1 quota unit**) aur verify karti hai ke token kis channel ka hai.
+
+| Natija | Kya hota hai |
+|---|---|
+| ✅ Match | `[identity] token -> Money Matters (@moneymatters) [UC_x8Qe...]` |
+| ❌ Mismatch (live) | **Upload ruk jata hai** — `WRONG CHANNEL: ... Upload aborted before anything was published` |
+| ❌ Mismatch (dry-run) | Warning milti hai, kuch upload nahi hota |
+| ⚪ Field nahi diya | Kuch block nahi hota (purana behaviour), doctor me `WARN` |
+
+> 💡 **Channel ID kahan milega?**
+> YouTube Studio → **Settings** → **Channel** → **Advanced settings** → **Channel ID** (`UC...` se shuru)
+> Ya `https://www.youtube.com/@apka-handle` kholein → page source me `channelId` **UC...**
+
+> 💡 Ye field **optional** hai lekin 4+ channels ke sath **bohot recommended**. Ek galti se bachne ke liye 1 quota unit sasti qeemat hai.
 
 ---
 
@@ -342,6 +399,8 @@ Aapki video ka ledger entry dekhein:
 | Ek channel fail, baqi chal rahe | ✅ Yeh by design hai | Fail wale ka error dekhein |
 | `invalid_grant` sirf ek channel par | Us token ki mushkil | `YOUTUBE_REFRESH_TOKEN_<ID>` dobara banayein |
 | Sheet ka title use nahi hua | Filename match nahi | Sheet me **exact** filename likhein (extension ke sath) |
+| `WRONG CHANNEL: ... Upload aborted` | Token doosre channel ka hai | Us channel ke `youtube_refresh_token` ko check karein, ya `youtube_channel_id` theek karein |
+| Videos dobara upload ho rahi hain | Per-channel ledger commit nahi hua (fixed in latest) | Latest version pull karein; ledger ab `state/published_history_<id>.json` me jata hai |
 
 ---
 

@@ -91,6 +91,8 @@ class PipelineConfig:
     seo_sheet_range: str = "A:Z"
 
     # Channel & YouTube metadata defaults
+    # Pins the YouTube channel this token must resolve to (empty = do not enforce).
+    expected_channel_id: str = ""
     channel_niche: str = "personal finance and business"
     channel_language: str = "en"
     default_youtube_category_id: str = "27"
@@ -176,6 +178,7 @@ class PipelineConfig:
             seo_sheet_id=_env_str(source, "SEO_SHEET_ID"),
             seo_sheet_tab=_env_str(source, "SEO_SHEET_TAB", default="SEO"),
             seo_sheet_range=_env_str(source, "SEO_SHEET_RANGE", default="A:Z"),
+            expected_channel_id=_env_str(source, "YOUTUBE_CHANNEL_ID", default=""),
             channel_niche=_env_str(source, "CHANNEL_NICHE", default="personal finance and business"),
             channel_language=_env_str(source, "CHANNEL_LANGUAGE", default="en"),
             default_youtube_category_id=_env_str(
