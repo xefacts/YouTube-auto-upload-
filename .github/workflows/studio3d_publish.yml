@@ -55,10 +55,14 @@ jobs:
         run: |
           if [ -d dist_final/subtitles ]; then cp dist_final/subtitles/*.srt dist_final/; fi
           ls -lh dist_final/
-      - name: Install Drive delivery deps
+      - name: Install Drive delivery & packaging deps
         run: |
           pip install -q google-api-core==2.33.0 google-api-python-client==2.201.0 google-auth==2.61.0 \
-            google-auth-httplib2==0.4.4 googleapis-common-protos==1.75.0 requests==2.34.2
+            google-auth-httplib2==0.4.4 googleapis-common-protos==1.75.0 requests==2.34.2 \
+            numpy==1.26.4 pillow imageio-ffmpeg
+      - name: Run QA gate, generate YouTube chapters & verify thumbnails
+        run: |
+          python -m studio3d.tools.package_metadata --dir dist_final
       - name: Upload final MP4s, thumbnails, subtitles & QA to Google Drive + GitHub Release
         run: |
           python -m studio3d.deliver --dir dist_final \

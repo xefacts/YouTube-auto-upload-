@@ -166,6 +166,7 @@ jobs:
         with:
           name: blend-projects-ep${{ matrix.ep }}
           path: artifacts/blends/*.blend
+          if-no-files-found: error
           compression-level: 1
           retention-days: 7
 

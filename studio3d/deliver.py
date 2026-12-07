@@ -28,6 +28,7 @@ MIME_MAP = {
     ".json": "application/json",
     ".srt": "text/plain",
     ".txt": "text/plain",
+    ".md": "text/markdown",
     ".zip": "application/zip",
     ".blend": "application/octet-stream",
 }
