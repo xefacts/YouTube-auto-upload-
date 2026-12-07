@@ -46,14 +46,9 @@ jobs:
         id: src
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            eval "$(python - <<'EOF'
-import json
-d = json.load(open("studio3d/triggers/publish.json"))
-print(f"RID={d['run_id']}")
-print(f"WORKERS={d.get('workers', 120)}")
-print(f"CHUNK={d.get('chunk_size', 40)}")
-EOF
-)"
+            RID=$(python -c "import json; d=json.load(open('studio3d/triggers/publish.json')); print(d['run_id'])")
+            WORKERS=$(python -c "import json; d=json.load(open('studio3d/triggers/publish.json')); print(d.get('workers', 120))")
+            CHUNK=$(python -c "import json; d=json.load(open('studio3d/triggers/publish.json')); print(d.get('chunk_size', 40))")
           else
             RID="${{ inputs.run_id }}"
             WORKERS="${{ inputs.workers }}"
@@ -124,18 +119,4 @@ EOF
             --title "Studio3D — How the Internet Actually Works (6-Part 720p 3D Explainer Series)" 2>&1 | tee deliver.log
       - name: Post diagnostics to commit comment if anything failed
         if: failure()
-        run: |
-          python - <<'EOF'
-import os, subprocess
-from pathlib import Path
-parts = [f"Studio3D publish run `{os.environ['GITHUB_RUN_ID']}` failed. Last log lines:"]
-for name in ("assemble.log", "package.log", "deliver.log"):
-    p = Path(name)
-    if p.exists():
-        tail = "\n".join(p.read_text(errors="replace").splitlines()[-45:])
-        parts.append(f"### {name}\n```\n{tail}\n```")
-body = "\n\n".join(parts)[:60000]
-repo = os.environ["GITHUB_REPOSITORY"]
-sha = os.environ["GITHUB_SHA"]
-subprocess.run(["gh", "api", f"repos/{repo}/commits/{sha}/comments", "-f", f"body={body}"], check=False)
-EOF
+        run: python -m studio3d.tools.report_failure
