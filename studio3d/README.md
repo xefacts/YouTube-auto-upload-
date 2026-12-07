@@ -33,4 +33,20 @@ python -m studio3d.farm --plan 2 --chunk-size 40
 python -m studio3d.farm --local --jobs 2 --samples 8    # local 2-worker render
 python -m studio3d.farm --blends                        # export packed .blend projects
 python -m studio3d.assemble_episode --ep 0              # stitch + mux + QA + metadata
+python -m studio3d.tools.package_metadata --dir artifacts/final   # QA gate + >=3 YouTube chapters + upload guide
+python -m studio3d.deliver --dir artifacts/final        # resumable Drive upload + GitHub Release
+```
+
+## Cloud runs & delivery
+New workflows on a non-default branch cannot be invoked via `gh workflow run` until merged into `main`,
+so branch-scoped path triggers are used (leaving `main` untouched):
+- `studio3d/triggers/smoke.json` / `full.json` → `Studio3D Parallel Render Farm` (smoke vs full auto-detected from changed trigger file).
+- `studio3d/triggers/blends.json` → `Studio3D Export Blend Projects` (6 packed `.blend` ZIPs → Drive + release `studio3d-blends-v1`).
+- `studio3d/triggers/publish.json` (`{"run_id": <farm_run_id>}`) → `Studio3D Publish Final Videos`
+  (downloads `final-episodes` inside Actions, runs `package_metadata` QA gate, uploads to Drive folder
+  `1E0aAb4vPbqtkgpOeRuWsq9zZmZaqxjdE` + release `studio3d-v1`). Zero re-rendering.
+
+Monitor any run:
+```bash
+python studio3d/tools/monitor_farm.py <run_id>
 ```
