@@ -165,7 +165,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: blend-projects-ep${{ matrix.ep }}
-          path: artifacts/blends/ep${{ matrix.ep }}_*.blend
+          path: artifacts/blends/*.blend
           compression-level: 1
           retention-days: 7
 

@@ -1,0 +1,91 @@
+name: Studio3D Export Blend Projects
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/f9337097-youtube-auto-upload
+    paths:
+      - "studio3d/triggers/blends.json"
+
+permissions:
+  contents: write
+
+env:
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  blends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        ep: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install headless X11/GL runtime libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libxext6
+      - name: Install Blender bpy
+        run: |
+          pip install -q bpy==4.5.17 numpy==1.26.4 pillow imageio-ffmpeg opencv-python-headless==4.10.0.84
+      - name: Export packed .blend projects for Episode ${{ matrix.ep }}
+        run: |
+          python -m studio3d.farm --blends --ep ${{ matrix.ep }}
+          ls -lh artifacts/blends/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blend-projects-ep${{ matrix.ep }}
+          path: artifacts/blends/*.blend
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 7
+
+  publish:
+    needs: blends
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON || secrets.GOOGLE_CREDENTIALS_JSON }}
+      YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON || secrets.YOUTUBE_TOKEN_JSON }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.GOOGLE_CLIENT_ID || secrets.CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.GOOGLE_CLIENT_SECRET || secrets.CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.GOOGLE_REFRESH_TOKEN || secrets.REFRESH_TOKEN }}
+      GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID || secrets.DRIVE_FOLDER_ID || vars.GOOGLE_DRIVE_FOLDER_ID || vars.DRIVE_FOLDER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install Drive delivery deps
+        run: |
+          pip install -q google-api-core==2.33.0 google-api-python-client==2.201.0 google-auth==2.61.0 \
+            google-auth-httplib2==0.4.4 googleapis-common-protos==1.75.0 requests==2.34.2
+      - name: Download all .blend artifacts & zip per episode
+        uses: actions/download-artifact@v4
+        with:
+          pattern: blend-projects-ep*
+          path: work_blends
+      - name: Package episode .blend archives
+        run: |
+          mkdir -p dist_blends
+          for d in work_blends/blend-projects-ep*; do
+            ep=$(basename "$d")
+            (cd "$d" && zip -q -1 -r "../../dist_blends/Studio3D_Blender_Projects_${ep}.zip" .)
+          done
+          ls -lh dist_blends/
+      - name: Deliver .blend archives to Google Drive & GitHub Release
+        run: |
+          python -m studio3d.deliver --dir dist_blends --pattern "*.zip" \
+            --tag studio3d-blends-v1 --title "Studio3D — Blender 4.5 .blend Project Files (All 81 Shots)"

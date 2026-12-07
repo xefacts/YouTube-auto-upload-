@@ -1,0 +1,66 @@
+name: Studio3D Publish Final Videos
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Render farm run ID whose final-episodes artifact to publish"
+        required: true
+        default: "47743553464"
+  push:
+    branches:
+      - arena/f9337097-youtube-auto-upload
+    paths:
+      - "studio3d/triggers/publish.json"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON || secrets.GOOGLE_CREDENTIALS_JSON }}
+      YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON || secrets.YOUTUBE_TOKEN_JSON }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.GOOGLE_CLIENT_ID || secrets.CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.GOOGLE_CLIENT_SECRET || secrets.CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.GOOGLE_REFRESH_TOKEN || secrets.REFRESH_TOKEN }}
+      GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID || secrets.DRIVE_FOLDER_ID || vars.GOOGLE_DRIVE_FOLDER_ID || vars.DRIVE_FOLDER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Resolve source render run ID
+        id: src
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            RID=$(python -c "import json; print(json.load(open('studio3d/triggers/publish.json'))['run_id'])")
+          else
+            RID="${{ inputs.run_id }}"
+          fi
+          echo "run_id=$RID" >> "$GITHUB_OUTPUT"
+          echo "Publishing artifacts from render run $RID"
+      - name: Download final-episodes artifact from render run
+        uses: actions/download-artifact@v4
+        with:
+          name: final-episodes
+          run-id: ${{ steps.src.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dist_final
+      - name: Flatten subtitles folder into release package
+        run: |
+          if [ -d dist_final/subtitles ]; then cp dist_final/subtitles/*.srt dist_final/; fi
+          ls -lh dist_final/
+      - name: Install Drive delivery deps
+        run: |
+          pip install -q google-api-core==2.33.0 google-api-python-client==2.201.0 google-auth==2.61.0 \
+            google-auth-httplib2==0.4.4 googleapis-common-protos==1.75.0 requests==2.34.2
+      - name: Upload final MP4s, thumbnails, subtitles & QA to Google Drive + GitHub Release
+        run: |
+          python -m studio3d.deliver --dir dist_final \
+            --pattern "*" --tag studio3d-v1 \
+            --title "Studio3D — How the Internet Actually Works (6-Part 720p 3D Explainer Series)"
