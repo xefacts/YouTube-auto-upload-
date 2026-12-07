@@ -1,0 +1,2183 @@
+{
+ "part": 6,
+ "language": "en",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 7.16,
+   "text": "as Alaska. Seven minutes after the first blast, Tonga's internet went dead. For the people"
+  },
+  {
+   "start": 7.16,
+   "end": 13.84,
+   "text": "of Tonga, the outside world went almost silent. At first, the only contact was through a handful"
+  },
+  {
+   "start": 13.84,
+   "end": 19.42,
+   "text": "of satellite links, and even later, connections stayed limited. That's why countries need"
+  },
+  {
+   "start": 19.42,
+   "end": 26.02,
+   "text": "more than one cable. Tonga had just one. Here's what happened under the water. Debris"
+  },
+  {
+   "start": 26.02,
+   "end": 31.2,
+   "text": "from the eruption plunged back into the sea and down the volcano's steep underwater slopes."
+  },
+  {
+   "start": 31.94,
+   "end": 38.72,
+   "text": "That set off torrents of sediment, racing across the sea floor at up to 76 miles an hour or 122"
+  },
+  {
+   "start": 38.72,
+   "end": 45.32,
+   "text": "kilometers an hour. They wrecked cables as far as 62 miles or 100 kilometers from the volcano."
+  },
+  {
+   "start": 46.1,
+   "end": 53.08,
+   "text": "Some parts of Tonga's cable ended up buried under 72 feet or 22 meters of rubble. Scientists"
+  },
+  {
+   "start": 53.08,
+   "end": 58.34,
+   "text": "later worked out how fast the flows moved by timing when the cable broke. It's a trick"
+  },
+  {
+   "start": 58.34,
+   "end": 64.2,
+   "text": "first used in 1929 when an underwater landslide off Newfoundland broke the telegraph cables"
+  },
+  {
+   "start": 64.2,
+   "end": 71.08,
+   "text": "between America and Europe, one after another. The flows at Tonga were much faster. To fix"
+  },
+  {
+   "start": 71.08,
+   "end": 76.5,
+   "text": "the cable, Tonga needed a repair ship. It was the reliance, the same ship we saw earlier."
+  },
+  {
+   "start": 77.05,
+   "end": 82.82,
+   "text": "It had been here before. In 2019, a ship's anchor was blamed for cutting this same cable,"
+  },
+  {
+   "start": 83.42,
+   "end": 88.66,
+   "text": "and the reliance took two weeks to get there and fix it. This time, it set off from Papua"
+  },
+  {
+   "start": 88.66,
+   "end": 95.84,
+   "text": "New Guinea, almost 3,000 miles or 5,000 kilometers away. When the crew found the cable, it wasn't"
+  },
+  {
+   "start": 95.84,
+   "end": 102.92,
+   "text": "just cut. It had broken in many places, along a 50 mile stretch or 80 kilometers. One section"
+  },
+  {
+   "start": 102.92,
+   "end": 109.22,
+   "text": "had been shoved 3 miles or 5 kilometers away. Working through bad weather, the crew hauled"
+  },
+  {
+   "start": 109.22,
+   "end": 115.28,
+   "text": "the pieces up from deep water and joined in new cable. After 38 days, Tonga's internet"
+  },
+  {
+   "start": 115.28,
+   "end": 121.98,
+   "text": "came back, and the calls from family overseas came flooding in. All of this grew from something"
+  },
+  {
+   "start": 121.98,
+   "end": 128.0,
+   "text": "tiny. The first message ever sent on the network that became the internet went out in 1969."
+  },
+  {
+   "start": 128.0,
+   "end": 134.28,
+   "text": "A programmer tried to log in to a computer at another research center. The L and the O"
+  },
+  {
+   "start": 134.28,
+   "end": 141.22,
+   "text": "got through. Then the system crashed. So the first message was just low, as in low and"
+  },
+  {
+   "start": 141.22,
+   "end": 147.94,
+   "text": "behold. Today, about 6 billion people are online, around three quarters of everyone on Earth."
+  },
+  {
+   "start": 148.6,
+   "end": 157.98,
+   "text": "The internet feels like it's in the air. But as one ocean scientist put it, the cloud"
+  },
+  {
+   "start": 157.98,
+   "end": 160.9,
+   "text": "is one, give it a like and subscribe. Thanks for watching."
+  }
+ ],
+ "words": [
+  {
+   "w": "as",
+   "start": 0.0,
+   "end": 0.36
+  },
+  {
+   "w": "Alaska.",
+   "start": 0.36,
+   "end": 0.64
+  },
+  {
+   "w": "Seven",
+   "start": 1.72,
+   "end": 2.22
+  },
+  {
+   "w": "minutes",
+   "start": 2.22,
+   "end": 2.48
+  },
+  {
+   "w": "after",
+   "start": 2.48,
+   "end": 2.78
+  },
+  {
+   "w": "the",
+   "start": 2.78,
+   "end": 3.04
+  },
+  {
+   "w": "first",
+   "start": 3.04,
+   "end": 3.3
+  },
+  {
+   "w": "blast,",
+   "start": 3.3,
+   "end": 3.58
+  },
+  {
+   "w": "Tonga's",
+   "start": 4.34,
+   "end": 4.76
+  },
+  {
+   "w": "internet",
+   "start": 4.76,
+   "end": 4.96
+  },
+  {
+   "w": "went",
+   "start": 4.96,
+   "end": 5.48
+  },
+  {
+   "w": "dead.",
+   "start": 5.48,
+   "end": 5.86
+  },
+  {
+   "w": "For",
+   "start": 6.66,
+   "end": 6.8
+  },
+  {
+   "w": "the",
+   "start": 6.8,
+   "end": 6.9
+  },
+  {
+   "w": "people",
+   "start": 6.9,
+   "end": 7.16
+  },
+  {
+   "w": "of",
+   "start": 7.16,
+   "end": 7.32
+  },
+  {
+   "w": "Tonga,",
+   "start": 7.32,
+   "end": 7.74
+  },
+  {
+   "w": "the",
+   "start": 8.12,
+   "end": 8.24
+  },
+  {
+   "w": "outside",
+   "start": 8.24,
+   "end": 8.48
+  },
+  {
+   "w": "world",
+   "start": 8.48,
+   "end": 9.0
+  },
+  {
+   "w": "went",
+   "start": 9.0,
+   "end": 9.38
+  },
+  {
+   "w": "almost",
+   "start": 9.38,
+   "end": 9.8
+  },
+  {
+   "w": "silent.",
+   "start": 9.8,
+   "end": 10.32
+  },
+  {
+   "w": "At",
+   "start": 11.1,
+   "end": 11.42
+  },
+  {
+   "w": "first,",
+   "start": 11.42,
+   "end": 11.64
+  },
+  {
+   "w": "the",
+   "start": 12.06,
+   "end": 12.14
+  },
+  {
+   "w": "only",
+   "start": 12.14,
+   "end": 12.38
+  },
+  {
+   "w": "contact",
+   "start": 12.38,
+   "end": 12.86
+  },
+  {
+   "w": "was",
+   "start": 12.86,
+   "end": 13.2
+  },
+  {
+   "w": "through",
+   "start": 13.2,
+   "end": 13.38
+  },
+  {
+   "w": "a",
+   "start": 13.38,
+   "end": 13.48
+  },
+  {
+   "w": "handful",
+   "start": 13.48,
+   "end": 13.84
+  },
+  {
+   "w": "of",
+   "start": 13.84,
+   "end": 14.06
+  },
+  {
+   "w": "satellite",
+   "start": 14.06,
+   "end": 14.34
+  },
+  {
+   "w": "links,",
+   "start": 14.34,
+   "end": 14.82
+  },
+  {
+   "w": "and",
+   "start": 15.28,
+   "end": 15.48
+  },
+  {
+   "w": "even",
+   "start": 15.48,
+   "end": 15.64
+  },
+  {
+   "w": "later,",
+   "start": 15.64,
+   "end": 15.98
+  },
+  {
+   "w": "connections",
+   "start": 16.28,
+   "end": 16.6
+  },
+  {
+   "w": "stayed",
+   "start": 16.6,
+   "end": 17.14
+  },
+  {
+   "w": "limited.",
+   "start": 17.14,
+   "end": 17.54
+  },
+  {
+   "w": "That's",
+   "start": 18.38,
+   "end": 18.68
+  },
+  {
+   "w": "why",
+   "start": 18.68,
+   "end": 18.78
+  },
+  {
+   "w": "countries",
+   "start": 18.78,
+   "end": 19.06
+  },
+  {
+   "w": "need",
+   "start": 19.06,
+   "end": 19.42
+  },
+  {
+   "w": "more",
+   "start": 19.42,
+   "end": 19.74
+  },
+  {
+   "w": "than",
+   "start": 19.74,
+   "end": 19.98
+  },
+  {
+   "w": "one",
+   "start": 19.98,
+   "end": 20.2
+  },
+  {
+   "w": "cable.",
+   "start": 20.2,
+   "end": 20.46
+  },
+  {
+   "w": "Tonga",
+   "start": 21.22,
+   "end": 21.58
+  },
+  {
+   "w": "had",
+   "start": 21.58,
+   "end": 21.96
+  },
+  {
+   "w": "just",
+   "start": 21.96,
+   "end": 22.28
+  },
+  {
+   "w": "one.",
+   "start": 22.28,
+   "end": 22.56
+  },
+  {
+   "w": "Here's",
+   "start": 23.48,
+   "end": 23.76
+  },
+  {
+   "w": "what",
+   "start": 23.76,
+   "end": 23.86
+  },
+  {
+   "w": "happened",
+   "start": 23.86,
+   "end": 24.18
+  },
+  {
+   "w": "under",
+   "start": 24.18,
+   "end": 24.52
+  },
+  {
+   "w": "the",
+   "start": 24.52,
+   "end": 24.82
+  },
+  {
+   "w": "water.",
+   "start": 24.82,
+   "end": 25.06
+  },
+  {
+   "w": "Debris",
+   "start": 25.74,
+   "end": 26.02
+  },
+  {
+   "w": "from",
+   "start": 26.02,
+   "end": 26.24
+  },
+  {
+   "w": "the",
+   "start": 26.24,
+   "end": 26.42
+  },
+  {
+   "w": "eruption",
+   "start": 26.42,
+   "end": 26.66
+  },
+  {
+   "w": "plunged",
+   "start": 26.66,
+   "end": 27.22
+  },
+  {
+   "w": "back",
+   "start": 27.22,
+   "end": 27.74
+  },
+  {
+   "w": "into",
+   "start": 27.74,
+   "end": 28.0
+  },
+  {
+   "w": "the",
+   "start": 28.0,
+   "end": 28.16
+  },
+  {
+   "w": "sea",
+   "start": 28.16,
+   "end": 28.42
+  },
+  {
+   "w": "and",
+   "start": 28.42,
+   "end": 28.8
+  },
+  {
+   "w": "down",
+   "start": 28.8,
+   "end": 29.1
+  },
+  {
+   "w": "the",
+   "start": 29.1,
+   "end": 29.26
+  },
+  {
+   "w": "volcano's",
+   "start": 29.26,
+   "end": 29.9
+  },
+  {
+   "w": "steep",
+   "start": 29.9,
+   "end": 30.16
+  },
+  {
+   "w": "underwater",
+   "start": 30.16,
+   "end": 30.64
+  },
+  {
+   "w": "slopes.",
+   "start": 30.64,
+   "end": 31.2
+  },
+  {
+   "w": "That",
+   "start": 31.94,
+   "end": 32.1
+  },
+  {
+   "w": "set",
+   "start": 32.1,
+   "end": 32.34
+  },
+  {
+   "w": "off",
+   "start": 32.34,
+   "end": 32.54
+  },
+  {
+   "w": "torrents",
+   "start": 32.54,
+   "end": 33.24
+  },
+  {
+   "w": "of",
+   "start": 33.24,
+   "end": 33.3
+  },
+  {
+   "w": "sediment,",
+   "start": 33.3,
+   "end": 33.58
+  },
+  {
+   "w": "racing",
+   "start": 34.0,
+   "end": 34.26
+  },
+  {
+   "w": "across",
+   "start": 34.26,
+   "end": 34.74
+  },
+  {
+   "w": "the",
+   "start": 34.74,
+   "end": 34.98
+  },
+  {
+   "w": "sea",
+   "start": 34.98,
+   "end": 35.14
+  },
+  {
+   "w": "floor",
+   "start": 35.14,
+   "end": 35.42
+  },
+  {
+   "w": "at",
+   "start": 35.42,
+   "end": 35.68
+  },
+  {
+   "w": "up",
+   "start": 35.68,
+   "end": 35.8
+  },
+  {
+   "w": "to",
+   "start": 35.8,
+   "end": 35.92
+  },
+  {
+   "w": "76",
+   "start": 35.92,
+   "end": 36.48
+  },
+  {
+   "w": "miles",
+   "start": 36.48,
+   "end": 37.0
+  },
+  {
+   "w": "an",
+   "start": 37.0,
+   "end": 37.18
+  },
+  {
+   "w": "hour",
+   "start": 37.18,
+   "end": 37.44
+  },
+  {
+   "w": "or",
+   "start": 37.44,
+   "end": 37.96
+  },
+  {
+   "w": "122",
+   "start": 37.96,
+   "end": 38.72
+  },
+  {
+   "w": "kilometers",
+   "start": 38.72,
+   "end": 39.3
+  },
+  {
+   "w": "an",
+   "start": 39.3,
+   "end": 39.3
+  },
+  {
+   "w": "hour.",
+   "start": 39.3,
+   "end": 40.04
+  },
+  {
+   "w": "They",
+   "start": 40.7,
+   "end": 40.8
+  },
+  {
+   "w": "wrecked",
+   "start": 40.8,
+   "end": 41.06
+  },
+  {
+   "w": "cables",
+   "start": 41.06,
+   "end": 41.5
+  },
+  {
+   "w": "as",
+   "start": 41.5,
+   "end": 41.78
+  },
+  {
+   "w": "far",
+   "start": 41.78,
+   "end": 42.0
+  },
+  {
+   "w": "as",
+   "start": 42.0,
+   "end": 42.18
+  },
+  {
+   "w": "62",
+   "start": 42.18,
+   "end": 42.68
+  },
+  {
+   "w": "miles",
+   "start": 42.68,
+   "end": 43.22
+  },
+  {
+   "w": "or",
+   "start": 43.22,
+   "end": 43.66
+  },
+  {
+   "w": "100",
+   "start": 43.66,
+   "end": 44.08
+  },
+  {
+   "w": "kilometers",
+   "start": 44.08,
+   "end": 44.36
+  },
+  {
+   "w": "from",
+   "start": 44.36,
+   "end": 44.96
+  },
+  {
+   "w": "the",
+   "start": 44.96,
+   "end": 45.06
+  },
+  {
+   "w": "volcano.",
+   "start": 45.06,
+   "end": 45.32
+  },
+  {
+   "w": "Some",
+   "start": 46.1,
+   "end": 46.4
+  },
+  {
+   "w": "parts",
+   "start": 46.4,
+   "end": 46.66
+  },
+  {
+   "w": "of",
+   "start": 46.66,
+   "end": 46.8
+  },
+  {
+   "w": "Tonga's",
+   "start": 46.8,
+   "end": 47.22
+  },
+  {
+   "w": "cable",
+   "start": 47.22,
+   "end": 47.4
+  },
+  {
+   "w": "ended",
+   "start": 47.4,
+   "end": 47.84
+  },
+  {
+   "w": "up",
+   "start": 47.84,
+   "end": 48.04
+  },
+  {
+   "w": "buried",
+   "start": 48.04,
+   "end": 48.32
+  },
+  {
+   "w": "under",
+   "start": 48.32,
+   "end": 48.68
+  },
+  {
+   "w": "72",
+   "start": 48.68,
+   "end": 49.22
+  },
+  {
+   "w": "feet",
+   "start": 49.22,
+   "end": 49.88
+  },
+  {
+   "w": "or",
+   "start": 49.88,
+   "end": 50.32
+  },
+  {
+   "w": "22",
+   "start": 50.32,
+   "end": 50.7
+  },
+  {
+   "w": "meters",
+   "start": 50.7,
+   "end": 51.36
+  },
+  {
+   "w": "of",
+   "start": 51.36,
+   "end": 51.72
+  },
+  {
+   "w": "rubble.",
+   "start": 51.72,
+   "end": 51.92
+  },
+  {
+   "w": "Scientists",
+   "start": 52.66,
+   "end": 53.08
+  },
+  {
+   "w": "later",
+   "start": 53.08,
+   "end": 53.2
+  },
+  {
+   "w": "worked",
+   "start": 53.2,
+   "end": 53.76
+  },
+  {
+   "w": "out",
+   "start": 53.76,
+   "end": 54.02
+  },
+  {
+   "w": "how",
+   "start": 54.02,
+   "end": 54.32
+  },
+  {
+   "w": "fast",
+   "start": 54.32,
+   "end": 54.68
+  },
+  {
+   "w": "the",
+   "start": 54.68,
+   "end": 54.9
+  },
+  {
+   "w": "flows",
+   "start": 54.9,
+   "end": 55.1
+  },
+  {
+   "w": "moved",
+   "start": 55.1,
+   "end": 55.52
+  },
+  {
+   "w": "by",
+   "start": 55.52,
+   "end": 56.02
+  },
+  {
+   "w": "timing",
+   "start": 56.02,
+   "end": 56.4
+  },
+  {
+   "w": "when",
+   "start": 56.4,
+   "end": 56.64
+  },
+  {
+   "w": "the",
+   "start": 56.64,
+   "end": 56.76
+  },
+  {
+   "w": "cable",
+   "start": 56.76,
+   "end": 56.94
+  },
+  {
+   "w": "broke.",
+   "start": 56.94,
+   "end": 57.26
+  },
+  {
+   "w": "It's",
+   "start": 57.94,
+   "end": 58.08
+  },
+  {
+   "w": "a",
+   "start": 58.08,
+   "end": 58.14
+  },
+  {
+   "w": "trick",
+   "start": 58.14,
+   "end": 58.34
+  },
+  {
+   "w": "first",
+   "start": 58.34,
+   "end": 58.64
+  },
+  {
+   "w": "used",
+   "start": 58.64,
+   "end": 58.98
+  },
+  {
+   "w": "in",
+   "start": 58.98,
+   "end": 59.26
+  },
+  {
+   "w": "1929",
+   "start": 59.26,
+   "end": 60.1
+  },
+  {
+   "w": "when",
+   "start": 60.1,
+   "end": 60.8
+  },
+  {
+   "w": "an",
+   "start": 60.8,
+   "end": 60.92
+  },
+  {
+   "w": "underwater",
+   "start": 60.92,
+   "end": 61.26
+  },
+  {
+   "w": "landslide",
+   "start": 61.26,
+   "end": 61.86
+  },
+  {
+   "w": "off",
+   "start": 61.86,
+   "end": 62.22
+  },
+  {
+   "w": "Newfoundland",
+   "start": 62.22,
+   "end": 62.66
+  },
+  {
+   "w": "broke",
+   "start": 62.66,
+   "end": 63.2
+  },
+  {
+   "w": "the",
+   "start": 63.2,
+   "end": 63.4
+  },
+  {
+   "w": "telegraph",
+   "start": 63.4,
+   "end": 63.76
+  },
+  {
+   "w": "cables",
+   "start": 63.76,
+   "end": 64.2
+  },
+  {
+   "w": "between",
+   "start": 64.2,
+   "end": 64.62
+  },
+  {
+   "w": "America",
+   "start": 64.62,
+   "end": 64.94
+  },
+  {
+   "w": "and",
+   "start": 64.94,
+   "end": 65.4
+  },
+  {
+   "w": "Europe,",
+   "start": 65.4,
+   "end": 65.68
+  },
+  {
+   "w": "one",
+   "start": 66.02,
+   "end": 66.36
+  },
+  {
+   "w": "after",
+   "start": 66.36,
+   "end": 66.82
+  },
+  {
+   "w": "another.",
+   "start": 66.82,
+   "end": 67.2
+  },
+  {
+   "w": "The",
+   "start": 67.88,
+   "end": 68.04
+  },
+  {
+   "w": "flows",
+   "start": 68.04,
+   "end": 68.24
+  },
+  {
+   "w": "at",
+   "start": 68.24,
+   "end": 68.42
+  },
+  {
+   "w": "Tonga",
+   "start": 68.42,
+   "end": 68.88
+  },
+  {
+   "w": "were",
+   "start": 68.88,
+   "end": 69.18
+  },
+  {
+   "w": "much",
+   "start": 69.18,
+   "end": 69.48
+  },
+  {
+   "w": "faster.",
+   "start": 69.48,
+   "end": 69.9
+  },
+  {
+   "w": "To",
+   "start": 70.8,
+   "end": 70.92
+  },
+  {
+   "w": "fix",
+   "start": 70.92,
+   "end": 71.08
+  },
+  {
+   "w": "the",
+   "start": 71.08,
+   "end": 71.32
+  },
+  {
+   "w": "cable,",
+   "start": 71.32,
+   "end": 71.54
+  },
+  {
+   "w": "Tonga",
+   "start": 71.96,
+   "end": 72.36
+  },
+  {
+   "w": "needed",
+   "start": 72.36,
+   "end": 72.54
+  },
+  {
+   "w": "a",
+   "start": 72.54,
+   "end": 72.84
+  },
+  {
+   "w": "repair",
+   "start": 72.84,
+   "end": 73.02
+  },
+  {
+   "w": "ship.",
+   "start": 73.02,
+   "end": 73.42
+  },
+  {
+   "w": "It",
+   "start": 74.02,
+   "end": 74.12
+  },
+  {
+   "w": "was",
+   "start": 74.12,
+   "end": 74.24
+  },
+  {
+   "w": "the",
+   "start": 74.24,
+   "end": 74.36
+  },
+  {
+   "w": "reliance,",
+   "start": 74.36,
+   "end": 74.62
+  },
+  {
+   "w": "the",
+   "start": 75.16,
+   "end": 75.36
+  },
+  {
+   "w": "same",
+   "start": 75.36,
+   "end": 75.56
+  },
+  {
+   "w": "ship",
+   "start": 75.56,
+   "end": 75.86
+  },
+  {
+   "w": "we",
+   "start": 75.86,
+   "end": 76.04
+  },
+  {
+   "w": "saw",
+   "start": 76.04,
+   "end": 76.22
+  },
+  {
+   "w": "earlier.",
+   "start": 76.22,
+   "end": 76.5
+  },
+  {
+   "w": "It",
+   "start": 77.05,
+   "end": 77.34
+  },
+  {
+   "w": "had",
+   "start": 77.34,
+   "end": 77.44
+  },
+  {
+   "w": "been",
+   "start": 77.44,
+   "end": 77.6
+  },
+  {
+   "w": "here",
+   "start": 77.6,
+   "end": 77.76
+  },
+  {
+   "w": "before.",
+   "start": 77.76,
+   "end": 78.0
+  },
+  {
+   "w": "In",
+   "start": 78.78,
+   "end": 78.92
+  },
+  {
+   "w": "2019,",
+   "start": 78.92,
+   "end": 79.38
+  },
+  {
+   "w": "a",
+   "start": 80.08,
+   "end": 80.16
+  },
+  {
+   "w": "ship's",
+   "start": 80.16,
+   "end": 80.5
+  },
+  {
+   "w": "anchor",
+   "start": 80.5,
+   "end": 80.78
+  },
+  {
+   "w": "was",
+   "start": 80.78,
+   "end": 80.98
+  },
+  {
+   "w": "blamed",
+   "start": 80.98,
+   "end": 81.26
+  },
+  {
+   "w": "for",
+   "start": 81.26,
+   "end": 81.52
+  },
+  {
+   "w": "cutting",
+   "start": 81.52,
+   "end": 81.8
+  },
+  {
+   "w": "this",
+   "start": 81.8,
+   "end": 82.12
+  },
+  {
+   "w": "same",
+   "start": 82.12,
+   "end": 82.44
+  },
+  {
+   "w": "cable,",
+   "start": 82.44,
+   "end": 82.82
+  },
+  {
+   "w": "and",
+   "start": 83.42,
+   "end": 83.5
+  },
+  {
+   "w": "the",
+   "start": 83.5,
+   "end": 83.58
+  },
+  {
+   "w": "reliance",
+   "start": 83.58,
+   "end": 83.88
+  },
+  {
+   "w": "took",
+   "start": 83.88,
+   "end": 84.28
+  },
+  {
+   "w": "two",
+   "start": 84.28,
+   "end": 84.62
+  },
+  {
+   "w": "weeks",
+   "start": 84.62,
+   "end": 84.92
+  },
+  {
+   "w": "to",
+   "start": 84.92,
+   "end": 85.22
+  },
+  {
+   "w": "get",
+   "start": 85.22,
+   "end": 85.38
+  },
+  {
+   "w": "there",
+   "start": 85.38,
+   "end": 85.66
+  },
+  {
+   "w": "and",
+   "start": 85.66,
+   "end": 85.84
+  },
+  {
+   "w": "fix",
+   "start": 85.84,
+   "end": 86.06
+  },
+  {
+   "w": "it.",
+   "start": 86.06,
+   "end": 86.28
+  },
+  {
+   "w": "This",
+   "start": 86.72,
+   "end": 87.12
+  },
+  {
+   "w": "time,",
+   "start": 87.12,
+   "end": 87.4
+  },
+  {
+   "w": "it",
+   "start": 87.64,
+   "end": 87.82
+  },
+  {
+   "w": "set",
+   "start": 87.82,
+   "end": 88.0
+  },
+  {
+   "w": "off",
+   "start": 88.0,
+   "end": 88.22
+  },
+  {
+   "w": "from",
+   "start": 88.22,
+   "end": 88.44
+  },
+  {
+   "w": "Papua",
+   "start": 88.44,
+   "end": 88.66
+  },
+  {
+   "w": "New",
+   "start": 88.66,
+   "end": 88.96
+  },
+  {
+   "w": "Guinea,",
+   "start": 88.96,
+   "end": 89.2
+  },
+  {
+   "w": "almost",
+   "start": 89.56,
+   "end": 89.7
+  },
+  {
+   "w": "3",
+   "start": 89.7,
+   "end": 90.16
+  },
+  {
+   "w": ",000",
+   "start": 90.16,
+   "end": 90.64
+  },
+  {
+   "w": "miles",
+   "start": 90.64,
+   "end": 90.86
+  },
+  {
+   "w": "or",
+   "start": 90.86,
+   "end": 91.28
+  },
+  {
+   "w": "5",
+   "start": 91.28,
+   "end": 91.68
+  },
+  {
+   "w": ",000",
+   "start": 91.68,
+   "end": 92.04
+  },
+  {
+   "w": "kilometers",
+   "start": 92.04,
+   "end": 92.42
+  },
+  {
+   "w": "away.",
+   "start": 92.42,
+   "end": 92.98
+  },
+  {
+   "w": "When",
+   "start": 93.74,
+   "end": 93.98
+  },
+  {
+   "w": "the",
+   "start": 93.98,
+   "end": 94.06
+  },
+  {
+   "w": "crew",
+   "start": 94.06,
+   "end": 94.24
+  },
+  {
+   "w": "found",
+   "start": 94.24,
+   "end": 94.56
+  },
+  {
+   "w": "the",
+   "start": 94.56,
+   "end": 94.7
+  },
+  {
+   "w": "cable,",
+   "start": 94.7,
+   "end": 94.98
+  },
+  {
+   "w": "it",
+   "start": 95.4,
+   "end": 95.52
+  },
+  {
+   "w": "wasn't",
+   "start": 95.52,
+   "end": 95.84
+  },
+  {
+   "w": "just",
+   "start": 95.84,
+   "end": 96.04
+  },
+  {
+   "w": "cut.",
+   "start": 96.04,
+   "end": 96.36
+  },
+  {
+   "w": "It",
+   "start": 96.82,
+   "end": 97.02
+  },
+  {
+   "w": "had",
+   "start": 97.02,
+   "end": 97.12
+  },
+  {
+   "w": "broken",
+   "start": 97.12,
+   "end": 97.38
+  },
+  {
+   "w": "in",
+   "start": 97.38,
+   "end": 97.76
+  },
+  {
+   "w": "many",
+   "start": 97.76,
+   "end": 98.04
+  },
+  {
+   "w": "places,",
+   "start": 98.04,
+   "end": 98.64
+  },
+  {
+   "w": "along",
+   "start": 98.96,
+   "end": 99.2
+  },
+  {
+   "w": "a",
+   "start": 99.2,
+   "end": 99.36
+  },
+  {
+   "w": "50",
+   "start": 99.36,
+   "end": 99.7
+  },
+  {
+   "w": "mile",
+   "start": 99.7,
+   "end": 100.0
+  },
+  {
+   "w": "stretch",
+   "start": 100.0,
+   "end": 100.48
+  },
+  {
+   "w": "or",
+   "start": 100.48,
+   "end": 100.88
+  },
+  {
+   "w": "80",
+   "start": 100.88,
+   "end": 101.18
+  },
+  {
+   "w": "kilometers.",
+   "start": 101.18,
+   "end": 101.5
+  },
+  {
+   "w": "One",
+   "start": 102.36,
+   "end": 102.6
+  },
+  {
+   "w": "section",
+   "start": 102.6,
+   "end": 102.92
+  },
+  {
+   "w": "had",
+   "start": 102.92,
+   "end": 103.26
+  },
+  {
+   "w": "been",
+   "start": 103.26,
+   "end": 103.4
+  },
+  {
+   "w": "shoved",
+   "start": 103.4,
+   "end": 103.6
+  },
+  {
+   "w": "3",
+   "start": 103.6,
+   "end": 104.12
+  },
+  {
+   "w": "miles",
+   "start": 104.12,
+   "end": 104.46
+  },
+  {
+   "w": "or",
+   "start": 104.46,
+   "end": 104.9
+  },
+  {
+   "w": "5",
+   "start": 104.9,
+   "end": 105.28
+  },
+  {
+   "w": "kilometers",
+   "start": 105.28,
+   "end": 105.6
+  },
+  {
+   "w": "away.",
+   "start": 105.6,
+   "end": 106.22
+  },
+  {
+   "w": "Working",
+   "start": 106.94,
+   "end": 107.26
+  },
+  {
+   "w": "through",
+   "start": 107.26,
+   "end": 107.54
+  },
+  {
+   "w": "bad",
+   "start": 107.54,
+   "end": 107.82
+  },
+  {
+   "w": "weather,",
+   "start": 107.82,
+   "end": 108.22
+  },
+  {
+   "w": "the",
+   "start": 108.52,
+   "end": 108.64
+  },
+  {
+   "w": "crew",
+   "start": 108.64,
+   "end": 108.9
+  },
+  {
+   "w": "hauled",
+   "start": 108.9,
+   "end": 109.22
+  },
+  {
+   "w": "the",
+   "start": 109.22,
+   "end": 109.44
+  },
+  {
+   "w": "pieces",
+   "start": 109.44,
+   "end": 109.7
+  },
+  {
+   "w": "up",
+   "start": 109.7,
+   "end": 109.94
+  },
+  {
+   "w": "from",
+   "start": 109.94,
+   "end": 110.16
+  },
+  {
+   "w": "deep",
+   "start": 110.16,
+   "end": 110.4
+  },
+  {
+   "w": "water",
+   "start": 110.4,
+   "end": 110.74
+  },
+  {
+   "w": "and",
+   "start": 110.74,
+   "end": 111.2
+  },
+  {
+   "w": "joined",
+   "start": 111.2,
+   "end": 111.5
+  },
+  {
+   "w": "in",
+   "start": 111.5,
+   "end": 111.78
+  },
+  {
+   "w": "new",
+   "start": 111.78,
+   "end": 111.96
+  },
+  {
+   "w": "cable.",
+   "start": 111.96,
+   "end": 112.22
+  },
+  {
+   "w": "After",
+   "start": 112.98,
+   "end": 113.24
+  },
+  {
+   "w": "38",
+   "start": 113.24,
+   "end": 113.72
+  },
+  {
+   "w": "days,",
+   "start": 113.72,
+   "end": 114.18
+  },
+  {
+   "w": "Tonga's",
+   "start": 114.18,
+   "end": 115.1
+  },
+  {
+   "w": "internet",
+   "start": 115.1,
+   "end": 115.28
+  },
+  {
+   "w": "came",
+   "start": 115.28,
+   "end": 115.78
+  },
+  {
+   "w": "back,",
+   "start": 115.78,
+   "end": 116.12
+  },
+  {
+   "w": "and",
+   "start": 116.76,
+   "end": 116.82
+  },
+  {
+   "w": "the",
+   "start": 116.82,
+   "end": 116.92
+  },
+  {
+   "w": "calls",
+   "start": 116.92,
+   "end": 117.12
+  },
+  {
+   "w": "from",
+   "start": 117.12,
+   "end": 117.4
+  },
+  {
+   "w": "family",
+   "start": 117.4,
+   "end": 117.8
+  },
+  {
+   "w": "overseas",
+   "start": 117.8,
+   "end": 118.08
+  },
+  {
+   "w": "came",
+   "start": 118.08,
+   "end": 118.86
+  },
+  {
+   "w": "flooding",
+   "start": 118.86,
+   "end": 119.3
+  },
+  {
+   "w": "in.",
+   "start": 119.3,
+   "end": 119.62
+  },
+  {
+   "w": "All",
+   "start": 120.26,
+   "end": 120.64
+  },
+  {
+   "w": "of",
+   "start": 120.64,
+   "end": 120.78
+  },
+  {
+   "w": "this",
+   "start": 120.78,
+   "end": 121.02
+  },
+  {
+   "w": "grew",
+   "start": 121.02,
+   "end": 121.34
+  },
+  {
+   "w": "from",
+   "start": 121.34,
+   "end": 121.56
+  },
+  {
+   "w": "something",
+   "start": 121.56,
+   "end": 121.98
+  },
+  {
+   "w": "tiny.",
+   "start": 121.98,
+   "end": 122.38
+  },
+  {
+   "w": "The",
+   "start": 123.2,
+   "end": 123.32
+  },
+  {
+   "w": "first",
+   "start": 123.32,
+   "end": 123.56
+  },
+  {
+   "w": "message",
+   "start": 123.56,
+   "end": 123.96
+  },
+  {
+   "w": "ever",
+   "start": 123.96,
+   "end": 124.36
+  },
+  {
+   "w": "sent",
+   "start": 124.36,
+   "end": 124.7
+  },
+  {
+   "w": "on",
+   "start": 124.7,
+   "end": 124.9
+  },
+  {
+   "w": "the",
+   "start": 124.9,
+   "end": 125.02
+  },
+  {
+   "w": "network",
+   "start": 125.02,
+   "end": 125.28
+  },
+  {
+   "w": "that",
+   "start": 125.28,
+   "end": 125.54
+  },
+  {
+   "w": "became",
+   "start": 125.54,
+   "end": 125.76
+  },
+  {
+   "w": "the",
+   "start": 125.76,
+   "end": 126.04
+  },
+  {
+   "w": "internet",
+   "start": 126.04,
+   "end": 126.28
+  },
+  {
+   "w": "went",
+   "start": 126.28,
+   "end": 126.76
+  },
+  {
+   "w": "out",
+   "start": 126.76,
+   "end": 127.02
+  },
+  {
+   "w": "in",
+   "start": 127.02,
+   "end": 127.24
+  },
+  {
+   "w": "1969.",
+   "start": 127.24,
+   "end": 128.0
+  },
+  {
+   "w": "A",
+   "start": 128.0,
+   "end": 128.7
+  },
+  {
+   "w": "programmer",
+   "start": 128.7,
+   "end": 129.34
+  },
+  {
+   "w": "tried",
+   "start": 129.34,
+   "end": 129.72
+  },
+  {
+   "w": "to",
+   "start": 129.72,
+   "end": 129.9
+  },
+  {
+   "w": "log",
+   "start": 129.9,
+   "end": 130.14
+  },
+  {
+   "w": "in",
+   "start": 130.14,
+   "end": 130.36
+  },
+  {
+   "w": "to",
+   "start": 130.36,
+   "end": 130.56
+  },
+  {
+   "w": "a",
+   "start": 130.56,
+   "end": 130.66
+  },
+  {
+   "w": "computer",
+   "start": 130.66,
+   "end": 131.04
+  },
+  {
+   "w": "at",
+   "start": 131.04,
+   "end": 131.38
+  },
+  {
+   "w": "another",
+   "start": 131.38,
+   "end": 131.66
+  },
+  {
+   "w": "research",
+   "start": 131.66,
+   "end": 132.02
+  },
+  {
+   "w": "center.",
+   "start": 132.02,
+   "end": 132.5
+  },
+  {
+   "w": "The",
+   "start": 133.22,
+   "end": 133.3
+  },
+  {
+   "w": "L",
+   "start": 133.3,
+   "end": 133.54
+  },
+  {
+   "w": "and",
+   "start": 133.54,
+   "end": 133.94
+  },
+  {
+   "w": "the",
+   "start": 133.94,
+   "end": 134.04
+  },
+  {
+   "w": "O",
+   "start": 134.04,
+   "end": 134.28
+  },
+  {
+   "w": "got",
+   "start": 134.28,
+   "end": 134.64
+  },
+  {
+   "w": "through.",
+   "start": 134.64,
+   "end": 134.98
+  },
+  {
+   "w": "Then",
+   "start": 135.6,
+   "end": 135.82
+  },
+  {
+   "w": "the",
+   "start": 135.82,
+   "end": 136.2
+  },
+  {
+   "w": "system",
+   "start": 136.2,
+   "end": 136.5
+  },
+  {
+   "w": "crashed.",
+   "start": 136.5,
+   "end": 136.78
+  },
+  {
+   "w": "So",
+   "start": 137.66,
+   "end": 137.8
+  },
+  {
+   "w": "the",
+   "start": 137.8,
+   "end": 137.88
+  },
+  {
+   "w": "first",
+   "start": 137.88,
+   "end": 138.08
+  },
+  {
+   "w": "message",
+   "start": 138.08,
+   "end": 138.42
+  },
+  {
+   "w": "was",
+   "start": 138.42,
+   "end": 138.76
+  },
+  {
+   "w": "just",
+   "start": 138.76,
+   "end": 139.08
+  },
+  {
+   "w": "low,",
+   "start": 139.08,
+   "end": 139.58
+  },
+  {
+   "w": "as",
+   "start": 140.06,
+   "end": 140.38
+  },
+  {
+   "w": "in",
+   "start": 140.38,
+   "end": 140.52
+  },
+  {
+   "w": "low",
+   "start": 140.52,
+   "end": 141.06
+  },
+  {
+   "w": "and",
+   "start": 141.06,
+   "end": 141.22
+  },
+  {
+   "w": "behold.",
+   "start": 141.22,
+   "end": 141.38
+  },
+  {
+   "w": "Today,",
+   "start": 142.1,
+   "end": 142.48
+  },
+  {
+   "w": "about",
+   "start": 142.84,
+   "end": 143.0
+  },
+  {
+   "w": "6",
+   "start": 143.0,
+   "end": 143.42
+  },
+  {
+   "w": "billion",
+   "start": 143.42,
+   "end": 143.96
+  },
+  {
+   "w": "people",
+   "start": 143.96,
+   "end": 144.56
+  },
+  {
+   "w": "are",
+   "start": 144.56,
+   "end": 144.78
+  },
+  {
+   "w": "online,",
+   "start": 144.78,
+   "end": 145.02
+  },
+  {
+   "w": "around",
+   "start": 145.7,
+   "end": 145.86
+  },
+  {
+   "w": "three",
+   "start": 145.86,
+   "end": 146.26
+  },
+  {
+   "w": "quarters",
+   "start": 146.26,
+   "end": 146.72
+  },
+  {
+   "w": "of",
+   "start": 146.72,
+   "end": 146.92
+  },
+  {
+   "w": "everyone",
+   "start": 146.92,
+   "end": 147.34
+  },
+  {
+   "w": "on",
+   "start": 147.34,
+   "end": 147.64
+  },
+  {
+   "w": "Earth.",
+   "start": 147.64,
+   "end": 147.94
+  },
+  {
+   "w": "The",
+   "start": 148.6,
+   "end": 148.78
+  },
+  {
+   "w": "internet",
+   "start": 148.78,
+   "end": 148.96
+  },
+  {
+   "w": "feels",
+   "start": 148.96,
+   "end": 149.38
+  },
+  {
+   "w": "like",
+   "start": 149.38,
+   "end": 149.74
+  },
+  {
+   "w": "it's",
+   "start": 149.74,
+   "end": 149.9
+  },
+  {
+   "w": "in",
+   "start": 149.9,
+   "end": 150.02
+  },
+  {
+   "w": "the",
+   "start": 150.02,
+   "end": 150.12
+  },
+  {
+   "w": "air.",
+   "start": 150.12,
+   "end": 150.4
+  },
+  {
+   "w": "But",
+   "start": 151.02,
+   "end": 151.26
+  },
+  {
+   "w": "as",
+   "start": 151.26,
+   "end": 151.58
+  },
+  {
+   "w": "one",
+   "start": 151.58,
+   "end": 151.78
+  },
+  {
+   "w": "ocean",
+   "start": 151.78,
+   "end": 151.98
+  },
+  {
+   "w": "scientist",
+   "start": 151.98,
+   "end": 152.46
+  },
+  {
+   "w": "put",
+   "start": 152.46,
+   "end": 152.84
+  },
+  {
+   "w": "it,",
+   "start": 152.84,
+   "end": 152.98
+  },
+  {
+   "w": "the",
+   "start": 153.22,
+   "end": 157.98
+  },
+  {
+   "w": "cloud",
+   "start": 157.98,
+   "end": 157.98
+  },
+  {
+   "w": "is",
+   "start": 157.98,
+   "end": 157.98
+  },
+  {
+   "w": "one,",
+   "start": 157.98,
+   "end": 158.16
+  },
+  {
+   "w": "give",
+   "start": 158.52,
+   "end": 158.64
+  },
+  {
+   "w": "it",
+   "start": 158.64,
+   "end": 158.74
+  },
+  {
+   "w": "a",
+   "start": 158.74,
+   "end": 158.8
+  },
+  {
+   "w": "like",
+   "start": 158.8,
+   "end": 159.0
+  },
+  {
+   "w": "and",
+   "start": 159.0,
+   "end": 159.26
+  },
+  {
+   "w": "subscribe.",
+   "start": 159.26,
+   "end": 159.56
+  },
+  {
+   "w": "Thanks",
+   "start": 160.34,
+   "end": 160.46
+  },
+  {
+   "w": "for",
+   "start": 160.46,
+   "end": 160.62
+  },
+  {
+   "w": "watching.",
+   "start": 160.62,
+   "end": 160.9
+  }
+ ]
+}

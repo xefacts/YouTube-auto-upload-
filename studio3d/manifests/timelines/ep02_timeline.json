@@ -1,0 +1,306 @@
+{
+  "ep": 2,
+  "slug": "exchanges_landing_stations",
+  "title": "How the Internet Actually Works \u2014 Exchanges & Ocean Cables (Part 2)",
+  "chapter": "Encryption, Exchanges & Reaching the Coast",
+  "fps": 30,
+  "render_width": 854,
+  "render_height": 480,
+  "output_width": 1280,
+  "output_height": 720,
+  "total_frames": 3239,
+  "duration_s": 107.967,
+  "audio_master": "artifacts/audio/ep02_master.wav",
+  "srt": "artifacts/audio/ep02.srt",
+  "shots": [
+    {
+      "idx": 0,
+      "scene_id": "encrypted_trace",
+      "narration": "From then on, the contents of every packet are scrambled so only the two ends can read them.",
+      "start_frame": 1,
+      "end_frame": 162,
+      "n_frames": 162,
+      "duration_s": 5.4,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 4.9788,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Encrypted payload",
+          "track": "pkt",
+          "offset": [
+            60,
+            -32
+          ],
+          "start": 25.3,
+          "end": 153.9
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "scene_id": "isp_monitor",
+      "narration": "The address label stays readable so routers can still sort it, but no one along the way, not even your internet provider, can read or secretly alter what is inside.",
+      "start_frame": 163,
+      "end_frame": 463,
+      "n_frames": 301,
+      "duration_s": 10.0333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 9.6131,
+      "hud_local": []
+    },
+    {
+      "idx": 2,
+      "scene_id": "ixp_hall",
+      "narration": "Those routers belong to thousands of separate networks. The internet is all of them joined together, meeting inside buildings called internet exchanges.",
+      "start_frame": 464,
+      "end_frame": 722,
+      "n_frames": 259,
+      "duration_s": 8.6333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 8.1928,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Network switches",
+          "track": "switch",
+          "offset": [
+            70,
+            -30
+          ],
+          "start": 91.65,
+          "end": 246.05
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "scene_id": "city_reroute",
+      "narration": "Every packet finds its own path. If a router fails or a line is cut, the network rearranges itself and traffic flows another way around.",
+      "start_frame": 723,
+      "end_frame": 971,
+      "n_frames": 249,
+      "duration_s": 8.3,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.853,
+      "hud_local": []
+    },
+    {
+      "idx": 4,
+      "scene_id": "arpanet_origin_map",
+      "narration": "That resilience was the plan from the start, in a research network designed to keep working even when parts of it were lost.",
+      "start_frame": 972,
+      "end_frame": 1181,
+      "n_frames": 210,
+      "duration_s": 7.0,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.5467,
+      "hud_local": []
+    },
+    {
+      "idx": 5,
+      "scene_id": "satellite_vs_cable",
+      "narration": "So how does your message cross an ocean? Not by satellite. Satellites carry less than half of one percent of international capacity.",
+      "start_frame": 1182,
+      "end_frame": 1410,
+      "n_frames": 229,
+      "duration_s": 7.6333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.1905,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "<0.5%",
+          "bottom": "by satellite",
+          "screen": [
+            0.8,
+            0.2
+          ],
+          "start": 81.15,
+          "end": 217.55
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "scene_id": "satellite_cost",
+      "narration": "At comparable prices, satellite capacity cost about fifty times as much as cable, though satellites remain vital where no cable reaches.",
+      "start_frame": 1411,
+      "end_frame": 1666,
+      "n_frames": 256,
+      "duration_s": 8.5333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 8.0926,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "50\u00d7",
+          "bottom": "satellite cost",
+          "screen": [
+            0.2,
+            0.22
+          ],
+          "start": 52.2,
+          "end": 243.2
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "scene_id": "coast_globe_ny",
+      "narration": "To reach another continent, there is almost always one way across: a cable under the sea. So your message heads for the coast.",
+      "start_frame": 1667,
+      "end_frame": 1889,
+      "n_frames": 223,
+      "duration_s": 7.4333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.0087,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "New Jersey",
+          "track": "nj",
+          "offset": [
+            -64,
+            12
+          ],
+          "start": 67.9,
+          "end": 211.85
+        }
+      ]
+    },
+    {
+      "idx": 8,
+      "scene_id": "landing_station",
+      "narration": "Near the beach sits a landing station, where land cables meet the submarine cable and where power for the entire crossing is fed in.",
+      "start_frame": 1890,
+      "end_frame": 2103,
+      "n_frames": 214,
+      "duration_s": 7.1333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.7066,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Landing station",
+          "track": "station",
+          "offset": [
+            0,
+            -36
+          ],
+          "start": 33.1,
+          "end": 203.3
+        }
+      ]
+    },
+    {
+      "idx": 9,
+      "scene_id": "shore_landing_floats",
+      "narration": "When a new cable arrives, its end is floated ashore from the ship, then buried beneath the sand so you never see it on the beach.",
+      "start_frame": 2104,
+      "end_frame": 2316,
+      "n_frames": 213,
+      "duration_s": 7.1,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.6541,
+      "hud_local": []
+    },
+    {
+      "idx": 10,
+      "scene_id": "armored_shore_cable",
+      "narration": "Close to shore, fishing gear and anchors are a constant threat, so the cable wears extra armor: steel wires wrapped around the outside.",
+      "start_frame": 2317,
+      "end_frame": 2553,
+      "n_frames": 237,
+      "duration_s": 7.9,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.4727,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Armor",
+          "track": "armor",
+          "offset": [
+            0,
+            -34
+          ],
+          "start": 83.95,
+          "end": 225.15
+        }
+      ]
+    },
+    {
+      "idx": 11,
+      "scene_id": "undersea_plow",
+      "narration": "A ship tows a plow along the sea floor, cutting a trench up to six and a half feet deep, laying the cable inside, and letting the sand fall back over it.",
+      "start_frame": 2554,
+      "end_frame": 2818,
+      "n_frames": 265,
+      "duration_s": 8.8333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 8.3926,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "6.5 ft",
+          "bottom": "2 m deep",
+          "screen": [
+            0.82,
+            0.18
+          ],
+          "start": 67.25,
+          "end": 251.75
+        }
+      ]
+    },
+    {
+      "idx": 12,
+      "scene_id": "continental_drop",
+      "narration": "Beyond about five thousand feet of water, fishing and anchoring fade away, and the cable rests directly on the ocean floor.",
+      "start_frame": 2819,
+      "end_frame": 3039,
+      "n_frames": 221,
+      "duration_s": 7.3667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.9385,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "5,000 ft",
+          "bottom": "1,500 m",
+          "screen": [
+            0.8,
+            0.2
+          ],
+          "start": 45.2,
+          "end": 209.95
+        }
+      ]
+    },
+    {
+      "idx": 13,
+      "scene_id": "abyss_hose_teaser",
+      "narration": "Across parts of the Pacific it lies five miles down. And down here, it is barely wider than a garden hose.",
+      "start_frame": 3040,
+      "end_frame": 3239,
+      "n_frames": 200,
+      "duration_s": 6.6667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.2291,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "~5 mi",
+          "bottom": "8+ km down",
+          "screen": [
+            0.8,
+            0.18
+          ],
+          "start": 31.0,
+          "end": 150.0
+        }
+      ]
+    }
+  ],
+  "audio_master_aac": "studio3d/manifests/audio/ep02_master.m4a"
+}

@@ -1,0 +1,168 @@
+1
+00:00:00,180 --> 00:00:02,712
+First, survey ships map a safe route.
+
+2
+00:00:02,712 --> 00:00:05,243
+Then, as cable pays out, engineers constantly
+
+3
+00:00:05,243 --> 00:00:07,775
+adjust ship speed and cable tension so
+
+4
+00:00:07,775 --> 00:00:09,945
+it settles neatly onto the seabed.
+
+5
+00:00:10,380 --> 00:00:12,792
+People have done this for a long
+
+6
+00:00:12,792 --> 00:00:15,203
+time. The first lasting transatlantic telegraph cable
+
+7
+00:00:15,203 --> 00:00:17,615
+linked Canada and Ireland in eighteen sixty-six.
+
+8
+00:00:18,047 --> 00:00:20,369
+The first fiber-optic crossing arrived in nineteen
+
+9
+00:00:20,369 --> 00:00:22,692
+eighty-eight. Today more than six hundred submarine
+
+10
+00:00:22,692 --> 00:00:25,015
+cables are active or planned, enough to
+
+11
+00:00:25,015 --> 00:00:27,005
+wrap around Earth over thirty times.
+
+12
+00:00:27,447 --> 00:00:30,104
+One system, Two Africa, loops around an
+
+13
+00:00:30,104 --> 00:00:32,762
+entire continent and connects thirty-three countries, stretching
+
+14
+00:00:32,762 --> 00:00:35,419
+farther than the circumference of the Earth.
+
+15
+00:00:35,847 --> 00:00:38,231
+To reach that many shores, a cable
+
+16
+00:00:38,231 --> 00:00:40,615
+splits at seabed boxes called branching units,
+
+17
+00:00:40,615 --> 00:00:42,999
+diverting some wavelengths of light toward a
+
+18
+00:00:42,999 --> 00:00:45,383
+nearby country while the rest carry on.
+
+19
+00:00:45,813 --> 00:00:48,319
+Once funded by telephone consortia, cables are
+
+20
+00:00:48,319 --> 00:00:50,825
+now backed heavily by tech giants like
+
+21
+00:00:50,825 --> 00:00:53,331
+Google, Meta, Microsoft and Amazon, at over
+
+22
+00:00:53,331 --> 00:00:55,121
+two billion dollars a year.
+
+23
+00:00:55,547 --> 00:00:58,011
+Around two hundred faults happen each year.
+
+24
+00:00:58,011 --> 00:01:00,476
+Sharks get blamed, but between two thousand
+
+25
+00:01:00,476 --> 00:01:02,940
+seven and two thousand fourteen, fish bites
+
+26
+00:01:02,940 --> 00:01:04,348
+caused zero cable faults.
+
+27
+00:01:04,780 --> 00:01:07,276
+The real culprits are people: fishing vessels
+
+28
+00:01:07,276 --> 00:01:09,772
+dragging gear along the bottom, and ships
+
+29
+00:01:09,772 --> 00:01:10,842
+dragging their anchors.
+
+30
+00:01:11,280 --> 00:01:13,309
+In two thousand two, a container ship
+
+31
+00:01:13,309 --> 00:01:15,339
+in a gale unknowingly dragged its anchor
+
+32
+00:01:15,339 --> 00:01:17,368
+and severed three of the four cables
+
+33
+00:01:17,368 --> 00:01:19,108
+linking the United States to Europe.
+
+34
+00:01:19,547 --> 00:01:21,970
+Nature breaks them too. In twenty twenty,
+
+35
+00:01:21,970 --> 00:01:24,393
+an underwater avalanche off West Africa raced
+
+36
+00:01:24,393 --> 00:01:26,816
+over six hundred twenty miles into the
+
+37
+00:01:26,816 --> 00:01:29,239
+deep sea, snapping cables and slowing traffic
+
+38
+00:01:29,239 --> 00:01:29,931
+across Africa.
+
+39
+00:01:30,380 --> 00:01:32,546
+Why do we rarely notice? Networks spread
+
+40
+00:01:32,546 --> 00:01:34,712
+traffic across many cables, so if one
+
+41
+00:01:34,712 --> 00:01:36,878
+breaks, the others carry the load while
+
+42
+00:01:36,878 --> 00:01:38,425
+a repair ship heads out.
+

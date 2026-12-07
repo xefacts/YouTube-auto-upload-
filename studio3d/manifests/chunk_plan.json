@@ -1,0 +1,5331 @@
+{
+ "chunk_size": 40,
+ "n_workers": 120,
+ "total_chunks": 508,
+ "total_frames": 18690,
+ "total_weight": 22876.4,
+ "max_worker_weight": 198.0,
+ "min_worker_weight": 184.0,
+ "workers": [
+  [
+   {
+    "id": "ep01_s00_0001_0040",
+    "ep": 1,
+    "shot": 0,
+    "scene_id": "globe_atlantic",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep02_s10_0161_0200",
+    "ep": 2,
+    "shot": 10,
+    "scene_id": "armored_shore_cable",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s08_0201_0240",
+    "ep": 4,
+    "shot": 8,
+    "scene_id": "storm_anchor_2002",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep06_s11_0121_0160",
+    "ep": 6,
+    "shot": 11,
+    "scene_id": "outro_island_zoom",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s00_0041_0080",
+    "ep": 1,
+    "shot": 0,
+    "scene_id": "globe_atlantic",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep02_s13_0001_0040",
+    "ep": 2,
+    "shot": 13,
+    "scene_id": "abyss_hose_teaser",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s09_0001_0040",
+    "ep": 4,
+    "shot": 9,
+    "scene_id": "congo_turbidity",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep06_s11_0161_0200",
+    "ep": 6,
+    "shot": 11,
+    "scene_id": "outro_island_zoom",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s00_0081_0120",
+    "ep": 1,
+    "shot": 0,
+    "scene_id": "globe_atlantic",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep02_s13_0041_0080",
+    "ep": 2,
+    "shot": 13,
+    "scene_id": "abyss_hose_teaser",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s09_0041_0080",
+    "ep": 4,
+    "shot": 9,
+    "scene_id": "congo_turbidity",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep06_s11_0201_0240",
+    "ep": 6,
+    "shot": 11,
+    "scene_id": "outro_island_zoom",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s04_0001_0040",
+    "ep": 2,
+    "shot": 4,
+    "scene_id": "arpanet_origin_map",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep02_s13_0081_0120",
+    "ep": 2,
+    "shot": 13,
+    "scene_id": "abyss_hose_teaser",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s09_0081_0120",
+    "ep": 4,
+    "shot": 9,
+    "scene_id": "congo_turbidity",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s07_0161_0191",
+    "ep": 5,
+    "shot": 7,
+    "scene_id": "light_detector",
+    "c0": 161,
+    "c1": 191,
+    "n_frames": 31,
+    "weight": 38.75
+   }
+  ],
+  [
+   {
+    "id": "ep02_s04_0041_0080",
+    "ep": 2,
+    "shot": 4,
+    "scene_id": "arpanet_origin_map",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep02_s07_0201_0223",
+    "ep": 2,
+    "shot": 7,
+    "scene_id": "coast_globe_ny",
+    "c0": 201,
+    "c1": 223,
+    "n_frames": 23,
+    "weight": 37.95
+   },
+   {
+    "id": "ep02_s13_0121_0160",
+    "ep": 2,
+    "shot": 13,
+    "scene_id": "abyss_hose_teaser",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s09_0121_0160",
+    "ep": 4,
+    "shot": 9,
+    "scene_id": "congo_turbidity",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s04_0081_0120",
+    "ep": 2,
+    "shot": 4,
+    "scene_id": "arpanet_origin_map",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep02_s10_0201_0237",
+    "ep": 2,
+    "shot": 10,
+    "scene_id": "armored_shore_cable",
+    "c0": 201,
+    "c1": 237,
+    "n_frames": 37,
+    "weight": 37.0
+   },
+   {
+    "id": "ep02_s13_0161_0200",
+    "ep": 2,
+    "shot": 13,
+    "scene_id": "abyss_hose_teaser",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s09_0161_0200",
+    "ep": 4,
+    "shot": 9,
+    "scene_id": "congo_turbidity",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s04_0121_0160",
+    "ep": 2,
+    "shot": 4,
+    "scene_id": "arpanet_origin_map",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s00_0001_0040",
+    "ep": 3,
+    "shot": 0,
+    "scene_id": "hose_vs_cable",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s09_0201_0240",
+    "ep": 4,
+    "shot": 9,
+    "scene_id": "congo_turbidity",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s12_0241_0268",
+    "ep": 5,
+    "shot": 12,
+    "scene_id": "edge_cache",
+    "c0": 241,
+    "c1": 268,
+    "n_frames": 28,
+    "weight": 36.4
+   }
+  ],
+  [
+   {
+    "id": "ep01_s08_0161_0196",
+    "ep": 1,
+    "shot": 8,
+    "scene_id": "pcb_envelope",
+    "c0": 161,
+    "c1": 196,
+    "n_frames": 36,
+    "weight": 36.0
+   },
+   {
+    "id": "ep02_s04_0161_0200",
+    "ep": 2,
+    "shot": 4,
+    "scene_id": "arpanet_origin_map",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s00_0041_0080",
+    "ep": 3,
+    "shot": 0,
+    "scene_id": "hose_vs_cable",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s09_0241_0280",
+    "ep": 4,
+    "shot": 9,
+    "scene_id": "congo_turbidity",
+    "c0": 241,
+    "c1": 280,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s10_0201_0236",
+    "ep": 1,
+    "shot": 10,
+    "scene_id": "dns_directory",
+    "c0": 201,
+    "c1": 236,
+    "n_frames": 36,
+    "weight": 36.0
+   },
+   {
+    "id": "ep02_s05_0001_0040",
+    "ep": 2,
+    "shot": 5,
+    "scene_id": "satellite_vs_cable",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s00_0081_0120",
+    "ep": 3,
+    "shot": 0,
+    "scene_id": "hose_vs_cable",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s09_0281_0320",
+    "ep": 4,
+    "shot": 9,
+    "scene_id": "congo_turbidity",
+    "c0": 281,
+    "c1": 320,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s05_0041_0080",
+    "ep": 2,
+    "shot": 5,
+    "scene_id": "satellite_vs_cable",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s01_0001_0040",
+    "ep": 3,
+    "shot": 1,
+    "scene_id": "cable_layers",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s06_0161_0196",
+    "ep": 3,
+    "shot": 6,
+    "scene_id": "video_wall_capacity",
+    "c0": 161,
+    "c1": 196,
+    "n_frames": 36,
+    "weight": 36.0
+   },
+   {
+    "id": "ep05_s00_0001_0040",
+    "ep": 5,
+    "shot": 0,
+    "scene_id": "repair_grapple",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s05_0081_0120",
+    "ep": 2,
+    "shot": 5,
+    "scene_id": "satellite_vs_cable",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s01_0041_0080",
+    "ep": 3,
+    "shot": 1,
+    "scene_id": "cable_layers",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s00_0041_0080",
+    "ep": 5,
+    "shot": 0,
+    "scene_id": "repair_grapple",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s05_0281_0307",
+    "ep": 5,
+    "shot": 5,
+    "scene_id": "datacenter_cooling",
+    "c0": 281,
+    "c1": 307,
+    "n_frames": 27,
+    "weight": 35.1
+   }
+  ],
+  [
+   {
+    "id": "ep01_s06_0121_0155",
+    "ep": 1,
+    "shot": 6,
+    "scene_id": "phone_explode",
+    "c0": 121,
+    "c1": 155,
+    "n_frames": 35,
+    "weight": 35.0
+   },
+   {
+    "id": "ep02_s05_0121_0160",
+    "ep": 2,
+    "shot": 5,
+    "scene_id": "satellite_vs_cable",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s01_0081_0120",
+    "ep": 3,
+    "shot": 1,
+    "scene_id": "cable_layers",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s00_0081_0120",
+    "ep": 5,
+    "shot": 0,
+    "scene_id": "repair_grapple",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s05_0161_0200",
+    "ep": 2,
+    "shot": 5,
+    "scene_id": "satellite_vs_cable",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s01_0121_0160",
+    "ep": 3,
+    "shot": 1,
+    "scene_id": "cable_layers",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s09_0241_0275",
+    "ep": 3,
+    "shot": 9,
+    "scene_id": "repeater_power",
+    "c0": 241,
+    "c1": 275,
+    "n_frames": 35,
+    "weight": 35.0
+   },
+   {
+    "id": "ep05_s00_0121_0160",
+    "ep": 5,
+    "shot": 0,
+    "scene_id": "repair_grapple",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s06_0001_0040",
+    "ep": 2,
+    "shot": 6,
+    "scene_id": "satellite_cost",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s01_0161_0200",
+    "ep": 3,
+    "shot": 1,
+    "scene_id": "cable_layers",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s05_0161_0194",
+    "ep": 3,
+    "shot": 5,
+    "scene_id": "wdm_streams",
+    "c0": 161,
+    "c1": 194,
+    "n_frames": 34,
+    "weight": 34.0
+   },
+   {
+    "id": "ep05_s00_0161_0200",
+    "ep": 5,
+    "shot": 0,
+    "scene_id": "repair_grapple",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s06_0041_0080",
+    "ep": 2,
+    "shot": 6,
+    "scene_id": "satellite_cost",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s01_0201_0240",
+    "ep": 3,
+    "shot": 1,
+    "scene_id": "cable_layers",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s11_0201_0234",
+    "ep": 3,
+    "shot": 11,
+    "scene_id": "reliance_ship",
+    "c0": 201,
+    "c1": 234,
+    "n_frames": 34,
+    "weight": 34.0
+   },
+   {
+    "id": "ep05_s04_0001_0040",
+    "ep": 5,
+    "shot": 4,
+    "scene_id": "datacenter_campus",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s06_0081_0120",
+    "ep": 2,
+    "shot": 6,
+    "scene_id": "satellite_cost",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s02_0001_0040",
+    "ep": 3,
+    "shot": 2,
+    "scene_id": "fibers_16",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s00_0281_0306",
+    "ep": 4,
+    "shot": 0,
+    "scene_id": "ship_tension_control",
+    "c0": 281,
+    "c1": 306,
+    "n_frames": 26,
+    "weight": 33.8
+   },
+   {
+    "id": "ep05_s04_0041_0080",
+    "ep": 5,
+    "shot": 4,
+    "scene_id": "datacenter_campus",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s06_0121_0160",
+    "ep": 2,
+    "shot": 6,
+    "scene_id": "satellite_cost",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s02_0041_0080",
+    "ep": 3,
+    "shot": 2,
+    "scene_id": "fibers_16",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s03_0201_0233",
+    "ep": 3,
+    "shot": 3,
+    "scene_id": "fiber_tir",
+    "c0": 201,
+    "c1": 233,
+    "n_frames": 33,
+    "weight": 33.0
+   },
+   {
+    "id": "ep05_s04_0081_0120",
+    "ep": 5,
+    "shot": 4,
+    "scene_id": "datacenter_campus",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s06_0161_0200",
+    "ep": 2,
+    "shot": 6,
+    "scene_id": "satellite_cost",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep02_s11_0241_0265",
+    "ep": 2,
+    "shot": 11,
+    "scene_id": "undersea_plow",
+    "c0": 241,
+    "c1": 265,
+    "n_frames": 25,
+    "weight": 32.5
+   },
+   {
+    "id": "ep03_s02_0081_0120",
+    "ep": 3,
+    "shot": 2,
+    "scene_id": "fibers_16",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s04_0121_0160",
+    "ep": 5,
+    "shot": 4,
+    "scene_id": "datacenter_campus",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s06_0201_0240",
+    "ep": 2,
+    "shot": 6,
+    "scene_id": "satellite_cost",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s02_0121_0160",
+    "ep": 3,
+    "shot": 2,
+    "scene_id": "fibers_16",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s05_0001_0040",
+    "ep": 5,
+    "shot": 5,
+    "scene_id": "datacenter_cooling",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep06_s03_0161_0191",
+    "ep": 6,
+    "shot": 3,
+    "scene_id": "buried_72ft",
+    "c0": 161,
+    "c1": 191,
+    "n_frames": 31,
+    "weight": 31.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s07_0001_0040",
+    "ep": 2,
+    "shot": 7,
+    "scene_id": "coast_globe_ny",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s02_0161_0200",
+    "ep": 3,
+    "shot": 2,
+    "scene_id": "fibers_16",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s03_0201_0218",
+    "ep": 5,
+    "shot": 3,
+    "scene_id": "uk_landing_route",
+    "c0": 201,
+    "c1": 218,
+    "n_frames": 18,
+    "weight": 29.7
+   },
+   {
+    "id": "ep05_s05_0041_0080",
+    "ep": 5,
+    "shot": 5,
+    "scene_id": "datacenter_cooling",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s07_0041_0080",
+    "ep": 2,
+    "shot": 7,
+    "scene_id": "coast_globe_ny",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep02_s12_0201_0221",
+    "ep": 2,
+    "shot": 12,
+    "scene_id": "continental_drop",
+    "c0": 201,
+    "c1": 221,
+    "n_frames": 21,
+    "weight": 27.3
+   },
+   {
+    "id": "ep03_s03_0001_0040",
+    "ep": 3,
+    "shot": 3,
+    "scene_id": "fiber_tir",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s05_0081_0120",
+    "ep": 5,
+    "shot": 5,
+    "scene_id": "datacenter_cooling",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s06_0241_0256",
+    "ep": 2,
+    "shot": 6,
+    "scene_id": "satellite_cost",
+    "c0": 241,
+    "c1": 256,
+    "n_frames": 16,
+    "weight": 26.4
+   },
+   {
+    "id": "ep02_s07_0081_0120",
+    "ep": 2,
+    "shot": 7,
+    "scene_id": "coast_globe_ny",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s03_0041_0080",
+    "ep": 3,
+    "shot": 3,
+    "scene_id": "fiber_tir",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s05_0121_0160",
+    "ep": 5,
+    "shot": 5,
+    "scene_id": "datacenter_cooling",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s07_0121_0160",
+    "ep": 2,
+    "shot": 7,
+    "scene_id": "coast_globe_ny",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s03_0081_0120",
+    "ep": 3,
+    "shot": 3,
+    "scene_id": "fiber_tir",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s05_0161_0200",
+    "ep": 5,
+    "shot": 5,
+    "scene_id": "datacenter_cooling",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep06_s05_0161_0176",
+    "ep": 6,
+    "shot": 5,
+    "scene_id": "reliance_voyage",
+    "c0": 161,
+    "c1": 176,
+    "n_frames": 16,
+    "weight": 26.4
+   }
+  ],
+  [
+   {
+    "id": "ep01_s07_0201_0226",
+    "ep": 1,
+    "shot": 7,
+    "scene_id": "pcb_packets",
+    "c0": 201,
+    "c1": 226,
+    "n_frames": 26,
+    "weight": 26.0
+   },
+   {
+    "id": "ep02_s07_0161_0200",
+    "ep": 2,
+    "shot": 7,
+    "scene_id": "coast_globe_ny",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep03_s03_0121_0160",
+    "ep": 3,
+    "shot": 3,
+    "scene_id": "fiber_tir",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s09_0321_0325",
+    "ep": 4,
+    "shot": 9,
+    "scene_id": "congo_turbidity",
+    "c0": 321,
+    "c1": 325,
+    "n_frames": 5,
+    "weight": 6.5
+   },
+   {
+    "id": "ep05_s05_0201_0240",
+    "ep": 5,
+    "shot": 5,
+    "scene_id": "datacenter_cooling",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s14_0201_0226",
+    "ep": 1,
+    "shot": 14,
+    "scene_id": "underground_laser",
+    "c0": 201,
+    "c1": 226,
+    "n_frames": 26,
+    "weight": 26.0
+   },
+   {
+    "id": "ep03_s03_0161_0200",
+    "ep": 3,
+    "shot": 3,
+    "scene_id": "fiber_tir",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s01_0001_0040",
+    "ep": 4,
+    "shot": 1,
+    "scene_id": "history_1866",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep05_s05_0241_0280",
+    "ep": 5,
+    "shot": 5,
+    "scene_id": "datacenter_cooling",
+    "c0": 241,
+    "c1": 280,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep06_s09_0201_0205",
+    "ep": 6,
+    "shot": 9,
+    "scene_id": "arpanet_lo",
+    "c0": 201,
+    "c1": 205,
+    "n_frames": 5,
+    "weight": 5.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s16_0281_0284",
+    "ep": 1,
+    "shot": 16,
+    "scene_id": "https_handshake",
+    "c0": 281,
+    "c1": 284,
+    "n_frames": 4,
+    "weight": 4.0
+   },
+   {
+    "id": "ep03_s04_0001_0040",
+    "ep": 3,
+    "shot": 4,
+    "scene_id": "fiber_speed",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s10_0201_0220",
+    "ep": 3,
+    "shot": 10,
+    "scene_id": "repeater_chain",
+    "c0": 201,
+    "c1": 220,
+    "n_frames": 20,
+    "weight": 26.0
+   },
+   {
+    "id": "ep04_s01_0041_0080",
+    "ep": 4,
+    "shot": 1,
+    "scene_id": "history_1866",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep05_s12_0001_0040",
+    "ep": 5,
+    "shot": 12,
+    "scene_id": "edge_cache",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep03_s00_0121_0145",
+    "ep": 3,
+    "shot": 0,
+    "scene_id": "hose_vs_cable",
+    "c0": 121,
+    "c1": 145,
+    "n_frames": 25,
+    "weight": 25.0
+   },
+   {
+    "id": "ep03_s04_0041_0080",
+    "ep": 3,
+    "shot": 4,
+    "scene_id": "fiber_speed",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s01_0081_0120",
+    "ep": 4,
+    "shot": 1,
+    "scene_id": "history_1866",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep05_s12_0041_0080",
+    "ep": 5,
+    "shot": 12,
+    "scene_id": "edge_cache",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep06_s04_0281_0284",
+    "ep": 6,
+    "shot": 4,
+    "scene_id": "grand_banks_1929",
+    "c0": 281,
+    "c1": 284,
+    "n_frames": 4,
+    "weight": 6.6
+   }
+  ],
+  [
+   {
+    "id": "ep03_s04_0081_0120",
+    "ep": 3,
+    "shot": 4,
+    "scene_id": "fiber_speed",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s01_0121_0160",
+    "ep": 4,
+    "shot": 1,
+    "scene_id": "history_1866",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep05_s04_0161_0179",
+    "ep": 5,
+    "shot": 4,
+    "scene_id": "datacenter_campus",
+    "c0": 161,
+    "c1": 179,
+    "n_frames": 19,
+    "weight": 24.7
+   },
+   {
+    "id": "ep05_s12_0081_0120",
+    "ep": 5,
+    "shot": 12,
+    "scene_id": "edge_cache",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep06_s02_0241_0247",
+    "ep": 6,
+    "shot": 2,
+    "scene_id": "underwater_avalanche",
+    "c0": 241,
+    "c1": 247,
+    "n_frames": 7,
+    "weight": 7.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s02_0241_0259",
+    "ep": 2,
+    "shot": 2,
+    "scene_id": "ixp_hall",
+    "c0": 241,
+    "c1": 259,
+    "n_frames": 19,
+    "weight": 23.75
+   },
+   {
+    "id": "ep03_s04_0121_0160",
+    "ep": 3,
+    "shot": 4,
+    "scene_id": "fiber_speed",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s04_0321_0327",
+    "ep": 3,
+    "shot": 4,
+    "scene_id": "fiber_speed",
+    "c0": 321,
+    "c1": 327,
+    "n_frames": 7,
+    "weight": 7.0
+   },
+   {
+    "id": "ep04_s01_0161_0200",
+    "ep": 4,
+    "shot": 1,
+    "scene_id": "history_1866",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep05_s12_0121_0160",
+    "ep": 5,
+    "shot": 12,
+    "scene_id": "edge_cache",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep03_s04_0161_0200",
+    "ep": 3,
+    "shot": 4,
+    "scene_id": "fiber_speed",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s02_0001_0040",
+    "ep": 4,
+    "shot": 2,
+    "scene_id": "globe_600_cables",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep04_s10_0241_0254",
+    "ep": 4,
+    "shot": 10,
+    "scene_id": "globe_redundancy",
+    "c0": 241,
+    "c1": 254,
+    "n_frames": 14,
+    "weight": 23.1
+   },
+   {
+    "id": "ep05_s08_0201_0208",
+    "ep": 5,
+    "shot": 8,
+    "scene_id": "server_pullout",
+    "c0": 201,
+    "c1": 208,
+    "n_frames": 8,
+    "weight": 10.0
+   },
+   {
+    "id": "ep05_s12_0161_0200",
+    "ep": 5,
+    "shot": 12,
+    "scene_id": "edge_cache",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s03_0201_0222",
+    "ep": 1,
+    "shot": 3,
+    "scene_id": "desk_tap_link",
+    "c0": 201,
+    "c1": 222,
+    "n_frames": 22,
+    "weight": 22.0
+   },
+   {
+    "id": "ep03_s04_0201_0240",
+    "ep": 3,
+    "shot": 4,
+    "scene_id": "fiber_speed",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s02_0041_0080",
+    "ep": 4,
+    "shot": 2,
+    "scene_id": "globe_600_cables",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep04_s08_0241_0248",
+    "ep": 4,
+    "shot": 8,
+    "scene_id": "storm_anchor_2002",
+    "c0": 241,
+    "c1": 248,
+    "n_frames": 8,
+    "weight": 10.4
+   },
+   {
+    "id": "ep05_s12_0201_0240",
+    "ep": 5,
+    "shot": 12,
+    "scene_id": "edge_cache",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s13_0201_0210",
+    "ep": 1,
+    "shot": 13,
+    "scene_id": "wall_cables",
+    "c0": 201,
+    "c1": 210,
+    "n_frames": 10,
+    "weight": 10.0
+   },
+   {
+    "id": "ep03_s04_0241_0280",
+    "ep": 3,
+    "shot": 4,
+    "scene_id": "fiber_speed",
+    "c0": 241,
+    "c1": 280,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s02_0081_0120",
+    "ep": 4,
+    "shot": 2,
+    "scene_id": "globe_600_cables",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep05_s14_0001_0040",
+    "ep": 5,
+    "shot": 14,
+    "scene_id": "tonga_eruption",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep06_s08_0201_0222",
+    "ep": 6,
+    "shot": 8,
+    "scene_id": "arpanet_1969",
+    "c0": 201,
+    "c1": 222,
+    "n_frames": 22,
+    "weight": 22.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s03_0241_0249",
+    "ep": 2,
+    "shot": 3,
+    "scene_id": "city_reroute",
+    "c0": 241,
+    "c1": 249,
+    "n_frames": 9,
+    "weight": 11.7
+   },
+   {
+    "id": "ep03_s04_0281_0320",
+    "ep": 3,
+    "shot": 4,
+    "scene_id": "fiber_speed",
+    "c0": 281,
+    "c1": 320,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s02_0121_0160",
+    "ep": 4,
+    "shot": 2,
+    "scene_id": "globe_600_cables",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep05_s09_0201_0217",
+    "ep": 5,
+    "shot": 9,
+    "scene_id": "server_response_pcb",
+    "c0": 201,
+    "c1": 217,
+    "n_frames": 17,
+    "weight": 21.25
+   },
+   {
+    "id": "ep05_s14_0041_0080",
+    "ep": 5,
+    "shot": 14,
+    "scene_id": "tonga_eruption",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s05_0201_0213",
+    "ep": 1,
+    "shot": 5,
+    "scene_id": "volcano_island",
+    "c0": 201,
+    "c1": 213,
+    "n_frames": 13,
+    "weight": 13.0
+   },
+   {
+    "id": "ep02_s01_0281_0301",
+    "ep": 2,
+    "shot": 1,
+    "scene_id": "isp_monitor",
+    "c0": 281,
+    "c1": 301,
+    "n_frames": 21,
+    "weight": 21.0
+   },
+   {
+    "id": "ep03_s05_0001_0040",
+    "ep": 3,
+    "shot": 5,
+    "scene_id": "wdm_streams",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s02_0161_0200",
+    "ep": 4,
+    "shot": 2,
+    "scene_id": "globe_600_cables",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep05_s14_0081_0120",
+    "ep": 5,
+    "shot": 14,
+    "scene_id": "tonga_eruption",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep03_s05_0041_0080",
+    "ep": 3,
+    "shot": 5,
+    "scene_id": "wdm_streams",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s02_0201_0240",
+    "ep": 4,
+    "shot": 2,
+    "scene_id": "globe_600_cables",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep05_s02_0201_0213",
+    "ep": 5,
+    "shot": 2,
+    "scene_id": "rov_reburial",
+    "c0": 201,
+    "c1": 213,
+    "n_frames": 13,
+    "weight": 13.0
+   },
+   {
+    "id": "ep05_s10_0161_0181",
+    "ep": 5,
+    "shot": 10,
+    "scene_id": "return_journey",
+    "c0": 161,
+    "c1": 181,
+    "n_frames": 21,
+    "weight": 21.0
+   },
+   {
+    "id": "ep05_s14_0121_0160",
+    "ep": 5,
+    "shot": 14,
+    "scene_id": "tonga_eruption",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep03_s05_0081_0120",
+    "ep": 3,
+    "shot": 5,
+    "scene_id": "wdm_streams",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s02_0241_0280",
+    "ep": 4,
+    "shot": 2,
+    "scene_id": "globe_600_cables",
+    "c0": 241,
+    "c1": 280,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep04_s03_0241_0252",
+    "ep": 4,
+    "shot": 3,
+    "scene_id": "africa_2africa",
+    "c0": 241,
+    "c1": 252,
+    "n_frames": 12,
+    "weight": 19.8
+   },
+   {
+    "id": "ep05_s13_0281_0288",
+    "ep": 5,
+    "shot": 13,
+    "scene_id": "tonga_single_cable",
+    "c0": 281,
+    "c1": 288,
+    "n_frames": 8,
+    "weight": 13.2
+   },
+   {
+    "id": "ep05_s14_0161_0200",
+    "ep": 5,
+    "shot": 14,
+    "scene_id": "tonga_eruption",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s09_0201_0219",
+    "ep": 1,
+    "shot": 9,
+    "scene_id": "pcb_sequence",
+    "c0": 201,
+    "c1": 219,
+    "n_frames": 19,
+    "weight": 19.0
+   },
+   {
+    "id": "ep03_s01_0241_0254",
+    "ep": 3,
+    "shot": 1,
+    "scene_id": "cable_layers",
+    "c0": 241,
+    "c1": 254,
+    "n_frames": 14,
+    "weight": 14.0
+   },
+   {
+    "id": "ep03_s05_0121_0160",
+    "ep": 3,
+    "shot": 5,
+    "scene_id": "wdm_streams",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s03_0001_0040",
+    "ep": 4,
+    "shot": 3,
+    "scene_id": "africa_2africa",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep05_s14_0201_0240",
+    "ep": 5,
+    "shot": 14,
+    "scene_id": "tonga_eruption",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep03_s06_0001_0040",
+    "ep": 3,
+    "shot": 6,
+    "scene_id": "video_wall_capacity",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s03_0041_0080",
+    "ep": 4,
+    "shot": 3,
+    "scene_id": "africa_2africa",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep04_s04_0281_0299",
+    "ep": 4,
+    "shot": 4,
+    "scene_id": "branching_unit",
+    "c0": 281,
+    "c1": 299,
+    "n_frames": 19,
+    "weight": 19.0
+   },
+   {
+    "id": "ep05_s01_0161_0174",
+    "ep": 5,
+    "shot": 1,
+    "scene_id": "deck_splice",
+    "c0": 161,
+    "c1": 174,
+    "n_frames": 14,
+    "weight": 14.0
+   },
+   {
+    "id": "ep05_s14_0241_0280",
+    "ep": 5,
+    "shot": 14,
+    "scene_id": "tonga_eruption",
+    "c0": 241,
+    "c1": 280,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep03_s06_0041_0080",
+    "ep": 3,
+    "shot": 6,
+    "scene_id": "video_wall_capacity",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s03_0081_0120",
+    "ep": 4,
+    "shot": 3,
+    "scene_id": "africa_2africa",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s00_0001_0040",
+    "ep": 6,
+    "shot": 0,
+    "scene_id": "blackout_7min",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep06_s07_0281_0299",
+    "ep": 6,
+    "shot": 7,
+    "scene_id": "restored_mom_call",
+    "c0": 281,
+    "c1": 299,
+    "n_frames": 19,
+    "weight": 19.0
+   },
+   {
+    "id": "ep06_s11_0241_0254",
+    "ep": 6,
+    "shot": 11,
+    "scene_id": "outro_island_zoom",
+    "c0": 241,
+    "c1": 254,
+    "n_frames": 14,
+    "weight": 14.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s04_0161_0178",
+    "ep": 1,
+    "shot": 4,
+    "scene_id": "hair_fibers_teaser",
+    "c0": 161,
+    "c1": 178,
+    "n_frames": 18,
+    "weight": 18.0
+   },
+   {
+    "id": "ep02_s08_0201_0214",
+    "ep": 2,
+    "shot": 8,
+    "scene_id": "landing_station",
+    "c0": 201,
+    "c1": 214,
+    "n_frames": 14,
+    "weight": 14.0
+   },
+   {
+    "id": "ep03_s06_0081_0120",
+    "ep": 3,
+    "shot": 6,
+    "scene_id": "video_wall_capacity",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s03_0121_0160",
+    "ep": 4,
+    "shot": 3,
+    "scene_id": "africa_2africa",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s00_0041_0080",
+    "ep": 6,
+    "shot": 0,
+    "scene_id": "blackout_7min",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s15_0241_0252",
+    "ep": 1,
+    "shot": 15,
+    "scene_id": "router_sorting",
+    "c0": 241,
+    "c1": 252,
+    "n_frames": 12,
+    "weight": 15.0
+   },
+   {
+    "id": "ep02_s09_0201_0213",
+    "ep": 2,
+    "shot": 9,
+    "scene_id": "shore_landing_floats",
+    "c0": 201,
+    "c1": 213,
+    "n_frames": 13,
+    "weight": 16.9
+   },
+   {
+    "id": "ep03_s06_0121_0160",
+    "ep": 3,
+    "shot": 6,
+    "scene_id": "video_wall_capacity",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s03_0161_0200",
+    "ep": 4,
+    "shot": 3,
+    "scene_id": "africa_2africa",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s00_0081_0120",
+    "ep": 6,
+    "shot": 0,
+    "scene_id": "blackout_7min",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s12_0121_0135",
+    "ep": 1,
+    "shot": 12,
+    "scene_id": "living_room_wifi",
+    "c0": 121,
+    "c1": 135,
+    "n_frames": 15,
+    "weight": 15.0
+   },
+   {
+    "id": "ep02_s04_0201_0210",
+    "ep": 2,
+    "shot": 4,
+    "scene_id": "arpanet_origin_map",
+    "c0": 201,
+    "c1": 210,
+    "n_frames": 10,
+    "weight": 16.5
+   },
+   {
+    "id": "ep03_s08_0001_0040",
+    "ep": 3,
+    "shot": 8,
+    "scene_id": "repeater_teardown",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s03_0201_0240",
+    "ep": 4,
+    "shot": 3,
+    "scene_id": "africa_2africa",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s00_0121_0160",
+    "ep": 6,
+    "shot": 0,
+    "scene_id": "blackout_7min",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep03_s02_0201_0216",
+    "ep": 3,
+    "shot": 2,
+    "scene_id": "fibers_16",
+    "c0": 201,
+    "c1": 216,
+    "n_frames": 16,
+    "weight": 16.0
+   },
+   {
+    "id": "ep03_s08_0041_0080",
+    "ep": 3,
+    "shot": 8,
+    "scene_id": "repeater_teardown",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s05_0281_0292",
+    "ep": 4,
+    "shot": 5,
+    "scene_id": "ship_investment",
+    "c0": 281,
+    "c1": 292,
+    "n_frames": 12,
+    "weight": 15.6
+   },
+   {
+    "id": "ep04_s10_0001_0040",
+    "ep": 4,
+    "shot": 10,
+    "scene_id": "globe_redundancy",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s00_0161_0200",
+    "ep": 6,
+    "shot": 0,
+    "scene_id": "blackout_7min",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s00_0121_0151",
+    "ep": 1,
+    "shot": 0,
+    "scene_id": "globe_atlantic",
+    "c0": 121,
+    "c1": 151,
+    "n_frames": 31,
+    "weight": 51.15
+   },
+   {
+    "id": "ep02_s10_0121_0160",
+    "ep": 2,
+    "shot": 10,
+    "scene_id": "armored_shore_cable",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s10_0041_0080",
+    "ep": 4,
+    "shot": 10,
+    "scene_id": "globe_redundancy",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s11_0081_0120",
+    "ep": 6,
+    "shot": 11,
+    "scene_id": "outro_island_zoom",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s13_0161_0200",
+    "ep": 1,
+    "shot": 13,
+    "scene_id": "wall_cables",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep01_s15_0001_0040",
+    "ep": 1,
+    "shot": 15,
+    "scene_id": "router_sorting",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep04_s10_0081_0120",
+    "ep": 4,
+    "shot": 10,
+    "scene_id": "globe_redundancy",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s02_0121_0160",
+    "ep": 6,
+    "shot": 2,
+    "scene_id": "underwater_avalanche",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s14_0001_0040",
+    "ep": 1,
+    "shot": 14,
+    "scene_id": "underground_laser",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep01_s15_0041_0080",
+    "ep": 1,
+    "shot": 15,
+    "scene_id": "router_sorting",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep04_s10_0121_0160",
+    "ep": 4,
+    "shot": 10,
+    "scene_id": "globe_redundancy",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s02_0161_0200",
+    "ep": 6,
+    "shot": 2,
+    "scene_id": "underwater_avalanche",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s14_0041_0080",
+    "ep": 1,
+    "shot": 14,
+    "scene_id": "underground_laser",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep01_s15_0081_0120",
+    "ep": 1,
+    "shot": 15,
+    "scene_id": "router_sorting",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep04_s10_0161_0200",
+    "ep": 4,
+    "shot": 10,
+    "scene_id": "globe_redundancy",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s02_0201_0240",
+    "ep": 6,
+    "shot": 2,
+    "scene_id": "underwater_avalanche",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s14_0081_0120",
+    "ep": 1,
+    "shot": 14,
+    "scene_id": "underground_laser",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep01_s15_0121_0160",
+    "ep": 1,
+    "shot": 15,
+    "scene_id": "router_sorting",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep04_s10_0201_0240",
+    "ep": 4,
+    "shot": 10,
+    "scene_id": "globe_redundancy",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s03_0001_0040",
+    "ep": 6,
+    "shot": 3,
+    "scene_id": "buried_72ft",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s14_0121_0160",
+    "ep": 1,
+    "shot": 14,
+    "scene_id": "underground_laser",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep01_s15_0161_0200",
+    "ep": 1,
+    "shot": 15,
+    "scene_id": "router_sorting",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s03_0001_0040",
+    "ep": 5,
+    "shot": 3,
+    "scene_id": "uk_landing_route",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s03_0041_0080",
+    "ep": 6,
+    "shot": 3,
+    "scene_id": "buried_72ft",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s14_0161_0200",
+    "ep": 1,
+    "shot": 14,
+    "scene_id": "underground_laser",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep01_s15_0201_0240",
+    "ep": 1,
+    "shot": 15,
+    "scene_id": "router_sorting",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s03_0041_0080",
+    "ep": 5,
+    "shot": 3,
+    "scene_id": "uk_landing_route",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s03_0081_0120",
+    "ep": 6,
+    "shot": 3,
+    "scene_id": "buried_72ft",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s16_0001_0040",
+    "ep": 1,
+    "shot": 16,
+    "scene_id": "https_handshake",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s02_0001_0040",
+    "ep": 2,
+    "shot": 2,
+    "scene_id": "ixp_hall",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s03_0081_0120",
+    "ep": 5,
+    "shot": 3,
+    "scene_id": "uk_landing_route",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s03_0121_0160",
+    "ep": 6,
+    "shot": 3,
+    "scene_id": "buried_72ft",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s16_0041_0080",
+    "ep": 1,
+    "shot": 16,
+    "scene_id": "https_handshake",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s02_0041_0080",
+    "ep": 2,
+    "shot": 2,
+    "scene_id": "ixp_hall",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s03_0121_0160",
+    "ep": 5,
+    "shot": 3,
+    "scene_id": "uk_landing_route",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s06_0001_0040",
+    "ep": 6,
+    "shot": 6,
+    "scene_id": "shattered_cable",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s16_0081_0120",
+    "ep": 1,
+    "shot": 16,
+    "scene_id": "https_handshake",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s02_0081_0120",
+    "ep": 2,
+    "shot": 2,
+    "scene_id": "ixp_hall",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s03_0161_0200",
+    "ep": 5,
+    "shot": 3,
+    "scene_id": "uk_landing_route",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s06_0041_0080",
+    "ep": 6,
+    "shot": 6,
+    "scene_id": "shattered_cable",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s16_0121_0160",
+    "ep": 1,
+    "shot": 16,
+    "scene_id": "https_handshake",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s02_0121_0160",
+    "ep": 2,
+    "shot": 2,
+    "scene_id": "ixp_hall",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s11_0001_0040",
+    "ep": 5,
+    "shot": 11,
+    "scene_id": "latency_globe",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s06_0081_0120",
+    "ep": 6,
+    "shot": 6,
+    "scene_id": "shattered_cable",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s16_0161_0200",
+    "ep": 1,
+    "shot": 16,
+    "scene_id": "https_handshake",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s02_0161_0200",
+    "ep": 2,
+    "shot": 2,
+    "scene_id": "ixp_hall",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s11_0041_0080",
+    "ep": 5,
+    "shot": 11,
+    "scene_id": "latency_globe",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s06_0121_0160",
+    "ep": 6,
+    "shot": 6,
+    "scene_id": "shattered_cable",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s16_0201_0240",
+    "ep": 1,
+    "shot": 16,
+    "scene_id": "https_handshake",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s02_0201_0240",
+    "ep": 2,
+    "shot": 2,
+    "scene_id": "ixp_hall",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s11_0081_0120",
+    "ep": 5,
+    "shot": 11,
+    "scene_id": "latency_globe",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s06_0161_0200",
+    "ep": 6,
+    "shot": 6,
+    "scene_id": "shattered_cable",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s16_0241_0280",
+    "ep": 1,
+    "shot": 16,
+    "scene_id": "https_handshake",
+    "c0": 241,
+    "c1": 280,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s06_0001_0040",
+    "ep": 5,
+    "shot": 6,
+    "scene_id": "cold_aisle",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s11_0121_0160",
+    "ep": 5,
+    "shot": 11,
+    "scene_id": "latency_globe",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s06_0201_0240",
+    "ep": 6,
+    "shot": 6,
+    "scene_id": "shattered_cable",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s00_0001_0040",
+    "ep": 2,
+    "shot": 0,
+    "scene_id": "encrypted_trace",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s06_0041_0080",
+    "ep": 5,
+    "shot": 6,
+    "scene_id": "cold_aisle",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s11_0161_0200",
+    "ep": 5,
+    "shot": 11,
+    "scene_id": "latency_globe",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s07_0001_0040",
+    "ep": 6,
+    "shot": 7,
+    "scene_id": "restored_mom_call",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s00_0041_0080",
+    "ep": 2,
+    "shot": 0,
+    "scene_id": "encrypted_trace",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s06_0081_0120",
+    "ep": 5,
+    "shot": 6,
+    "scene_id": "cold_aisle",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s11_0201_0240",
+    "ep": 5,
+    "shot": 11,
+    "scene_id": "latency_globe",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s07_0041_0080",
+    "ep": 6,
+    "shot": 7,
+    "scene_id": "restored_mom_call",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s00_0081_0120",
+    "ep": 2,
+    "shot": 0,
+    "scene_id": "encrypted_trace",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s06_0121_0160",
+    "ep": 5,
+    "shot": 6,
+    "scene_id": "cold_aisle",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s11_0241_0280",
+    "ep": 5,
+    "shot": 11,
+    "scene_id": "latency_globe",
+    "c0": 241,
+    "c1": 280,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s07_0081_0120",
+    "ep": 6,
+    "shot": 7,
+    "scene_id": "restored_mom_call",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s00_0121_0160",
+    "ep": 2,
+    "shot": 0,
+    "scene_id": "encrypted_trace",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s06_0161_0200",
+    "ep": 5,
+    "shot": 6,
+    "scene_id": "cold_aisle",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s13_0001_0040",
+    "ep": 5,
+    "shot": 13,
+    "scene_id": "tonga_single_cable",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s07_0121_0160",
+    "ep": 6,
+    "shot": 7,
+    "scene_id": "restored_mom_call",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s01_0001_0040",
+    "ep": 2,
+    "shot": 1,
+    "scene_id": "isp_monitor",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s06_0201_0240",
+    "ep": 5,
+    "shot": 6,
+    "scene_id": "cold_aisle",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s13_0041_0080",
+    "ep": 5,
+    "shot": 13,
+    "scene_id": "tonga_single_cable",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s07_0161_0200",
+    "ep": 6,
+    "shot": 7,
+    "scene_id": "restored_mom_call",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s01_0041_0080",
+    "ep": 2,
+    "shot": 1,
+    "scene_id": "isp_monitor",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s07_0001_0040",
+    "ep": 5,
+    "shot": 7,
+    "scene_id": "light_detector",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s13_0081_0120",
+    "ep": 5,
+    "shot": 13,
+    "scene_id": "tonga_single_cable",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s07_0201_0240",
+    "ep": 6,
+    "shot": 7,
+    "scene_id": "restored_mom_call",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s01_0081_0120",
+    "ep": 2,
+    "shot": 1,
+    "scene_id": "isp_monitor",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s07_0041_0080",
+    "ep": 5,
+    "shot": 7,
+    "scene_id": "light_detector",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s13_0121_0160",
+    "ep": 5,
+    "shot": 13,
+    "scene_id": "tonga_single_cable",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s07_0241_0280",
+    "ep": 6,
+    "shot": 7,
+    "scene_id": "restored_mom_call",
+    "c0": 241,
+    "c1": 280,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s01_0121_0160",
+    "ep": 2,
+    "shot": 1,
+    "scene_id": "isp_monitor",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s07_0081_0120",
+    "ep": 5,
+    "shot": 7,
+    "scene_id": "light_detector",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s13_0161_0200",
+    "ep": 5,
+    "shot": 13,
+    "scene_id": "tonga_single_cable",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s08_0001_0040",
+    "ep": 6,
+    "shot": 8,
+    "scene_id": "arpanet_1969",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s01_0161_0200",
+    "ep": 2,
+    "shot": 1,
+    "scene_id": "isp_monitor",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s07_0121_0160",
+    "ep": 5,
+    "shot": 7,
+    "scene_id": "light_detector",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s13_0201_0240",
+    "ep": 5,
+    "shot": 13,
+    "scene_id": "tonga_single_cable",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s08_0041_0080",
+    "ep": 6,
+    "shot": 8,
+    "scene_id": "arpanet_1969",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s01_0201_0240",
+    "ep": 2,
+    "shot": 1,
+    "scene_id": "isp_monitor",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s08_0001_0040",
+    "ep": 5,
+    "shot": 8,
+    "scene_id": "server_pullout",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep05_s13_0241_0280",
+    "ep": 5,
+    "shot": 13,
+    "scene_id": "tonga_single_cable",
+    "c0": 241,
+    "c1": 280,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s08_0081_0120",
+    "ep": 6,
+    "shot": 8,
+    "scene_id": "arpanet_1969",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s01_0241_0280",
+    "ep": 2,
+    "shot": 1,
+    "scene_id": "isp_monitor",
+    "c0": 241,
+    "c1": 280,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s08_0041_0080",
+    "ep": 5,
+    "shot": 8,
+    "scene_id": "server_pullout",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep06_s04_0001_0040",
+    "ep": 6,
+    "shot": 4,
+    "scene_id": "grand_banks_1929",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s08_0121_0160",
+    "ep": 6,
+    "shot": 8,
+    "scene_id": "arpanet_1969",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s08_0001_0040",
+    "ep": 2,
+    "shot": 8,
+    "scene_id": "landing_station",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s08_0081_0120",
+    "ep": 5,
+    "shot": 8,
+    "scene_id": "server_pullout",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep06_s04_0041_0080",
+    "ep": 6,
+    "shot": 4,
+    "scene_id": "grand_banks_1929",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s08_0161_0200",
+    "ep": 6,
+    "shot": 8,
+    "scene_id": "arpanet_1969",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s08_0041_0080",
+    "ep": 2,
+    "shot": 8,
+    "scene_id": "landing_station",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s08_0121_0160",
+    "ep": 5,
+    "shot": 8,
+    "scene_id": "server_pullout",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep06_s04_0081_0120",
+    "ep": 6,
+    "shot": 4,
+    "scene_id": "grand_banks_1929",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s09_0001_0040",
+    "ep": 6,
+    "shot": 9,
+    "scene_id": "arpanet_lo",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s08_0081_0120",
+    "ep": 2,
+    "shot": 8,
+    "scene_id": "landing_station",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s08_0161_0200",
+    "ep": 5,
+    "shot": 8,
+    "scene_id": "server_pullout",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep06_s04_0121_0160",
+    "ep": 6,
+    "shot": 4,
+    "scene_id": "grand_banks_1929",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s09_0041_0080",
+    "ep": 6,
+    "shot": 9,
+    "scene_id": "arpanet_lo",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s08_0121_0160",
+    "ep": 2,
+    "shot": 8,
+    "scene_id": "landing_station",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s09_0001_0040",
+    "ep": 5,
+    "shot": 9,
+    "scene_id": "server_response_pcb",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep06_s04_0161_0200",
+    "ep": 6,
+    "shot": 4,
+    "scene_id": "grand_banks_1929",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s09_0081_0120",
+    "ep": 6,
+    "shot": 9,
+    "scene_id": "arpanet_lo",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s08_0161_0200",
+    "ep": 2,
+    "shot": 8,
+    "scene_id": "landing_station",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s09_0041_0080",
+    "ep": 5,
+    "shot": 9,
+    "scene_id": "server_response_pcb",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep06_s04_0201_0240",
+    "ep": 6,
+    "shot": 4,
+    "scene_id": "grand_banks_1929",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s09_0121_0160",
+    "ep": 6,
+    "shot": 9,
+    "scene_id": "arpanet_lo",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s10_0001_0040",
+    "ep": 2,
+    "shot": 10,
+    "scene_id": "armored_shore_cable",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s09_0081_0120",
+    "ep": 5,
+    "shot": 9,
+    "scene_id": "server_response_pcb",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep06_s04_0241_0280",
+    "ep": 6,
+    "shot": 4,
+    "scene_id": "grand_banks_1929",
+    "c0": 241,
+    "c1": 280,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s09_0161_0200",
+    "ep": 6,
+    "shot": 9,
+    "scene_id": "arpanet_lo",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s10_0041_0080",
+    "ep": 2,
+    "shot": 10,
+    "scene_id": "armored_shore_cable",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s09_0121_0160",
+    "ep": 5,
+    "shot": 9,
+    "scene_id": "server_response_pcb",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep06_s05_0001_0040",
+    "ep": 6,
+    "shot": 5,
+    "scene_id": "reliance_voyage",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s11_0001_0040",
+    "ep": 6,
+    "shot": 11,
+    "scene_id": "outro_island_zoom",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep02_s10_0081_0120",
+    "ep": 2,
+    "shot": 10,
+    "scene_id": "armored_shore_cable",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s09_0161_0200",
+    "ep": 5,
+    "shot": 9,
+    "scene_id": "server_response_pcb",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 50.0
+   },
+   {
+    "id": "ep06_s05_0041_0080",
+    "ep": 6,
+    "shot": 5,
+    "scene_id": "reliance_voyage",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 66.0
+   },
+   {
+    "id": "ep06_s11_0041_0080",
+    "ep": 6,
+    "shot": 11,
+    "scene_id": "outro_island_zoom",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s13_0121_0160",
+    "ep": 1,
+    "shot": 13,
+    "scene_id": "wall_cables",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s01_0201_0230",
+    "ep": 4,
+    "shot": 1,
+    "scene_id": "history_1866",
+    "c0": 201,
+    "c1": 230,
+    "n_frames": 30,
+    "weight": 49.5
+   },
+   {
+    "id": "ep06_s02_0081_0120",
+    "ep": 6,
+    "shot": 2,
+    "scene_id": "underwater_avalanche",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep06_s05_0081_0120",
+    "ep": 6,
+    "shot": 5,
+    "scene_id": "reliance_voyage",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 66.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s13_0041_0080",
+    "ep": 1,
+    "shot": 13,
+    "scene_id": "wall_cables",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s06_0241_0277",
+    "ep": 4,
+    "shot": 6,
+    "scene_id": "shark_myth",
+    "c0": 241,
+    "c1": 277,
+    "n_frames": 37,
+    "weight": 48.1
+   },
+   {
+    "id": "ep06_s02_0001_0040",
+    "ep": 6,
+    "shot": 2,
+    "scene_id": "underwater_avalanche",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep06_s05_0121_0160",
+    "ep": 6,
+    "shot": 5,
+    "scene_id": "reliance_voyage",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 66.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s13_0081_0120",
+    "ep": 1,
+    "shot": 13,
+    "scene_id": "wall_cables",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s14_0281_0317",
+    "ep": 5,
+    "shot": 14,
+    "scene_id": "tonga_eruption",
+    "c0": 281,
+    "c1": 317,
+    "n_frames": 37,
+    "weight": 48.1
+   },
+   {
+    "id": "ep06_s02_0041_0080",
+    "ep": 6,
+    "shot": 2,
+    "scene_id": "underwater_avalanche",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep06_s10_0001_0040",
+    "ep": 6,
+    "shot": 10,
+    "scene_id": "night_earth_6b",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 66.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s13_0001_0040",
+    "ep": 1,
+    "shot": 13,
+    "scene_id": "wall_cables",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s05_0201_0229",
+    "ep": 2,
+    "shot": 5,
+    "scene_id": "satellite_vs_cable",
+    "c0": 201,
+    "c1": 229,
+    "n_frames": 29,
+    "weight": 47.85
+   },
+   {
+    "id": "ep06_s01_0161_0200",
+    "ep": 6,
+    "shot": 1,
+    "scene_id": "phone_offline_sat",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep06_s10_0041_0080",
+    "ep": 6,
+    "shot": 10,
+    "scene_id": "night_earth_6b",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 66.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s12_0081_0120",
+    "ep": 1,
+    "shot": 12,
+    "scene_id": "living_room_wifi",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep06_s00_0201_0236",
+    "ep": 6,
+    "shot": 0,
+    "scene_id": "blackout_7min",
+    "c0": 201,
+    "c1": 236,
+    "n_frames": 36,
+    "weight": 46.8
+   },
+   {
+    "id": "ep06_s01_0121_0160",
+    "ep": 6,
+    "shot": 1,
+    "scene_id": "phone_offline_sat",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep06_s10_0081_0120",
+    "ep": 6,
+    "shot": 10,
+    "scene_id": "night_earth_6b",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 66.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s12_0041_0080",
+    "ep": 1,
+    "shot": 12,
+    "scene_id": "living_room_wifi",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s07_0161_0195",
+    "ep": 4,
+    "shot": 7,
+    "scene_id": "trawler_anchor",
+    "c0": 161,
+    "c1": 195,
+    "n_frames": 35,
+    "weight": 45.5
+   },
+   {
+    "id": "ep06_s01_0081_0120",
+    "ep": 6,
+    "shot": 1,
+    "scene_id": "phone_offline_sat",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep06_s10_0121_0160",
+    "ep": 6,
+    "shot": 10,
+    "scene_id": "night_earth_6b",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 66.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s12_0001_0040",
+    "ep": 1,
+    "shot": 12,
+    "scene_id": "living_room_wifi",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep05_s11_0281_0307",
+    "ep": 5,
+    "shot": 11,
+    "scene_id": "latency_globe",
+    "c0": 281,
+    "c1": 307,
+    "n_frames": 27,
+    "weight": 44.55
+   },
+   {
+    "id": "ep06_s01_0041_0080",
+    "ep": 6,
+    "shot": 1,
+    "scene_id": "phone_offline_sat",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep06_s10_0161_0200",
+    "ep": 6,
+    "shot": 10,
+    "scene_id": "night_earth_6b",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 66.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s10_0161_0200",
+    "ep": 1,
+    "shot": 10,
+    "scene_id": "dns_directory",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s08_0161_0200",
+    "ep": 4,
+    "shot": 8,
+    "scene_id": "storm_anchor_2002",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s10_0121_0160",
+    "ep": 5,
+    "shot": 10,
+    "scene_id": "return_journey",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep06_s10_0201_0232",
+    "ep": 6,
+    "shot": 10,
+    "scene_id": "night_earth_6b",
+    "c0": 201,
+    "c1": 232,
+    "n_frames": 32,
+    "weight": 52.8
+   }
+  ],
+  [
+   {
+    "id": "ep01_s01_0001_0040",
+    "ep": 1,
+    "shot": 1,
+    "scene_id": "city_fiber_street",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep03_s07_0081_0120",
+    "ep": 3,
+    "shot": 7,
+    "scene_id": "attenuation_37mi",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s00_0201_0232",
+    "ep": 5,
+    "shot": 0,
+    "scene_id": "repair_grapple",
+    "c0": 201,
+    "c1": 232,
+    "n_frames": 32,
+    "weight": 41.6
+   },
+   {
+    "id": "ep06_s01_0001_0040",
+    "ep": 6,
+    "shot": 1,
+    "scene_id": "phone_offline_sat",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s01_0041_0080",
+    "ep": 1,
+    "shot": 1,
+    "scene_id": "city_fiber_street",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep01_s03_0001_0040",
+    "ep": 1,
+    "shot": 3,
+    "scene_id": "desk_tap_link",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s07_0121_0160",
+    "ep": 3,
+    "shot": 7,
+    "scene_id": "attenuation_37mi",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep03_s08_0081_0120",
+    "ep": 3,
+    "shot": 8,
+    "scene_id": "repeater_teardown",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s02_0281_0282",
+    "ep": 4,
+    "shot": 2,
+    "scene_id": "globe_600_cables",
+    "c0": 281,
+    "c1": 282,
+    "n_frames": 2,
+    "weight": 3.3
+   }
+  ],
+  [
+   {
+    "id": "ep01_s01_0081_0120",
+    "ep": 1,
+    "shot": 1,
+    "scene_id": "city_fiber_street",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep01_s03_0041_0080",
+    "ep": 1,
+    "shot": 3,
+    "scene_id": "desk_tap_link",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s00_0161_0162",
+    "ep": 2,
+    "shot": 0,
+    "scene_id": "encrypted_trace",
+    "c0": 161,
+    "c1": 162,
+    "n_frames": 2,
+    "weight": 2.0
+   },
+   {
+    "id": "ep03_s07_0161_0200",
+    "ep": 3,
+    "shot": 7,
+    "scene_id": "attenuation_37mi",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep03_s08_0121_0160",
+    "ep": 3,
+    "shot": 8,
+    "scene_id": "repeater_teardown",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s01_0121_0160",
+    "ep": 1,
+    "shot": 1,
+    "scene_id": "city_fiber_street",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep01_s03_0081_0120",
+    "ep": 1,
+    "shot": 3,
+    "scene_id": "desk_tap_link",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s08_0161_0200",
+    "ep": 3,
+    "shot": 8,
+    "scene_id": "repeater_teardown",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s08_0281_0282",
+    "ep": 3,
+    "shot": 8,
+    "scene_id": "repeater_teardown",
+    "c0": 281,
+    "c1": 282,
+    "n_frames": 2,
+    "weight": 2.0
+   },
+   {
+    "id": "ep03_s10_0001_0040",
+    "ep": 3,
+    "shot": 10,
+    "scene_id": "repeater_chain",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s02_0001_0040",
+    "ep": 1,
+    "shot": 2,
+    "scene_id": "ship_cutaway_cost",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep01_s03_0121_0160",
+    "ep": 1,
+    "shot": 3,
+    "scene_id": "desk_tap_link",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s08_0201_0240",
+    "ep": 3,
+    "shot": 8,
+    "scene_id": "repeater_teardown",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s10_0041_0080",
+    "ep": 3,
+    "shot": 10,
+    "scene_id": "repeater_chain",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep06_s01_0201_0202",
+    "ep": 6,
+    "shot": 1,
+    "scene_id": "phone_offline_sat",
+    "c0": 201,
+    "c1": 202,
+    "n_frames": 2,
+    "weight": 2.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s01_0161_0161",
+    "ep": 1,
+    "shot": 1,
+    "scene_id": "city_fiber_street",
+    "c0": 161,
+    "c1": 161,
+    "n_frames": 1,
+    "weight": 1.3
+   },
+   {
+    "id": "ep01_s02_0041_0080",
+    "ep": 1,
+    "shot": 2,
+    "scene_id": "ship_cutaway_cost",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep01_s03_0161_0200",
+    "ep": 1,
+    "shot": 3,
+    "scene_id": "desk_tap_link",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s08_0241_0280",
+    "ep": 3,
+    "shot": 8,
+    "scene_id": "repeater_teardown",
+    "c0": 241,
+    "c1": 280,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s10_0081_0120",
+    "ep": 3,
+    "shot": 10,
+    "scene_id": "repeater_chain",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s02_0081_0120",
+    "ep": 1,
+    "shot": 2,
+    "scene_id": "ship_cutaway_cost",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep01_s02_0161_0161",
+    "ep": 1,
+    "shot": 2,
+    "scene_id": "ship_cutaway_cost",
+    "c0": 161,
+    "c1": 161,
+    "n_frames": 1,
+    "weight": 1.3
+   },
+   {
+    "id": "ep01_s04_0001_0040",
+    "ep": 1,
+    "shot": 4,
+    "scene_id": "hair_fibers_teaser",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s09_0001_0040",
+    "ep": 3,
+    "shot": 9,
+    "scene_id": "repeater_power",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s10_0121_0160",
+    "ep": 3,
+    "shot": 10,
+    "scene_id": "repeater_chain",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s02_0121_0160",
+    "ep": 1,
+    "shot": 2,
+    "scene_id": "ship_cutaway_cost",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep01_s04_0041_0080",
+    "ep": 1,
+    "shot": 4,
+    "scene_id": "hair_fibers_teaser",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s09_0041_0080",
+    "ep": 3,
+    "shot": 9,
+    "scene_id": "repeater_power",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s10_0161_0200",
+    "ep": 3,
+    "shot": 10,
+    "scene_id": "repeater_chain",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s06_0241_0241",
+    "ep": 5,
+    "shot": 6,
+    "scene_id": "cold_aisle",
+    "c0": 241,
+    "c1": 241,
+    "n_frames": 1,
+    "weight": 1.25
+   }
+  ],
+  [
+   {
+    "id": "ep01_s04_0081_0120",
+    "ep": 1,
+    "shot": 4,
+    "scene_id": "hair_fibers_teaser",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep01_s11_0001_0040",
+    "ep": 1,
+    "shot": 11,
+    "scene_id": "radio_to_tower",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep03_s09_0081_0120",
+    "ep": 3,
+    "shot": 9,
+    "scene_id": "repeater_power",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s00_0001_0040",
+    "ep": 4,
+    "shot": 0,
+    "scene_id": "ship_tension_control",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep06_s06_0241_0241",
+    "ep": 6,
+    "shot": 6,
+    "scene_id": "shattered_cable",
+    "c0": 241,
+    "c1": 241,
+    "n_frames": 1,
+    "weight": 1.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s04_0121_0160",
+    "ep": 1,
+    "shot": 4,
+    "scene_id": "hair_fibers_teaser",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep01_s11_0041_0080",
+    "ep": 1,
+    "shot": 11,
+    "scene_id": "radio_to_tower",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep03_s09_0121_0160",
+    "ep": 3,
+    "shot": 9,
+    "scene_id": "repeater_power",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s00_0041_0080",
+    "ep": 4,
+    "shot": 0,
+    "scene_id": "ship_tension_control",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s05_0001_0040",
+    "ep": 1,
+    "shot": 5,
+    "scene_id": "volcano_island",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep01_s11_0081_0120",
+    "ep": 1,
+    "shot": 11,
+    "scene_id": "radio_to_tower",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep03_s09_0161_0200",
+    "ep": 3,
+    "shot": 9,
+    "scene_id": "repeater_power",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s00_0081_0120",
+    "ep": 4,
+    "shot": 0,
+    "scene_id": "ship_tension_control",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s05_0041_0080",
+    "ep": 1,
+    "shot": 5,
+    "scene_id": "volcano_island",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep01_s11_0121_0160",
+    "ep": 1,
+    "shot": 11,
+    "scene_id": "radio_to_tower",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep03_s09_0201_0240",
+    "ep": 3,
+    "shot": 9,
+    "scene_id": "repeater_power",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s00_0121_0160",
+    "ep": 4,
+    "shot": 0,
+    "scene_id": "ship_tension_control",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s05_0081_0120",
+    "ep": 1,
+    "shot": 5,
+    "scene_id": "volcano_island",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s03_0001_0040",
+    "ep": 2,
+    "shot": 3,
+    "scene_id": "city_reroute",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep03_s11_0001_0040",
+    "ep": 3,
+    "shot": 11,
+    "scene_id": "reliance_ship",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s00_0161_0200",
+    "ep": 4,
+    "shot": 0,
+    "scene_id": "ship_tension_control",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s05_0121_0160",
+    "ep": 1,
+    "shot": 5,
+    "scene_id": "volcano_island",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s03_0041_0080",
+    "ep": 2,
+    "shot": 3,
+    "scene_id": "city_reroute",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep03_s11_0041_0080",
+    "ep": 3,
+    "shot": 11,
+    "scene_id": "reliance_ship",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s00_0201_0240",
+    "ep": 4,
+    "shot": 0,
+    "scene_id": "ship_tension_control",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s05_0161_0200",
+    "ep": 1,
+    "shot": 5,
+    "scene_id": "volcano_island",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s03_0081_0120",
+    "ep": 2,
+    "shot": 3,
+    "scene_id": "city_reroute",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep03_s11_0081_0120",
+    "ep": 3,
+    "shot": 11,
+    "scene_id": "reliance_ship",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s00_0241_0280",
+    "ep": 4,
+    "shot": 0,
+    "scene_id": "ship_tension_control",
+    "c0": 241,
+    "c1": 280,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s06_0001_0040",
+    "ep": 1,
+    "shot": 6,
+    "scene_id": "phone_explode",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s03_0121_0160",
+    "ep": 2,
+    "shot": 3,
+    "scene_id": "city_reroute",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep03_s11_0121_0160",
+    "ep": 3,
+    "shot": 11,
+    "scene_id": "reliance_ship",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s05_0001_0040",
+    "ep": 4,
+    "shot": 5,
+    "scene_id": "ship_investment",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s06_0041_0080",
+    "ep": 1,
+    "shot": 6,
+    "scene_id": "phone_explode",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s03_0161_0200",
+    "ep": 2,
+    "shot": 3,
+    "scene_id": "city_reroute",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep03_s11_0161_0200",
+    "ep": 3,
+    "shot": 11,
+    "scene_id": "reliance_ship",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s05_0041_0080",
+    "ep": 4,
+    "shot": 5,
+    "scene_id": "ship_investment",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s06_0081_0120",
+    "ep": 1,
+    "shot": 6,
+    "scene_id": "phone_explode",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s03_0201_0240",
+    "ep": 2,
+    "shot": 3,
+    "scene_id": "city_reroute",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s04_0001_0040",
+    "ep": 4,
+    "shot": 4,
+    "scene_id": "branching_unit",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s05_0081_0120",
+    "ep": 4,
+    "shot": 5,
+    "scene_id": "ship_investment",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s07_0001_0040",
+    "ep": 1,
+    "shot": 7,
+    "scene_id": "pcb_packets",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s09_0001_0040",
+    "ep": 2,
+    "shot": 9,
+    "scene_id": "shore_landing_floats",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s04_0041_0080",
+    "ep": 4,
+    "shot": 4,
+    "scene_id": "branching_unit",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s05_0121_0160",
+    "ep": 4,
+    "shot": 5,
+    "scene_id": "ship_investment",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s07_0041_0080",
+    "ep": 1,
+    "shot": 7,
+    "scene_id": "pcb_packets",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s09_0041_0080",
+    "ep": 2,
+    "shot": 9,
+    "scene_id": "shore_landing_floats",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s04_0081_0120",
+    "ep": 4,
+    "shot": 4,
+    "scene_id": "branching_unit",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s05_0161_0200",
+    "ep": 4,
+    "shot": 5,
+    "scene_id": "ship_investment",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s07_0081_0120",
+    "ep": 1,
+    "shot": 7,
+    "scene_id": "pcb_packets",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s09_0081_0120",
+    "ep": 2,
+    "shot": 9,
+    "scene_id": "shore_landing_floats",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s04_0121_0160",
+    "ep": 4,
+    "shot": 4,
+    "scene_id": "branching_unit",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s05_0201_0240",
+    "ep": 4,
+    "shot": 5,
+    "scene_id": "ship_investment",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s07_0121_0160",
+    "ep": 1,
+    "shot": 7,
+    "scene_id": "pcb_packets",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s09_0121_0160",
+    "ep": 2,
+    "shot": 9,
+    "scene_id": "shore_landing_floats",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s04_0161_0200",
+    "ep": 4,
+    "shot": 4,
+    "scene_id": "branching_unit",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s05_0241_0280",
+    "ep": 4,
+    "shot": 5,
+    "scene_id": "ship_investment",
+    "c0": 241,
+    "c1": 280,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s07_0161_0200",
+    "ep": 1,
+    "shot": 7,
+    "scene_id": "pcb_packets",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s09_0161_0200",
+    "ep": 2,
+    "shot": 9,
+    "scene_id": "shore_landing_floats",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s04_0201_0240",
+    "ep": 4,
+    "shot": 4,
+    "scene_id": "branching_unit",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s06_0001_0040",
+    "ep": 4,
+    "shot": 6,
+    "scene_id": "shark_myth",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s08_0001_0040",
+    "ep": 1,
+    "shot": 8,
+    "scene_id": "pcb_envelope",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s11_0001_0040",
+    "ep": 2,
+    "shot": 11,
+    "scene_id": "undersea_plow",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s04_0241_0280",
+    "ep": 4,
+    "shot": 4,
+    "scene_id": "branching_unit",
+    "c0": 241,
+    "c1": 280,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep04_s06_0041_0080",
+    "ep": 4,
+    "shot": 6,
+    "scene_id": "shark_myth",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s08_0041_0080",
+    "ep": 1,
+    "shot": 8,
+    "scene_id": "pcb_envelope",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s11_0041_0080",
+    "ep": 2,
+    "shot": 11,
+    "scene_id": "undersea_plow",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s06_0081_0120",
+    "ep": 4,
+    "shot": 6,
+    "scene_id": "shark_myth",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s01_0001_0040",
+    "ep": 5,
+    "shot": 1,
+    "scene_id": "deck_splice",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s08_0081_0120",
+    "ep": 1,
+    "shot": 8,
+    "scene_id": "pcb_envelope",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s11_0081_0120",
+    "ep": 2,
+    "shot": 11,
+    "scene_id": "undersea_plow",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s06_0121_0160",
+    "ep": 4,
+    "shot": 6,
+    "scene_id": "shark_myth",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s01_0041_0080",
+    "ep": 5,
+    "shot": 1,
+    "scene_id": "deck_splice",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s08_0121_0160",
+    "ep": 1,
+    "shot": 8,
+    "scene_id": "pcb_envelope",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s11_0121_0160",
+    "ep": 2,
+    "shot": 11,
+    "scene_id": "undersea_plow",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s06_0161_0200",
+    "ep": 4,
+    "shot": 6,
+    "scene_id": "shark_myth",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s01_0081_0120",
+    "ep": 5,
+    "shot": 1,
+    "scene_id": "deck_splice",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s09_0001_0040",
+    "ep": 1,
+    "shot": 9,
+    "scene_id": "pcb_sequence",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s11_0161_0200",
+    "ep": 2,
+    "shot": 11,
+    "scene_id": "undersea_plow",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s06_0201_0240",
+    "ep": 4,
+    "shot": 6,
+    "scene_id": "shark_myth",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s01_0121_0160",
+    "ep": 5,
+    "shot": 1,
+    "scene_id": "deck_splice",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s09_0041_0080",
+    "ep": 1,
+    "shot": 9,
+    "scene_id": "pcb_sequence",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s11_0201_0240",
+    "ep": 2,
+    "shot": 11,
+    "scene_id": "undersea_plow",
+    "c0": 201,
+    "c1": 240,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s07_0001_0040",
+    "ep": 4,
+    "shot": 7,
+    "scene_id": "trawler_anchor",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s02_0001_0040",
+    "ep": 5,
+    "shot": 2,
+    "scene_id": "rov_reburial",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s09_0081_0120",
+    "ep": 1,
+    "shot": 9,
+    "scene_id": "pcb_sequence",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s12_0001_0040",
+    "ep": 2,
+    "shot": 12,
+    "scene_id": "continental_drop",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s07_0041_0080",
+    "ep": 4,
+    "shot": 7,
+    "scene_id": "trawler_anchor",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s02_0041_0080",
+    "ep": 5,
+    "shot": 2,
+    "scene_id": "rov_reburial",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s09_0121_0160",
+    "ep": 1,
+    "shot": 9,
+    "scene_id": "pcb_sequence",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s12_0041_0080",
+    "ep": 2,
+    "shot": 12,
+    "scene_id": "continental_drop",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s07_0081_0120",
+    "ep": 4,
+    "shot": 7,
+    "scene_id": "trawler_anchor",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s02_0081_0120",
+    "ep": 5,
+    "shot": 2,
+    "scene_id": "rov_reburial",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s09_0161_0200",
+    "ep": 1,
+    "shot": 9,
+    "scene_id": "pcb_sequence",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s12_0081_0120",
+    "ep": 2,
+    "shot": 12,
+    "scene_id": "continental_drop",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s07_0121_0160",
+    "ep": 4,
+    "shot": 7,
+    "scene_id": "trawler_anchor",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s02_0121_0160",
+    "ep": 5,
+    "shot": 2,
+    "scene_id": "rov_reburial",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s10_0001_0040",
+    "ep": 1,
+    "shot": 10,
+    "scene_id": "dns_directory",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s12_0121_0160",
+    "ep": 2,
+    "shot": 12,
+    "scene_id": "continental_drop",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s08_0001_0040",
+    "ep": 4,
+    "shot": 8,
+    "scene_id": "storm_anchor_2002",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s02_0161_0200",
+    "ep": 5,
+    "shot": 2,
+    "scene_id": "rov_reburial",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s10_0041_0080",
+    "ep": 1,
+    "shot": 10,
+    "scene_id": "dns_directory",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep02_s12_0161_0200",
+    "ep": 2,
+    "shot": 12,
+    "scene_id": "continental_drop",
+    "c0": 161,
+    "c1": 200,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s08_0041_0080",
+    "ep": 4,
+    "shot": 8,
+    "scene_id": "storm_anchor_2002",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s10_0001_0040",
+    "ep": 5,
+    "shot": 10,
+    "scene_id": "return_journey",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s10_0081_0120",
+    "ep": 1,
+    "shot": 10,
+    "scene_id": "dns_directory",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s07_0001_0040",
+    "ep": 3,
+    "shot": 7,
+    "scene_id": "attenuation_37mi",
+    "c0": 1,
+    "c1": 40,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s08_0081_0120",
+    "ep": 4,
+    "shot": 8,
+    "scene_id": "storm_anchor_2002",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s10_0041_0080",
+    "ep": 5,
+    "shot": 10,
+    "scene_id": "return_journey",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ],
+  [
+   {
+    "id": "ep01_s10_0121_0160",
+    "ep": 1,
+    "shot": 10,
+    "scene_id": "dns_directory",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 40.0
+   },
+   {
+    "id": "ep03_s07_0041_0080",
+    "ep": 3,
+    "shot": 7,
+    "scene_id": "attenuation_37mi",
+    "c0": 41,
+    "c1": 80,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep04_s08_0121_0160",
+    "ep": 4,
+    "shot": 8,
+    "scene_id": "storm_anchor_2002",
+    "c0": 121,
+    "c1": 160,
+    "n_frames": 40,
+    "weight": 52.0
+   },
+   {
+    "id": "ep05_s10_0081_0120",
+    "ep": 5,
+    "shot": 10,
+    "scene_id": "return_journey",
+    "c0": 81,
+    "c1": 120,
+    "n_frames": 40,
+    "weight": 40.0
+   }
+  ]
+ ]
+}

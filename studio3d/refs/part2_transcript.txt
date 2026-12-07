@@ -1,0 +1,50 @@
+[  0.00 -   3.02] is scrambled, so only the two ends can read it.
+[  3.50 -   6.98] The label stays readable, so the routers can still sort the packet.
+[  7.60 -  11.92] But no one along the way can read what's inside, or secretly change it.
+[ 12.36 -  14.16] Not even your own internet provider.
+[ 15.00 -  17.34] Those routers belong to many separate networks.
+[ 18.16 -  20.44] The internet is all of them, joined together.
+[ 21.18 -  24.24] Many of these networks meet in buildings called internet exchanges.
+[ 25.28 -  27.26] Inside are rows of network switches.
+[ 27.96 -  32.24] Each network plugs in its own routers and hands traffic straight to the others.
+[ 32.90 -  36.26] Every packet is sorted on its own, just like letters in the mail.
+[ 36.80 -  38.40] And that has a big advantage.
+[ 39.04 -  43.26] If a router fails, or a line is cut, the network rearranges itself,
+[ 43.98 -  45.54] and the packets take another way around.
+[ 46.22 -  47.76] That was the plan from the start.
+[ 48.48 -  51.60] The internet grew out of a US military research project,
+[ 51.60 -  54.68] built to keep working even when parts of it were lost.
+[ 55.34 -  57.36] So how does your message cross an ocean?
+[ 58.18 -  59.62] You might think it goes by satellite.
+[ 60.38 -  64.34] But satellites carry less than half of 1% of all the capacity
+[ 64.34 -  66.58] linking the United States to other countries.
+[ 67.26 -  69.78] Cables carry far more, for much less.
+[ 70.46 -  76.56] At 2008 prices, the same capacity cost about 50 times as much by satellite as by cable.
+[ 77.20 -  80.46] Satellites are still great for places no cable reaches yet.
+[ 80.84 -  82.76] So, to reach a page on another continent,
+[ 82.76 -  87.40] there's almost always one way across, a cable under the sea.
+[ 88.14 -  89.78] So your message heads for the coast.
+[ 90.48 -  93.64] New York and New Jersey are among the busiest places in the world
+[ 93.64 -  95.02] for these cables to come ashore.
+[ 95.72 -  98.38] Near the beach is a building called a landing station.
+[ 99.16 - 101.88] It's where the cables on land meet the cable under the sea,
+[102.38 - 104.84] and where power for the whole crossing is fed in.
+[105.32 - 108.84] When a new cable arrives, its end is pulled from the ship to the beach,
+[108.86 - 110.26] held up on floats.
+[110.26 - 114.44] From the station, the cable runs under the sand and out to sea.
+[114.96 - 116.74] That's why you never see one on the beach.
+[117.40 - 121.02] Near the shore, the cable is at risk from fishing gear and ships anchors.
+[121.88 - 123.62] So here it wears extra armor.
+[124.32 - 127.48] One or two layers of steel wires wrapped around the outside.
+[128.30 - 129.26] It's also buried.
+[130.04 - 132.34] A ship tows a plow along the sea floor.
+[132.96 - 136.70] The plow cuts a trench, typically up to about six and a half feet,
+[136.70 - 140.08] or two meters deep, and lays the cable in it.
+[140.54 - 142.98] Then the sand falls back in over the top.
+[143.54 - 148.22] Further out, in water deeper than about 5,000 feet, or 1,500 meters,
+[148.78 - 151.00] fishing and anchoring are much less common.
+[151.58 - 154.64] Out there, the cable is simply laid on the ocean floor.
+[155.06 - 158.36] On some routes across the Pacific, it lies about five miles
+[158.36 - 160.54] or more than eight kilometers down.
+[161.12 - 163.78] Down here, the cable is surprisingly thin.
+[163.78 - 167.12] For most of the crossing, it's about as wide as a garden.

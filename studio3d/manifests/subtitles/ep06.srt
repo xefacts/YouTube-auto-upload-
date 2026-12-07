@@ -1,0 +1,176 @@
+1
+00:00:00,180 --> 00:00:02,545
+The blast was heard as far away
+
+2
+00:00:02,545 --> 00:00:04,911
+as Alaska. Seven minutes later, Tonga's internet
+
+3
+00:00:04,911 --> 00:00:07,276
+went dead, and the islands fell almost
+
+4
+00:00:07,276 --> 00:00:07,614
+silent.
+
+5
+00:00:08,047 --> 00:00:10,642
+With the cable severed, only a handful
+
+6
+00:00:10,642 --> 00:00:13,237
+of satellite links remained, leaving connections painfully
+
+7
+00:00:13,237 --> 00:00:14,350
+limited for weeks.
+
+8
+00:00:14,780 --> 00:00:17,256
+Debris plunged down the volcano's underwater slopes,
+
+9
+00:00:17,256 --> 00:00:19,732
+unleashing torrents of sediment racing across the
+
+10
+00:00:19,732 --> 00:00:22,209
+seabed at up to seventy-six miles per
+
+11
+00:00:22,209 --> 00:00:22,562
+hour.
+
+12
+00:00:23,013 --> 00:00:25,455
+The flows wrecked cable up to sixty-two
+
+13
+00:00:25,455 --> 00:00:27,897
+miles away and buried sections under seventy-two
+
+14
+00:00:27,897 --> 00:00:28,943
+feet of rubble.
+
+15
+00:00:29,380 --> 00:00:31,721
+Scientists timed the breaks to calculate the
+
+16
+00:00:31,721 --> 00:00:34,063
+flow's speed, a method first used in
+
+17
+00:00:34,063 --> 00:00:36,404
+nineteen twenty-nine when a landslide off Newfoundland
+
+18
+00:00:36,404 --> 00:00:38,411
+snapped telegraph cables one after another.
+
+19
+00:00:38,847 --> 00:00:41,386
+To fix Tonga's cable, the Reliance sailed
+
+20
+00:00:41,386 --> 00:00:43,924
+nearly three thousand miles from Papua New
+
+21
+00:00:43,924 --> 00:00:44,287
+Guinea.
+
+22
+00:00:44,713 --> 00:00:46,926
+When the crew located it, the cable
+
+23
+00:00:46,926 --> 00:00:49,138
+was shattered along a fifty-mile stretch, and
+
+24
+00:00:49,138 --> 00:00:51,350
+one section had been shoved three miles
+
+25
+00:00:51,350 --> 00:00:52,298
+across the seafloor.
+
+26
+00:00:52,747 --> 00:00:55,127
+Working through rough weather, they hauled up
+
+27
+00:00:55,127 --> 00:00:57,507
+the pieces and spliced in new cable.
+
+28
+00:00:57,507 --> 00:00:59,887
+After thirty-eight days, Tonga came back online,
+
+29
+00:00:59,887 --> 00:01:02,267
+and calls from family overseas flooded in.
+
+30
+00:01:02,713 --> 00:01:04,748
+All of this grew from something tiny.
+
+31
+00:01:04,748 --> 00:01:06,782
+In nineteen sixty-nine, a programmer tried to
+
+32
+00:01:06,782 --> 00:01:08,816
+log in to a distant computer over
+
+33
+00:01:08,816 --> 00:01:09,688
+the young ARPANET.
+
+34
+00:01:10,113 --> 00:01:12,347
+The L and the O went through.
+
+35
+00:01:12,347 --> 00:01:14,580
+Then the system crashed. The internet's very
+
+36
+00:01:14,580 --> 00:01:16,494
+first message was simply: L O.
+
+37
+00:01:16,947 --> 00:01:19,382
+Today about six billion people are online,
+
+38
+00:01:19,382 --> 00:01:21,816
+roughly three quarters of humanity, linked by
+
+39
+00:01:21,816 --> 00:01:24,251
+a glowing web that spans every ocean.
+
+40
+00:01:24,680 --> 00:01:26,551
+The internet feels like it floats in
+
+41
+00:01:26,551 --> 00:01:28,422
+the air, but really, the cloud lives
+
+42
+00:01:28,422 --> 00:01:30,293
+at the bottom of the sea. If
+
+43
+00:01:30,293 --> 00:01:32,164
+you enjoyed this explainer, like and subscribe
+
+44
+00:01:32,164 --> 00:01:32,699
+for more.
+

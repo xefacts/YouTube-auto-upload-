@@ -1,0 +1,57 @@
+[  0.00 -   3.06] hose, about three quarters of an inch or two centimeters.
+[  3.96 -   4.66] Let's cut it open.
+[  5.28 -   8.04] On the outside is a jacket of polyethylene plastic.
+[  8.92 -  12.66] Under it is a copper tube, then a layer of steel wires
+[ 13.00 -  14.34] wrapped around for protection.
+[ 15.08 -  17.52] And at the center, a steel pipe packed
+[ 17.52 -  19.30] with a filling that keeps water out.
+[ 19.70 -  23.56] Inside that pipe are the threads of glass, the optical fibers.
+[ 24.22 -  27.24] A cable like this one carries up to 16 of them.
+[ 27.74 -  30.62] Each fiber is roughly as thin as a human hair.
+[ 31.42 -  34.52] So how does light state inside a thread that thin?
+[ 35.14 -  38.64] The glass has two layers, a core, and around it,
+[ 38.90 -  41.12] a cladding that bends light a little less.
+[ 41.82 -  45.00] When light in the core grazes the edge, it reflects back in.
+[ 45.62 -  47.98] The fiber works like a tube lined with mirrors,
+[ 48.52 -  49.96] and the light stays in the core.
+[ 50.68 -  52.02] The light itself is infrared.
+[ 53.02 -  54.94] Its waves are too long for our eyes,
+[ 54.94 -  57.00] so in real life you couldn't see it.
+[ 57.42 -  59.52] We've made it glow so you can follow it.
+[ 60.02 -  65.24] Inside the glass, light travels at about 127,000 miles a second,
+[ 65.80 -  68.58] or 204,000 kilometers a second.
+[ 69.20 -  71.38] That's about two-thirds of its speed in space.
+[ 72.34 -  74.68] And one fiber carries many signals at once,
+[ 75.26 -  76.90] each on its own wavelength of light,
+[ 77.26 -  78.44] like a slightly different color.
+[ 79.12 -  80.62] That's how so much fits through.
+[ 81.24 -  83.20] One newer cable, called Mirea,
+[ 83.20 -  87.86] could in theory carry nearly 45 million full HD videos
+[ 87.86 -  88.96] at the same time.
+[ 89.64 -  92.60] But even glass this clear soaks up a little light.
+[ 93.14 -  95.82] After about 37 miles, or 60 kilometers,
+[ 96.52 -  97.46] most of it is gone.
+[ 98.24 - 100.48] So, again and again along the way,
+[100.88 - 102.36] the cable runs through one of these.
+[103.08 - 103.64] A repeater.
+[104.40 - 105.08] Let's open one up.
+[105.76 - 108.66] Inside are amplifiers, one for every fiber.
+[109.36 - 111.74] Each one boosts the fading light back up,
+[111.74 - 113.70] before it sets off on the next stretch.
+[114.36 - 117.14] And it does that without ever turning the light into electricity.
+[118.14 - 120.70] The trick is a stretch of special glass fiber,
+[121.14 - 123.70] with a trace of an element called Herbium mixed in.
+[124.26 - 126.38] A small laser pumps energy into it,
+[126.66 - 128.82] and the light passing through comes out stronger.
+[129.64 - 131.50] But all those amplifiers need power.
+[132.40 - 133.64] That's what the copper is for.
+[134.24 - 137.00] Machines on the shore send electricity down the cable,
+[137.00 - 141.72] at up to 15,000 volts, to power every repeater along the way.
+[142.34 - 147.00] A cable across the Pacific has around 150 to 180 of them.
+[147.30 - 150.80] And the whole system is built to last at least 25 years.
+[151.36 - 152.60] Down on the seafloor.
+[153.06 - 155.68] Later, we'll see what happened when one of these cables
+[155.68 - 157.48] met an underwater volcano.
+[158.36 - 160.74] So, how do you lay a cable across an ocean?
+[161.58 - 165.10] With a ship like this one, one of the biggest, the Reliance,
+[165.10 - 167.32] can carry enough cable to cross-

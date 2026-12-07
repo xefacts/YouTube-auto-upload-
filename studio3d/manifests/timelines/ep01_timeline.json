@@ -1,0 +1,413 @@
+{
+  "ep": 1,
+  "slug": "packets_phones_routers",
+  "title": "How the Internet Actually Works \u2014 Packets, Phones & Routers (Part 1)",
+  "chapter": "From Your Phone to the First Router",
+  "fps": 30,
+  "render_width": 854,
+  "render_height": 480,
+  "output_width": 1280,
+  "output_height": 720,
+  "total_frames": 3385,
+  "duration_s": 112.833,
+  "audio_master": "artifacts/audio/ep01_master.wav",
+  "srt": "artifacts/audio/ep01.srt",
+  "shots": [
+    {
+      "idx": 0,
+      "scene_id": "globe_atlantic",
+      "narration": "Let's look at how the internet actually works. Most of it isn't in the air at all.",
+      "start_frame": 1,
+      "end_frame": 151,
+      "n_frames": 151,
+      "duration_s": 5.0333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 4.5867,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "New York",
+          "track": "ny",
+          "offset": [
+            -58,
+            12
+          ],
+          "start": 8.55,
+          "end": 143.45
+        },
+        {
+          "kind": "pill",
+          "text": "London",
+          "track": "ld",
+          "offset": [
+            52,
+            -16
+          ],
+          "start": 23.65,
+          "end": 143.45
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "scene_id": "city_fiber_street",
+      "narration": "It's a giant physical machine, hidden beneath streets and oceans where you would never think to look.",
+      "start_frame": 152,
+      "end_frame": 312,
+      "n_frames": 161,
+      "duration_s": 5.3667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 4.9217,
+      "hud_local": []
+    },
+    {
+      "idx": 2,
+      "scene_id": "ship_cutaway_cost",
+      "narration": "Over eighteen billion dollars has gone into new cables on the sea floor in just the past nine years.",
+      "start_frame": 313,
+      "end_frame": 473,
+      "n_frames": 161,
+      "duration_s": 5.3667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 4.9144,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "$18B+",
+          "bottom": "in 9 years",
+          "screen": [
+            0.82,
+            0.16
+          ],
+          "start": 25.15,
+          "end": 152.95
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "scene_id": "desk_tap_link",
+      "narration": "Tap a link in New York, and your request races under the street, across the ocean floor to London, and back in a fraction of a second.",
+      "start_frame": 474,
+      "end_frame": 695,
+      "n_frames": 222,
+      "duration_s": 7.4,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.9725,
+      "hud_local": []
+    },
+    {
+      "idx": 4,
+      "scene_id": "hair_fibers_teaser",
+      "narration": "Almost the whole way, it travels as flashes of light inside threads of glass as thin as a human hair.",
+      "start_frame": 696,
+      "end_frame": 873,
+      "n_frames": 178,
+      "duration_s": 5.9333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 5.4879,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Optical fibers",
+          "track": "fibers",
+          "offset": [
+            0,
+            -30
+          ],
+          "start": 36.6,
+          "end": 169.1
+        },
+        {
+          "kind": "pill",
+          "text": "Human hair",
+          "track": "hair",
+          "offset": [
+            0,
+            30
+          ],
+          "start": 54.4,
+          "end": 169.1
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "scene_id": "volcano_island",
+      "narration": "We will follow your message step by step, and see what happened when an underwater volcano cut an entire country off the internet.",
+      "start_frame": 874,
+      "end_frame": 1086,
+      "n_frames": 213,
+      "duration_s": 7.1,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.6533,
+      "hud_local": []
+    },
+    {
+      "idx": 6,
+      "scene_id": "phone_explode",
+      "narration": "You tap the link, and your phone builds a request for a page stored on a computer in London.",
+      "start_frame": 1087,
+      "end_frame": 1241,
+      "n_frames": 155,
+      "duration_s": 5.1667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 4.7219,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "SoC",
+          "track": "soc",
+          "offset": [
+            56,
+            -26
+          ],
+          "start": 39.75,
+          "end": 147.25
+        },
+        {
+          "kind": "pill",
+          "text": "5G modem",
+          "track": "modem",
+          "offset": [
+            -64,
+            30
+          ],
+          "start": 55.25,
+          "end": 147.25
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "scene_id": "pcb_packets",
+      "narration": "Like everything online, that request is broken into small pieces of data called packets. A whole page or photo becomes many of them.",
+      "start_frame": 1242,
+      "end_frame": 1467,
+      "n_frames": 226,
+      "duration_s": 7.5333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.1098,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Data packets",
+          "track": "pkt",
+          "offset": [
+            70,
+            -34
+          ],
+          "start": 34.9,
+          "end": 214.7
+        }
+      ]
+    },
+    {
+      "idx": 8,
+      "scene_id": "pcb_envelope",
+      "narration": "Each packet carries a header with two addresses: where it came from, and where it is going, just like an envelope.",
+      "start_frame": 1468,
+      "end_frame": 1663,
+      "n_frames": 196,
+      "duration_s": 6.5333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.1049,
+      "hud_local": []
+    },
+    {
+      "idx": 9,
+      "scene_id": "pcb_sequence",
+      "narration": "Each packet also carries a sequence number, so the far end can reassemble them in order and ask again for any that go missing.",
+      "start_frame": 1664,
+      "end_frame": 1882,
+      "n_frames": 219,
+      "duration_s": 7.3,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.8682,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Seq #1042",
+          "track": "pkt",
+          "offset": [
+            64,
+            -30
+          ],
+          "start": 44.8,
+          "end": 197.1
+        }
+      ]
+    },
+    {
+      "idx": 10,
+      "scene_id": "dns_directory",
+      "narration": "First, though, your phone needs London's numeric address. Links use names, so your phone looks the name up, like a phone book.",
+      "start_frame": 1883,
+      "end_frame": 2118,
+      "n_frames": 236,
+      "duration_s": 7.8667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.4234,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "DNS lookup",
+          "screen": [
+            0.8,
+            0.18
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "start": 60.0,
+          "end": 224.2
+        }
+      ]
+    },
+    {
+      "idx": 11,
+      "scene_id": "radio_to_tower",
+      "narration": "The packets leave your phone as radio waves, but they only fly as far as the nearest cell tower.",
+      "start_frame": 2119,
+      "end_frame": 2278,
+      "n_frames": 160,
+      "duration_s": 5.3333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 4.9052,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Cell tower",
+          "track": "tower",
+          "offset": [
+            60,
+            -24
+          ],
+          "start": 33.0,
+          "end": 152.0
+        }
+      ]
+    },
+    {
+      "idx": 12,
+      "scene_id": "living_room_wifi",
+      "narration": "At home it is the same idea. Your Wi-Fi only reaches around the house.",
+      "start_frame": 2279,
+      "end_frame": 2413,
+      "n_frames": 135,
+      "duration_s": 4.5,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 4.0649,
+      "hud_local": []
+    },
+    {
+      "idx": 13,
+      "scene_id": "wall_cables",
+      "narration": "Then a wire takes over: an old copper phone line, the cable that brings your TV, or a glass fiber of its own.",
+      "start_frame": 2414,
+      "end_frame": 2623,
+      "n_frames": 210,
+      "duration_s": 7.0,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.5773,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "TV cable",
+          "track": "coax",
+          "offset": [
+            60,
+            -10
+          ],
+          "start": 32.5,
+          "end": 147.0
+        },
+        {
+          "kind": "pill",
+          "text": "Fiber",
+          "track": "fiber_in",
+          "offset": [
+            60,
+            20
+          ],
+          "start": 106.0,
+          "end": 199.5
+        }
+      ]
+    },
+    {
+      "idx": 14,
+      "scene_id": "underground_laser",
+      "narration": "From there on, your message travels as light. Lasers flash it down a hair-thin glass thread inside cables buried underground.",
+      "start_frame": 2624,
+      "end_frame": 2849,
+      "n_frames": 226,
+      "duration_s": 7.5333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.0922,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Laser",
+          "track": "laser",
+          "offset": [
+            -50,
+            -30
+          ],
+          "start": 46.2,
+          "end": 192.1
+        }
+      ]
+    },
+    {
+      "idx": 15,
+      "scene_id": "router_sorting",
+      "narration": "Along the way it passes through routers. A router works like a sorting office, reading the destination address and forwarding each packet one step closer.",
+      "start_frame": 2850,
+      "end_frame": 3101,
+      "n_frames": 252,
+      "duration_s": 8.4,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.9675,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Router",
+          "track": "router",
+          "offset": [
+            70,
+            -30
+          ],
+          "start": 51.4,
+          "end": 239.4
+        }
+      ]
+    },
+    {
+      "idx": 16,
+      "scene_id": "https_handshake",
+      "narration": "If every router reads the label, can it read your message too? Not when the address starts with H T T P S. Your phone and the server agree on a secret code first.",
+      "start_frame": 3102,
+      "end_frame": 3385,
+      "n_frames": 284,
+      "duration_s": 9.4667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 9.0418,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Secret code",
+          "track": "code",
+          "offset": [
+            0,
+            40
+          ],
+          "start": 128.8,
+          "end": 278.32
+        }
+      ]
+    }
+  ],
+  "audio_master_aac": "studio3d/manifests/audio/ep01_master.m4a"
+}

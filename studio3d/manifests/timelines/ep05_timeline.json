@@ -1,0 +1,348 @@
+{
+  "ep": 5,
+  "slug": "repairs_datacenters_latency",
+  "title": "How the Internet Actually Works \u2014 Repairs, Data Centers & Tonga (Part 5)",
+  "chapter": "Fixing Cables, Inside a Data Center & Round-Trip Light",
+  "fps": 30,
+  "render_width": 854,
+  "render_height": 480,
+  "output_width": 1280,
+  "output_height": 720,
+  "total_frames": 3541,
+  "duration_s": 118.033,
+  "audio_master": "artifacts/audio/ep05_master.wav",
+  "srt": "artifacts/audio/ep05.srt",
+  "shots": [
+    {
+      "idx": 0,
+      "scene_id": "repair_grapple",
+      "narration": "Cable repair ships stand by around the world. The crew drags a grappling hook across the seabed, snags the cable, and hauls it up.",
+      "start_frame": 1,
+      "end_frame": 232,
+      "n_frames": 232,
+      "duration_s": 7.7333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.3037,
+      "hud_local": []
+    },
+    {
+      "idx": 1,
+      "scene_id": "deck_splice",
+      "narration": "They cut out the damaged section, splice in a fresh piece of cable and fiber, and lower it back down.",
+      "start_frame": 233,
+      "end_frame": 406,
+      "n_frames": 174,
+      "duration_s": 5.8,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 5.3523,
+      "hud_local": []
+    },
+    {
+      "idx": 2,
+      "scene_id": "rov_reburial",
+      "narration": "In shallower water, a robotic submarine uses high-pressure water jets to bury the repaired cable safely beneath the sand.",
+      "start_frame": 407,
+      "end_frame": 619,
+      "n_frames": 213,
+      "duration_s": 7.1,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.6699,
+      "hud_local": []
+    },
+    {
+      "idx": 3,
+      "scene_id": "uk_landing_route",
+      "narration": "Meanwhile, our request has crossed the ocean. On the far shore, land cables carry the light onward toward London.",
+      "start_frame": 620,
+      "end_frame": 837,
+      "n_frames": 218,
+      "duration_s": 7.2667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.8332,
+      "hud_local": []
+    },
+    {
+      "idx": 4,
+      "scene_id": "datacenter_campus",
+      "narration": "Here is where the web page lives: a data center, a building packed with computers called servers.",
+      "start_frame": 838,
+      "end_frame": 1016,
+      "n_frames": 179,
+      "duration_s": 5.9667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 5.5453,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Data center",
+          "track": "dc",
+          "offset": [
+            0,
+            -40
+          ],
+          "start": 36.8,
+          "end": 175.42
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "scene_id": "datacenter_cooling",
+      "narration": "A large facility can draw as much electricity as a small town. All that computing generates heat, so for every watt servers use, roughly half a watt more goes into cooling.",
+      "start_frame": 1017,
+      "end_frame": 1323,
+      "n_frames": 307,
+      "duration_s": 10.2333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 9.7848,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "+0.5 W",
+          "bottom": "per server watt",
+          "screen": [
+            0.8,
+            0.18
+          ],
+          "start": 139.15,
+          "end": 300.86
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "scene_id": "cold_aisle",
+      "narration": "Like the network itself, the best data centers are built to survive failures, with backup generators and spare servers ready to take over.",
+      "start_frame": 1324,
+      "end_frame": 1564,
+      "n_frames": 241,
+      "duration_s": 8.0333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.6078,
+      "hud_local": []
+    },
+    {
+      "idx": 7,
+      "scene_id": "light_detector",
+      "narration": "At the end of the glass fiber, a tiny light detector catches the flashes and turns them back into electrical signals.",
+      "start_frame": 1565,
+      "end_frame": 1755,
+      "n_frames": 191,
+      "duration_s": 6.3667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 5.9382,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Light detector",
+          "track": "detector",
+          "offset": [
+            60,
+            -30
+          ],
+          "start": 48.75,
+          "end": 187.18
+        }
+      ]
+    },
+    {
+      "idx": 8,
+      "scene_id": "server_pullout",
+      "narration": "The request reaches a server. Slide it out and lift the lid: it has its own processors, memory, and storage.",
+      "start_frame": 1756,
+      "end_frame": 1963,
+      "n_frames": 208,
+      "duration_s": 6.9333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.5112,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Processors",
+          "track": "cpu",
+          "offset": [
+            60,
+            -30
+          ],
+          "start": 94.6,
+          "end": 203.84
+        },
+        {
+          "kind": "pill",
+          "text": "Memory",
+          "track": "mem",
+          "offset": [
+            -60,
+            -20
+          ],
+          "start": 115.4,
+          "end": 203.84
+        },
+        {
+          "kind": "pill",
+          "text": "Storage",
+          "track": "storage",
+          "offset": [
+            60,
+            28
+          ],
+          "start": 136.2,
+          "end": 203.84
+        }
+      ]
+    },
+    {
+      "idx": 9,
+      "scene_id": "server_response_pcb",
+      "narration": "The server finds the page, slices the reply into packets addressed to your phone, and sends them back the same way in reverse.",
+      "start_frame": 1964,
+      "end_frame": 2180,
+      "n_frames": 217,
+      "duration_s": 7.2333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.8043,
+      "hud_local": []
+    },
+    {
+      "idx": 10,
+      "scene_id": "return_journey",
+      "narration": "Back under the sea, through every repeater, up the beach, beneath the street, and through the air to your phone.",
+      "start_frame": 2181,
+      "end_frame": 2361,
+      "n_frames": 181,
+      "duration_s": 6.0333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 5.5966,
+      "hud_local": []
+    },
+    {
+      "idx": 11,
+      "scene_id": "latency_globe",
+      "narration": "New York to London is about three thousand four hundred sixty miles. Light in glass covers that in roughly twenty-seven thousandths of a second, or about a twentieth of a second round trip.",
+      "start_frame": 2362,
+      "end_frame": 2668,
+      "n_frames": 307,
+      "duration_s": 10.2333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 9.7969,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "3,460 mi",
+          "bottom": "5,570 km",
+          "screen": [
+            0.82,
+            0.16
+          ],
+          "start": 16.35,
+          "end": 107.45
+        },
+        {
+          "kind": "metric",
+          "top": "0.027 s",
+          "bottom": "one way",
+          "screen": [
+            0.82,
+            0.16
+          ],
+          "start": 108.45,
+          "end": 199.55
+        },
+        {
+          "kind": "metric",
+          "top": "\u2248 1/20 s",
+          "bottom": "round trip",
+          "screen": [
+            0.82,
+            0.16
+          ],
+          "start": 200.55,
+          "end": 300.86
+        }
+      ]
+    },
+    {
+      "idx": 12,
+      "scene_id": "edge_cache",
+      "narration": "Popular services keep copies even closer, placing their own servers inside local provider networks so content travels only a few miles.",
+      "start_frame": 2669,
+      "end_frame": 2936,
+      "n_frames": 268,
+      "duration_s": 8.9333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 8.5026,
+      "hud_local": []
+    },
+    {
+      "idx": 13,
+      "scene_id": "tonga_single_cable",
+      "narration": "All of it depends on those undersea cables. Tonga, a Pacific nation of about one hundred five thousand people, relied on a single five-hundred-mile cable to Fiji.",
+      "start_frame": 2937,
+      "end_frame": 3224,
+      "n_frames": 288,
+      "duration_s": 9.6,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 9.1571,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Tonga",
+          "track": "tonga",
+          "offset": [
+            40,
+            20
+          ],
+          "start": 101.8,
+          "end": 282.24
+        },
+        {
+          "kind": "pill",
+          "text": "Fiji",
+          "track": "fiji",
+          "offset": [
+            -40,
+            -20
+          ],
+          "start": 101.8,
+          "end": 282.24
+        },
+        {
+          "kind": "metric",
+          "top": "500 mi",
+          "bottom": "800 km",
+          "screen": [
+            0.8,
+            0.16
+          ],
+          "start": 159.4,
+          "end": 282.24
+        }
+      ]
+    },
+    {
+      "idx": 14,
+      "scene_id": "tonga_eruption",
+      "narration": "On January fifteenth, twenty twenty-two, the Hunga Tonga volcano erupted, hurling ash thirty-five miles into the sky in the most powerful blast in one hundred forty years.",
+      "start_frame": 3225,
+      "end_frame": 3541,
+      "n_frames": 317,
+      "duration_s": 10.5667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 10.1439,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "Jan 15, 2022",
+          "bottom": "",
+          "screen": [
+            0.8,
+            0.16
+          ],
+          "start": 32.7,
+          "end": 174.35
+        }
+      ]
+    }
+  ],
+  "audio_master_aac": "studio3d/manifests/audio/ep05_master.m4a"
+}

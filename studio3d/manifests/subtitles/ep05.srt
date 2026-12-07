@@ -1,0 +1,216 @@
+1
+00:00:00,180 --> 00:00:02,310
+Cable repair ships stand by around the
+
+2
+00:00:02,310 --> 00:00:04,441
+world. The crew drags a grappling hook
+
+3
+00:00:04,441 --> 00:00:06,571
+across the seabed, snags the cable, and
+
+4
+00:00:06,571 --> 00:00:07,484
+hauls it up.
+
+5
+00:00:07,913 --> 00:00:09,787
+They cut out the damaged section, splice
+
+6
+00:00:09,787 --> 00:00:11,660
+in a fresh piece of cable and
+
+7
+00:00:11,660 --> 00:00:13,266
+fiber, and lower it back down.
+
+8
+00:00:13,713 --> 00:00:16,171
+In shallower water, a robotic submarine uses
+
+9
+00:00:16,171 --> 00:00:18,628
+high-pressure water jets to bury the repaired
+
+10
+00:00:18,628 --> 00:00:20,383
+cable safely beneath the sand.
+
+11
+00:00:20,813 --> 00:00:23,331
+Meanwhile, our request has crossed the ocean.
+
+12
+00:00:23,331 --> 00:00:25,848
+On the far shore, land cables carry
+
+13
+00:00:25,848 --> 00:00:27,646
+the light onward toward London.
+
+14
+00:00:28,080 --> 00:00:30,363
+Here is where the web page lives:
+
+15
+00:00:30,363 --> 00:00:32,647
+a data center, a building packed with
+
+16
+00:00:32,647 --> 00:00:33,625
+computers called servers.
+
+17
+00:00:34,047 --> 00:00:36,256
+A large facility can draw as much
+
+18
+00:00:36,256 --> 00:00:38,466
+electricity as a small town. All that
+
+19
+00:00:38,466 --> 00:00:40,675
+computing generates heat, so for every watt
+
+20
+00:00:40,675 --> 00:00:42,885
+servers use, roughly half a watt more
+
+21
+00:00:42,885 --> 00:00:43,831
+goes into cooling.
+
+22
+00:00:44,280 --> 00:00:46,595
+Like the network itself, the best data
+
+23
+00:00:46,595 --> 00:00:48,911
+centers are built to survive failures, with
+
+24
+00:00:48,911 --> 00:00:51,226
+backup generators and spare servers ready to
+
+25
+00:00:51,226 --> 00:00:51,888
+take over.
+
+26
+00:00:52,313 --> 00:00:54,293
+At the end of the glass fiber,
+
+27
+00:00:54,293 --> 00:00:56,272
+a tiny light detector catches the flashes
+
+28
+00:00:56,272 --> 00:00:58,252
+and turns them back into electrical signals.
+
+29
+00:00:58,680 --> 00:01:00,959
+The request reaches a server. Slide it
+
+30
+00:01:00,959 --> 00:01:03,238
+out and lift the lid: it has
+
+31
+00:01:03,238 --> 00:01:05,191
+its own processors, memory, and storage.
+
+32
+00:01:05,613 --> 00:01:07,684
+The server finds the page, slices the
+
+33
+00:01:07,684 --> 00:01:09,755
+reply into packets addressed to your phone,
+
+34
+00:01:09,755 --> 00:01:11,826
+and sends them back the same way
+
+35
+00:01:11,826 --> 00:01:12,418
+in reverse.
+
+36
+00:01:12,847 --> 00:01:14,805
+Back under the sea, through every repeater,
+
+37
+00:01:14,805 --> 00:01:16,764
+up the beach, beneath the street, and
+
+38
+00:01:16,764 --> 00:01:18,443
+through the air to your phone.
+
+39
+00:01:18,880 --> 00:01:20,958
+New York to London is about three
+
+40
+00:01:20,958 --> 00:01:23,036
+thousand four hundred sixty miles. Light in
+
+41
+00:01:23,036 --> 00:01:25,114
+glass covers that in roughly twenty-seven thousandths
+
+42
+00:01:25,114 --> 00:01:27,192
+of a second, or about a twentieth
+
+43
+00:01:27,192 --> 00:01:28,677
+of a second round trip.
+
+44
+00:01:29,113 --> 00:01:31,948
+Popular services keep copies even closer, placing
+
+45
+00:01:31,948 --> 00:01:34,782
+their own servers inside local provider networks
+
+46
+00:01:34,782 --> 00:01:37,616
+so content travels only a few miles.
+
+47
+00:01:38,047 --> 00:01:40,421
+All of it depends on those undersea
+
+48
+00:01:40,421 --> 00:01:42,795
+cables. Tonga, a Pacific nation of about
+
+49
+00:01:42,795 --> 00:01:45,169
+one hundred five thousand people, relied on
+
+50
+00:01:45,169 --> 00:01:47,204
+a single five-hundred-mile cable to Fiji.
+
+51
+00:01:47,647 --> 00:01:50,277
+On January fifteenth, twenty twenty-two, the Hunga
+
+52
+00:01:50,277 --> 00:01:52,906
+Tonga volcano erupted, hurling ash thirty-five miles
+
+53
+00:01:52,906 --> 00:01:55,536
+into the sky in the most powerful
+
+54
+00:01:55,536 --> 00:01:57,791
+blast in one hundred forty years.
+

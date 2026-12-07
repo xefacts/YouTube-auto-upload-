@@ -1,0 +1,371 @@
+{
+  "ep": 3,
+  "slug": "inside_cable_repeaters",
+  "title": "How the Internet Actually Works \u2014 Inside the Cable & Light Repeaters (Part 3)",
+  "chapter": "Glass Threads, Total Internal Reflection & Amplifiers",
+  "fps": 30,
+  "render_width": 854,
+  "render_height": 480,
+  "output_width": 1280,
+  "output_height": 720,
+  "total_frames": 2776,
+  "duration_s": 92.533,
+  "audio_master": "artifacts/audio/ep03_master.wav",
+  "srt": "artifacts/audio/ep03.srt",
+  "shots": [
+    {
+      "idx": 0,
+      "scene_id": "hose_vs_cable",
+      "narration": "About three quarters of an inch across, or two centimeters. Let's cut it open.",
+      "start_frame": 1,
+      "end_frame": 145,
+      "n_frames": 145,
+      "duration_s": 4.8333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 4.3897,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "3/4 in",
+          "bottom": "2 cm",
+          "screen": [
+            0.8,
+            0.16
+          ],
+          "start": 8.25,
+          "end": 142.1
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "scene_id": "cable_layers",
+      "narration": "Outside is a polyethylene jacket, then a copper tube, a wrap of steel wires for strength, and a central tube filled with water-blocking gel.",
+      "start_frame": 146,
+      "end_frame": 399,
+      "n_frames": 254,
+      "duration_s": 8.4667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 8.0354,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Polyethylene jacket",
+          "track": "jacket",
+          "offset": [
+            -10,
+            -34
+          ],
+          "start": 13.7,
+          "end": 101.6
+        },
+        {
+          "kind": "pill",
+          "text": "Copper tube",
+          "track": "copper",
+          "offset": [
+            0,
+            -34
+          ],
+          "start": 51.8,
+          "end": 139.7
+        },
+        {
+          "kind": "pill",
+          "text": "Steel wires",
+          "track": "steel",
+          "offset": [
+            0,
+            34
+          ],
+          "start": 102.6,
+          "end": 190.5
+        },
+        {
+          "kind": "pill",
+          "text": "Gel filling",
+          "track": "gel",
+          "offset": [
+            0,
+            -34
+          ],
+          "start": 153.4,
+          "end": 248.92
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "scene_id": "fibers_16",
+      "narration": "Inside that tube are the optical fibers. A cable like this carries up to sixteen of them, each roughly as thin as a human hair.",
+      "start_frame": 400,
+      "end_frame": 615,
+      "n_frames": 216,
+      "duration_s": 7.2,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.7495,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Optical fibers",
+          "track": "fibers",
+          "offset": [
+            0,
+            -32
+          ],
+          "start": 11.8,
+          "end": 118.8
+        },
+        {
+          "kind": "pill",
+          "text": "Human hair",
+          "track": "hair",
+          "offset": [
+            0,
+            30
+          ],
+          "start": 98.2,
+          "end": 211.68
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "scene_id": "fiber_tir",
+      "narration": "How does light stay inside? The glass has a core surrounded by cladding that bends light less, so grazing rays reflect back in like mirrors.",
+      "start_frame": 616,
+      "end_frame": 848,
+      "n_frames": 233,
+      "duration_s": 7.7667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.3318,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Core",
+          "track": "core",
+          "offset": [
+            -30,
+            30
+          ],
+          "start": 82.55,
+          "end": 221.35
+        },
+        {
+          "kind": "pill",
+          "text": "Cladding",
+          "track": "cladding",
+          "offset": [
+            40,
+            -34
+          ],
+          "start": 82.55,
+          "end": 221.35
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "scene_id": "fiber_speed",
+      "narration": "The light is infrared, invisible to our eyes; we have made it glow. Inside glass it travels at about one hundred twenty-seven thousand miles per second, two-thirds of its speed in space.",
+      "start_frame": 849,
+      "end_frame": 1175,
+      "n_frames": 327,
+      "duration_s": 10.9,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 10.4528,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "127,000 mi/s",
+          "bottom": "204,000 km/s",
+          "screen": [
+            0.78,
+            0.18
+          ],
+          "start": 115.45,
+          "end": 245.25
+        },
+        {
+          "kind": "metric",
+          "top": "2/3",
+          "bottom": "speed of light",
+          "screen": [
+            0.78,
+            0.18
+          ],
+          "start": 246.25,
+          "end": 320.46
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "scene_id": "wdm_streams",
+      "narration": "One fiber carries many signals at once, each on its own wavelength of light, like a slightly different color.",
+      "start_frame": 1176,
+      "end_frame": 1369,
+      "n_frames": 194,
+      "duration_s": 6.4667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.0314,
+      "hud_local": []
+    },
+    {
+      "idx": 6,
+      "scene_id": "video_wall_capacity",
+      "narration": "A single modern cable like Marea could theoretically carry more than forty million high-definition videos at the same time.",
+      "start_frame": 1370,
+      "end_frame": 1565,
+      "n_frames": 196,
+      "duration_s": 6.5333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.1091,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "~44 million",
+          "bottom": "HD videos at once",
+          "screen": [
+            0.78,
+            0.16
+          ],
+          "start": 50.0,
+          "end": 186.2
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "scene_id": "attenuation_37mi",
+      "narration": "But even ultra-clear glass absorbs a little light. After about thirty-seven miles, most of the signal has faded.",
+      "start_frame": 1566,
+      "end_frame": 1765,
+      "n_frames": 200,
+      "duration_s": 6.6667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.2359,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "37 mi",
+          "bottom": "60 km",
+          "screen": [
+            0.8,
+            0.18
+          ],
+          "start": 71.0,
+          "end": 190.0
+        }
+      ]
+    },
+    {
+      "idx": 8,
+      "scene_id": "repeater_teardown",
+      "narration": "So again and again, the cable runs through a repeater. Inside are optical amplifiers, one per fiber, boosting the light without converting it to electricity.",
+      "start_frame": 1766,
+      "end_frame": 2047,
+      "n_frames": 282,
+      "duration_s": 9.4,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 8.9624,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "Pump laser",
+          "track": "pump",
+          "offset": [
+            40,
+            -32
+          ],
+          "start": 127.9,
+          "end": 276.36
+        }
+      ]
+    },
+    {
+      "idx": 9,
+      "scene_id": "repeater_power",
+      "narration": "A pump laser feeds energy into erbium-doped fiber. All those amplifiers need power, sent down the copper tube from shore at up to fifteen thousand volts.",
+      "start_frame": 2048,
+      "end_frame": 2322,
+      "n_frames": 275,
+      "duration_s": 9.1667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 8.7199,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "15,000 V",
+          "bottom": "from shore",
+          "screen": [
+            0.8,
+            0.18
+          ],
+          "start": 124.75,
+          "end": 269.5
+        }
+      ]
+    },
+    {
+      "idx": 10,
+      "scene_id": "repeater_chain",
+      "narration": "A trans-Pacific cable has around one hundred fifty to one hundred eighty repeaters, built to last at least twenty-five years on the seabed.",
+      "start_frame": 2323,
+      "end_frame": 2542,
+      "n_frames": 220,
+      "duration_s": 7.3333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.9089,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "150\u2013180",
+          "bottom": "repeaters",
+          "screen": [
+            0.8,
+            0.18
+          ],
+          "start": 34.0,
+          "end": 121.0
+        },
+        {
+          "kind": "metric",
+          "top": "25+ years",
+          "bottom": "design life",
+          "screen": [
+            0.8,
+            0.18
+          ],
+          "start": 122.0,
+          "end": 215.6
+        }
+      ]
+    },
+    {
+      "idx": 11,
+      "scene_id": "reliance_ship",
+      "narration": "And how do you lay a cable across an ocean? With a specialized ship like the Reliance, which can carry enough cable to span an entire ocean.",
+      "start_frame": 2543,
+      "end_frame": 2776,
+      "n_frames": 234,
+      "duration_s": 7.8,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.3564,
+      "hud_local": [
+        {
+          "kind": "pill",
+          "text": "CS Reliance",
+          "track": "ship",
+          "offset": [
+            0,
+            -40
+          ],
+          "start": 82.9,
+          "end": 229.32
+        }
+      ]
+    }
+  ],
+  "audio_master_aac": "studio3d/manifests/audio/ep03_master.m4a"
+}

@@ -1,0 +1,282 @@
+{
+  "ep": 6,
+  "slug": "tonga_blackout_first_message",
+  "title": "How the Internet Actually Works \u2014 Tonga Blackout & First Message (Part 6)",
+  "chapter": "38 Days Offline & the Two Letters That Started It All",
+  "fps": 30,
+  "render_width": 854,
+  "render_height": 480,
+  "output_width": 1280,
+  "output_height": 720,
+  "total_frames": 2789,
+  "duration_s": 92.967,
+  "audio_master": "artifacts/audio/ep06_master.wav",
+  "srt": "artifacts/audio/ep06.srt",
+  "shots": [
+    {
+      "idx": 0,
+      "scene_id": "blackout_7min",
+      "narration": "The blast was heard as far away as Alaska. Seven minutes later, Tonga's internet went dead, and the islands fell almost silent.",
+      "start_frame": 1,
+      "end_frame": 236,
+      "n_frames": 236,
+      "duration_s": 7.8667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.434,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "7 min",
+          "bottom": "to blackout",
+          "screen": [
+            0.8,
+            0.16
+          ],
+          "start": 48.2,
+          "end": 141.6
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "scene_id": "phone_offline_sat",
+      "narration": "With the cable severed, only a handful of satellite links remained, leaving connections painfully limited for weeks.",
+      "start_frame": 237,
+      "end_frame": 438,
+      "n_frames": 202,
+      "duration_s": 6.7333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.3029,
+      "hud_local": []
+    },
+    {
+      "idx": 2,
+      "scene_id": "underwater_avalanche",
+      "narration": "Debris plunged down the volcano's underwater slopes, unleashing torrents of sediment racing across the seabed at up to seventy-six miles per hour.",
+      "start_frame": 439,
+      "end_frame": 685,
+      "n_frames": 247,
+      "duration_s": 8.2333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.7825,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "76 mph",
+          "bottom": "122 km/h",
+          "screen": [
+            0.8,
+            0.18
+          ],
+          "start": 99.8,
+          "end": 242.06
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "scene_id": "buried_72ft",
+      "narration": "The flows wrecked cable up to sixty-two miles away and buried sections under seventy-two feet of rubble.",
+      "start_frame": 686,
+      "end_frame": 876,
+      "n_frames": 191,
+      "duration_s": 6.3667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 5.9296,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "72 ft",
+          "bottom": "22 m rubble",
+          "screen": [
+            0.8,
+            0.18
+          ],
+          "start": 86.95,
+          "end": 187.18
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "scene_id": "grand_banks_1929",
+      "narration": "Scientists timed the breaks to calculate the flow's speed, a method first used in nineteen twenty-nine when a landslide off Newfoundland snapped telegraph cables one after another.",
+      "start_frame": 877,
+      "end_frame": 1160,
+      "n_frames": 284,
+      "duration_s": 9.4667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 9.0308,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "1929",
+          "bottom": "Grand Banks",
+          "screen": [
+            0.8,
+            0.16
+          ],
+          "start": 128.8,
+          "end": 278.32
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "scene_id": "reliance_voyage",
+      "narration": "To fix Tonga's cable, the Reliance sailed nearly three thousand miles from Papua New Guinea.",
+      "start_frame": 1161,
+      "end_frame": 1336,
+      "n_frames": 176,
+      "duration_s": 5.8667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 5.4404,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "3,000 mi",
+          "bottom": "5,000 km",
+          "screen": [
+            0.8,
+            0.16
+          ],
+          "start": 62.6,
+          "end": 172.48
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "scene_id": "shattered_cable",
+      "narration": "When the crew located it, the cable was shattered along a fifty-mile stretch, and one section had been shoved three miles across the seafloor.",
+      "start_frame": 1337,
+      "end_frame": 1577,
+      "n_frames": 241,
+      "duration_s": 8.0333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.5846,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "3 mi",
+          "bottom": "5 km displaced",
+          "screen": [
+            0.8,
+            0.18
+          ],
+          "start": 133.55,
+          "end": 236.18
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "scene_id": "restored_mom_call",
+      "narration": "Working through rough weather, they hauled up the pieces and spliced in new cable. After thirty-eight days, Tonga came back online, and calls from family overseas flooded in.",
+      "start_frame": 1578,
+      "end_frame": 1876,
+      "n_frames": 299,
+      "duration_s": 9.9667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 9.5208,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "38 days",
+          "bottom": "offline",
+          "screen": [
+            0.22,
+            0.16
+          ],
+          "start": 45.85,
+          "end": 164.45
+        }
+      ]
+    },
+    {
+      "idx": 8,
+      "scene_id": "arpanet_1969",
+      "narration": "All of this grew from something tiny. In nineteen sixty-nine, a programmer tried to log in to a distant computer over the young ARPANET.",
+      "start_frame": 1877,
+      "end_frame": 2098,
+      "n_frames": 222,
+      "duration_s": 7.4,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.9743,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "1969",
+          "bottom": "first message",
+          "screen": [
+            0.2,
+            0.16
+          ],
+          "start": 23.2,
+          "end": 199.8
+        }
+      ]
+    },
+    {
+      "idx": 9,
+      "scene_id": "arpanet_lo",
+      "narration": "The L and the O went through. Then the system crashed. The internet's very first message was simply: L O.",
+      "start_frame": 2099,
+      "end_frame": 2303,
+      "n_frames": 205,
+      "duration_s": 6.8333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 6.3811,
+      "hud_local": []
+    },
+    {
+      "idx": 10,
+      "scene_id": "night_earth_6b",
+      "narration": "Today about six billion people are online, roughly three quarters of humanity, linked by a glowing web that spans every ocean.",
+      "start_frame": 2304,
+      "end_frame": 2535,
+      "n_frames": 232,
+      "duration_s": 7.7333,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 7.3046,
+      "hud_local": [
+        {
+          "kind": "metric",
+          "top": "6 billion",
+          "bottom": "people online",
+          "screen": [
+            0.8,
+            0.18
+          ],
+          "start": 59.0,
+          "end": 227.36
+        }
+      ]
+    },
+    {
+      "idx": 11,
+      "scene_id": "outro_island_zoom",
+      "narration": "The internet feels like it floats in the air, but really, the cloud lives at the bottom of the sea. If you enjoyed this explainer, like and subscribe for more.",
+      "start_frame": 2536,
+      "end_frame": 2789,
+      "n_frames": 254,
+      "duration_s": 8.4667,
+      "voice_offset_s": 0.18,
+      "voice_dur_s": 8.0189,
+      "hud_local": [
+        {
+          "kind": "title",
+          "top": "Like & Subscribe",
+          "bottom": "More 3D Explainers",
+          "screen": [
+            0.5,
+            0.8
+          ],
+          "start": 89.9,
+          "end": 251.46
+        }
+      ]
+    }
+  ],
+  "audio_master_aac": "studio3d/manifests/audio/ep06_master.m4a"
+}

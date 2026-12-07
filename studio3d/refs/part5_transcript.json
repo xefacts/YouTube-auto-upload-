@@ -1,0 +1,2628 @@
+{
+ "part": 5,
+ "language": "en",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 1.0,
+   "text": "Repairship heads out."
+  },
+  {
+   "start": 1.5,
+   "end": 3.7,
+   "text": "Ships like this are stationed around the world,"
+  },
+  {
+   "start": 4.08,
+   "end": 5.1,
+   "text": "just to fix cables."
+  },
+  {
+   "start": 5.84,
+   "end": 8.98,
+   "text": "The crew drags a hook called a grapple across the sea floor,"
+  },
+  {
+   "start": 9.4,
+   "end": 11.22,
+   "text": "catches the cable and hauls it up."
+  },
+  {
+   "start": 11.6,
+   "end": 14.12,
+   "text": "They cut out the damaged part, join in a new piece,"
+  },
+  {
+   "start": 14.64,
+   "end": 15.54,
+   "text": "and lower it back down."
+  },
+  {
+   "start": 16.1,
+   "end": 17.76,
+   "text": "Most repairs are in shallow water."
+  },
+  {
+   "start": 18.28,
+   "end": 21.34,
+   "text": "There, a robot submarine buries the cable again,"
+  },
+  {
+   "start": 21.6,
+   "end": 22.6,
+   "text": "using jets of water."
+  },
+  {
+   "start": 23.12,
+   "end": 25.16,
+   "text": "Meanwhile, our message has made it across."
+  },
+  {
+   "start": 25.76,
+   "end": 28.74,
+   "text": "On the far side, the cable comes ashore on another beach"
+  },
+  {
+   "start": 28.74,
+   "end": 32.38,
+   "text": "and cables on land carry the light the rest of the way to London."
+  },
+  {
+   "start": 33.02,
+   "end": 35.86,
+   "text": "And this is where the page lives, a data center."
+  },
+  {
+   "start": 36.46,
+   "end": 38.92,
+   "text": "It's a building full of computers, called servers."
+  },
+  {
+   "start": 39.7,
+   "end": 43.44,
+   "text": "A big data center can use as much electricity as a small town."
+  },
+  {
+   "start": 44.06,
+   "end": 45.74,
+   "text": "And all that computing makes heat,"
+  },
+  {
+   "start": 46.1,
+   "end": 47.92,
+   "text": "so the building needs powerful cooling."
+  },
+  {
+   "start": 48.54,
+   "end": 51.08,
+   "text": "On average, for every watt the servers use,"
+  },
+  {
+   "start": 51.56,
+   "end": 54.56,
+   "text": "about another half a watt goes on cooling and running the building."
+  },
+  {
+   "start": 55.1,
+   "end": 56.06,
+   "text": "Like the rest of the internet,"
+  },
+  {
+   "start": 56.06,
+   "end": 59.26,
+   "text": "the best ones are built to keep running when something fails."
+  },
+  {
+   "start": 60.04,
+   "end": 63.2,
+   "text": "They have backup power and spare servers ready to take over."
+  },
+  {
+   "start": 63.62,
+   "end": 65.38,
+   "text": "Inside, at the end of the glass,"
+  },
+  {
+   "start": 65.9,
+   "end": 67.6,
+   "text": "a light detector catches the flashes"
+  },
+  {
+   "start": 67.9,
+   "end": 69.46,
+   "text": "and turns them back into electricity."
+  },
+  {
+   "start": 70.38,
+   "end": 71.58,
+   "text": "The message reaches a server."
+  },
+  {
+   "start": 72.18,
+   "end": 73.56,
+   "text": "Let's pull it out and take it apart."
+  },
+  {
+   "start": 74.2,
+   "end": 77.38,
+   "text": "It's a computer with its own processors, memory, and storage."
+  },
+  {
+   "start": 78.2,
+   "end": 81.58,
+   "text": "The server reads the message, finds the page, and sends it back."
+  },
+  {
+   "start": 82.1,
+   "end": 82.82,
+   "text": "Cut into packets,"
+  },
+  {
+   "start": 83.42,
+   "end": 85.32,
+   "text": "each one labeled with your phone's address."
+  },
+  {
+   "start": 86.06,
+   "end": 88.36,
+   "text": "Then, the page makes the same trip in reverse,"
+  },
+  {
+   "start": 89.1,
+   "end": 91.24,
+   "text": "under the sea, through every repeater,"
+  },
+  {
+   "start": 91.74,
+   "end": 95.46,
+   "text": "up the beach, under the street, and through the air to your phone."
+  },
+  {
+   "start": 96.04,
+   "end": 100.18,
+   "text": "In a straight line, New York to London is about 3,460 miles,"
+  },
+  {
+   "start": 100.68,
+   "end": 102.72,
+   "text": "or 5,570 kilometers."
+  },
+  {
+   "start": 103.62,
+   "end": 107.88,
+   "text": "Through glass, light covers that in about 27,000ths of a second."
+  },
+  {
+   "start": 108.56,
+   "end": 110.9,
+   "text": "There and back, that's about a 20th of a second."
+  },
+  {
+   "start": 111.44,
+   "end": 114.48,
+   "text": "Real cables are longer, so in practice, a little more."
+  },
+  {
+   "start": 115.04,
+   "end": 116.7,
+   "text": "That's for a page that lives far away."
+  },
+  {
+   "start": 117.28,
+   "end": 119.82,
+   "text": "Some companies keep copies much closer to you."
+  },
+  {
+   "start": 120.26,
+   "end": 122.38,
+   "text": "Google, for example, puts its own machines"
+  },
+  {
+   "start": 122.38,
+   "end": 124.42,
+   "text": "inside Internet providers' networks"
+  },
+  {
+   "start": 124.8,
+   "end": 127.16,
+   "text": "and serves some of its content from right there."
+  },
+  {
+   "start": 127.72,
+   "end": 129.94,
+   "text": "So that's the whole trip, there and back."
+  },
+  {
+   "start": 130.58,
+   "end": 133.14,
+   "text": "But all of it depends on those cables under the sea."
+  },
+  {
+   "start": 133.76,
+   "end": 136.3,
+   "text": "And one country found out what happens when they're gone."
+  },
+  {
+   "start": 136.7,
+   "end": 138.52,
+   "text": "Tonga is a Pacific island country"
+  },
+  {
+   "start": 138.52,
+   "end": 140.82,
+   "text": "of about 105,000 people."
+  },
+  {
+   "start": 141.5,
+   "end": 144.18,
+   "text": "It was linked to the rest of the world by a single cable,"
+  },
+  {
+   "start": 144.8,
+   "end": 148.6,
+   "text": "to Fiji, about 500 miles or 800 kilometers away."
+  },
+  {
+   "start": 149.42,
+   "end": 154.58,
+   "text": "On January 15, 2022, an underwater volcano near Tonga erupted."
+  },
+  {
+   "start": 155.62,
+   "end": 159.9,
+   "text": "It was the most explosive eruption on Earth in 140 years."
+  },
+  {
+   "start": 160.7,
+   "end": 165.24,
+   "text": "It hurled debris 35 miles or 57 kilometers into the sky."
+  },
+  {
+   "start": 165.24,
+   "end": 167.34,
+   "text": "It was heard as far away."
+  }
+ ],
+ "words": [
+  {
+   "w": "Repairship",
+   "start": 0.0,
+   "end": 0.54
+  },
+  {
+   "w": "heads",
+   "start": 0.54,
+   "end": 0.74
+  },
+  {
+   "w": "out.",
+   "start": 0.74,
+   "end": 1.0
+  },
+  {
+   "w": "Ships",
+   "start": 1.5,
+   "end": 1.68
+  },
+  {
+   "w": "like",
+   "start": 1.68,
+   "end": 1.94
+  },
+  {
+   "w": "this",
+   "start": 1.94,
+   "end": 2.18
+  },
+  {
+   "w": "are",
+   "start": 2.18,
+   "end": 2.42
+  },
+  {
+   "w": "stationed",
+   "start": 2.42,
+   "end": 2.7
+  },
+  {
+   "w": "around",
+   "start": 2.7,
+   "end": 3.2
+  },
+  {
+   "w": "the",
+   "start": 3.2,
+   "end": 3.46
+  },
+  {
+   "w": "world,",
+   "start": 3.46,
+   "end": 3.7
+  },
+  {
+   "w": "just",
+   "start": 4.08,
+   "end": 4.36
+  },
+  {
+   "w": "to",
+   "start": 4.36,
+   "end": 4.56
+  },
+  {
+   "w": "fix",
+   "start": 4.56,
+   "end": 4.84
+  },
+  {
+   "w": "cables.",
+   "start": 4.84,
+   "end": 5.1
+  },
+  {
+   "w": "The",
+   "start": 5.84,
+   "end": 5.94
+  },
+  {
+   "w": "crew",
+   "start": 5.94,
+   "end": 6.14
+  },
+  {
+   "w": "drags",
+   "start": 6.14,
+   "end": 6.56
+  },
+  {
+   "w": "a",
+   "start": 6.56,
+   "end": 6.66
+  },
+  {
+   "w": "hook",
+   "start": 6.66,
+   "end": 6.86
+  },
+  {
+   "w": "called",
+   "start": 6.86,
+   "end": 7.2
+  },
+  {
+   "w": "a",
+   "start": 7.2,
+   "end": 7.3
+  },
+  {
+   "w": "grapple",
+   "start": 7.3,
+   "end": 7.5
+  },
+  {
+   "w": "across",
+   "start": 7.5,
+   "end": 8.16
+  },
+  {
+   "w": "the",
+   "start": 8.16,
+   "end": 8.5
+  },
+  {
+   "w": "sea",
+   "start": 8.5,
+   "end": 8.68
+  },
+  {
+   "w": "floor,",
+   "start": 8.68,
+   "end": 8.98
+  },
+  {
+   "w": "catches",
+   "start": 9.4,
+   "end": 9.72
+  },
+  {
+   "w": "the",
+   "start": 9.72,
+   "end": 9.92
+  },
+  {
+   "w": "cable",
+   "start": 9.92,
+   "end": 10.12
+  },
+  {
+   "w": "and",
+   "start": 10.12,
+   "end": 10.66
+  },
+  {
+   "w": "hauls",
+   "start": 10.66,
+   "end": 10.92
+  },
+  {
+   "w": "it",
+   "start": 10.92,
+   "end": 11.04
+  },
+  {
+   "w": "up.",
+   "start": 11.04,
+   "end": 11.22
+  },
+  {
+   "w": "They",
+   "start": 11.6,
+   "end": 11.78
+  },
+  {
+   "w": "cut",
+   "start": 11.78,
+   "end": 11.92
+  },
+  {
+   "w": "out",
+   "start": 11.92,
+   "end": 12.1
+  },
+  {
+   "w": "the",
+   "start": 12.1,
+   "end": 12.24
+  },
+  {
+   "w": "damaged",
+   "start": 12.24,
+   "end": 12.52
+  },
+  {
+   "w": "part,",
+   "start": 12.52,
+   "end": 12.84
+  },
+  {
+   "w": "join",
+   "start": 13.2,
+   "end": 13.44
+  },
+  {
+   "w": "in",
+   "start": 13.44,
+   "end": 13.62
+  },
+  {
+   "w": "a",
+   "start": 13.62,
+   "end": 13.74
+  },
+  {
+   "w": "new",
+   "start": 13.74,
+   "end": 13.88
+  },
+  {
+   "w": "piece,",
+   "start": 13.88,
+   "end": 14.12
+  },
+  {
+   "w": "and",
+   "start": 14.64,
+   "end": 14.68
+  },
+  {
+   "w": "lower",
+   "start": 14.68,
+   "end": 14.86
+  },
+  {
+   "w": "it",
+   "start": 14.86,
+   "end": 15.08
+  },
+  {
+   "w": "back",
+   "start": 15.08,
+   "end": 15.22
+  },
+  {
+   "w": "down.",
+   "start": 15.22,
+   "end": 15.54
+  },
+  {
+   "w": "Most",
+   "start": 16.1,
+   "end": 16.32
+  },
+  {
+   "w": "repairs",
+   "start": 16.32,
+   "end": 16.6
+  },
+  {
+   "w": "are",
+   "start": 16.6,
+   "end": 16.94
+  },
+  {
+   "w": "in",
+   "start": 16.94,
+   "end": 17.06
+  },
+  {
+   "w": "shallow",
+   "start": 17.06,
+   "end": 17.3
+  },
+  {
+   "w": "water.",
+   "start": 17.3,
+   "end": 17.76
+  },
+  {
+   "w": "There,",
+   "start": 18.28,
+   "end": 18.5
+  },
+  {
+   "w": "a",
+   "start": 18.78,
+   "end": 19.04
+  },
+  {
+   "w": "robot",
+   "start": 19.04,
+   "end": 19.34
+  },
+  {
+   "w": "submarine",
+   "start": 19.34,
+   "end": 19.88
+  },
+  {
+   "w": "buries",
+   "start": 19.88,
+   "end": 20.48
+  },
+  {
+   "w": "the",
+   "start": 20.48,
+   "end": 20.64
+  },
+  {
+   "w": "cable",
+   "start": 20.64,
+   "end": 20.84
+  },
+  {
+   "w": "again,",
+   "start": 20.84,
+   "end": 21.34
+  },
+  {
+   "w": "using",
+   "start": 21.6,
+   "end": 21.88
+  },
+  {
+   "w": "jets",
+   "start": 21.88,
+   "end": 22.1
+  },
+  {
+   "w": "of",
+   "start": 22.1,
+   "end": 22.32
+  },
+  {
+   "w": "water.",
+   "start": 22.32,
+   "end": 22.6
+  },
+  {
+   "w": "Meanwhile,",
+   "start": 23.12,
+   "end": 23.38
+  },
+  {
+   "w": "our",
+   "start": 23.84,
+   "end": 24.04
+  },
+  {
+   "w": "message",
+   "start": 24.04,
+   "end": 24.34
+  },
+  {
+   "w": "has",
+   "start": 24.34,
+   "end": 24.64
+  },
+  {
+   "w": "made",
+   "start": 24.64,
+   "end": 24.84
+  },
+  {
+   "w": "it",
+   "start": 24.84,
+   "end": 24.96
+  },
+  {
+   "w": "across.",
+   "start": 24.96,
+   "end": 25.16
+  },
+  {
+   "w": "On",
+   "start": 25.76,
+   "end": 26.02
+  },
+  {
+   "w": "the",
+   "start": 26.02,
+   "end": 26.1
+  },
+  {
+   "w": "far",
+   "start": 26.1,
+   "end": 26.26
+  },
+  {
+   "w": "side,",
+   "start": 26.26,
+   "end": 26.68
+  },
+  {
+   "w": "the",
+   "start": 26.88,
+   "end": 27.04
+  },
+  {
+   "w": "cable",
+   "start": 27.04,
+   "end": 27.28
+  },
+  {
+   "w": "comes",
+   "start": 27.28,
+   "end": 27.58
+  },
+  {
+   "w": "ashore",
+   "start": 27.58,
+   "end": 27.78
+  },
+  {
+   "w": "on",
+   "start": 27.78,
+   "end": 28.18
+  },
+  {
+   "w": "another",
+   "start": 28.18,
+   "end": 28.36
+  },
+  {
+   "w": "beach",
+   "start": 28.36,
+   "end": 28.74
+  },
+  {
+   "w": "and",
+   "start": 28.74,
+   "end": 29.4
+  },
+  {
+   "w": "cables",
+   "start": 29.4,
+   "end": 29.64
+  },
+  {
+   "w": "on",
+   "start": 29.64,
+   "end": 29.88
+  },
+  {
+   "w": "land",
+   "start": 29.88,
+   "end": 30.18
+  },
+  {
+   "w": "carry",
+   "start": 30.18,
+   "end": 30.56
+  },
+  {
+   "w": "the",
+   "start": 30.56,
+   "end": 30.84
+  },
+  {
+   "w": "light",
+   "start": 30.84,
+   "end": 31.06
+  },
+  {
+   "w": "the",
+   "start": 31.06,
+   "end": 31.26
+  },
+  {
+   "w": "rest",
+   "start": 31.26,
+   "end": 31.46
+  },
+  {
+   "w": "of",
+   "start": 31.46,
+   "end": 31.68
+  },
+  {
+   "w": "the",
+   "start": 31.68,
+   "end": 31.76
+  },
+  {
+   "w": "way",
+   "start": 31.76,
+   "end": 31.94
+  },
+  {
+   "w": "to",
+   "start": 31.94,
+   "end": 32.12
+  },
+  {
+   "w": "London.",
+   "start": 32.12,
+   "end": 32.38
+  },
+  {
+   "w": "And",
+   "start": 33.02,
+   "end": 33.14
+  },
+  {
+   "w": "this",
+   "start": 33.14,
+   "end": 33.42
+  },
+  {
+   "w": "is",
+   "start": 33.42,
+   "end": 33.74
+  },
+  {
+   "w": "where",
+   "start": 33.74,
+   "end": 33.92
+  },
+  {
+   "w": "the",
+   "start": 33.92,
+   "end": 34.06
+  },
+  {
+   "w": "page",
+   "start": 34.06,
+   "end": 34.24
+  },
+  {
+   "w": "lives,",
+   "start": 34.24,
+   "end": 34.58
+  },
+  {
+   "w": "a",
+   "start": 35.2,
+   "end": 35.28
+  },
+  {
+   "w": "data",
+   "start": 35.28,
+   "end": 35.46
+  },
+  {
+   "w": "center.",
+   "start": 35.46,
+   "end": 35.86
+  },
+  {
+   "w": "It's",
+   "start": 36.46,
+   "end": 36.64
+  },
+  {
+   "w": "a",
+   "start": 36.64,
+   "end": 36.68
+  },
+  {
+   "w": "building",
+   "start": 36.68,
+   "end": 36.94
+  },
+  {
+   "w": "full",
+   "start": 36.94,
+   "end": 37.36
+  },
+  {
+   "w": "of",
+   "start": 37.36,
+   "end": 37.52
+  },
+  {
+   "w": "computers,",
+   "start": 37.52,
+   "end": 37.88
+  },
+  {
+   "w": "called",
+   "start": 38.42,
+   "end": 38.58
+  },
+  {
+   "w": "servers.",
+   "start": 38.58,
+   "end": 38.92
+  },
+  {
+   "w": "A",
+   "start": 39.7,
+   "end": 39.86
+  },
+  {
+   "w": "big",
+   "start": 39.86,
+   "end": 40.1
+  },
+  {
+   "w": "data",
+   "start": 40.1,
+   "end": 40.34
+  },
+  {
+   "w": "center",
+   "start": 40.34,
+   "end": 40.7
+  },
+  {
+   "w": "can",
+   "start": 40.7,
+   "end": 40.94
+  },
+  {
+   "w": "use",
+   "start": 40.94,
+   "end": 41.12
+  },
+  {
+   "w": "as",
+   "start": 41.12,
+   "end": 41.28
+  },
+  {
+   "w": "much",
+   "start": 41.28,
+   "end": 41.58
+  },
+  {
+   "w": "electricity",
+   "start": 41.58,
+   "end": 42.02
+  },
+  {
+   "w": "as",
+   "start": 42.02,
+   "end": 42.54
+  },
+  {
+   "w": "a",
+   "start": 42.54,
+   "end": 42.66
+  },
+  {
+   "w": "small",
+   "start": 42.66,
+   "end": 42.92
+  },
+  {
+   "w": "town.",
+   "start": 42.92,
+   "end": 43.44
+  },
+  {
+   "w": "And",
+   "start": 44.06,
+   "end": 44.12
+  },
+  {
+   "w": "all",
+   "start": 44.12,
+   "end": 44.38
+  },
+  {
+   "w": "that",
+   "start": 44.38,
+   "end": 44.54
+  },
+  {
+   "w": "computing",
+   "start": 44.54,
+   "end": 44.94
+  },
+  {
+   "w": "makes",
+   "start": 44.94,
+   "end": 45.36
+  },
+  {
+   "w": "heat,",
+   "start": 45.36,
+   "end": 45.74
+  },
+  {
+   "w": "so",
+   "start": 46.1,
+   "end": 46.36
+  },
+  {
+   "w": "the",
+   "start": 46.36,
+   "end": 46.46
+  },
+  {
+   "w": "building",
+   "start": 46.46,
+   "end": 46.78
+  },
+  {
+   "w": "needs",
+   "start": 46.78,
+   "end": 47.06
+  },
+  {
+   "w": "powerful",
+   "start": 47.06,
+   "end": 47.44
+  },
+  {
+   "w": "cooling.",
+   "start": 47.44,
+   "end": 47.92
+  },
+  {
+   "w": "On",
+   "start": 48.54,
+   "end": 48.78
+  },
+  {
+   "w": "average,",
+   "start": 48.78,
+   "end": 49.08
+  },
+  {
+   "w": "for",
+   "start": 49.32,
+   "end": 49.58
+  },
+  {
+   "w": "every",
+   "start": 49.58,
+   "end": 49.92
+  },
+  {
+   "w": "watt",
+   "start": 49.92,
+   "end": 50.2
+  },
+  {
+   "w": "the",
+   "start": 50.2,
+   "end": 50.4
+  },
+  {
+   "w": "servers",
+   "start": 50.4,
+   "end": 50.64
+  },
+  {
+   "w": "use,",
+   "start": 50.64,
+   "end": 51.08
+  },
+  {
+   "w": "about",
+   "start": 51.56,
+   "end": 51.7
+  },
+  {
+   "w": "another",
+   "start": 51.7,
+   "end": 51.92
+  },
+  {
+   "w": "half",
+   "start": 51.92,
+   "end": 52.34
+  },
+  {
+   "w": "a",
+   "start": 52.34,
+   "end": 52.54
+  },
+  {
+   "w": "watt",
+   "start": 52.54,
+   "end": 52.74
+  },
+  {
+   "w": "goes",
+   "start": 52.74,
+   "end": 52.96
+  },
+  {
+   "w": "on",
+   "start": 52.96,
+   "end": 53.16
+  },
+  {
+   "w": "cooling",
+   "start": 53.16,
+   "end": 53.44
+  },
+  {
+   "w": "and",
+   "start": 53.44,
+   "end": 53.88
+  },
+  {
+   "w": "running",
+   "start": 53.88,
+   "end": 54.1
+  },
+  {
+   "w": "the",
+   "start": 54.1,
+   "end": 54.3
+  },
+  {
+   "w": "building.",
+   "start": 54.3,
+   "end": 54.56
+  },
+  {
+   "w": "Like",
+   "start": 55.1,
+   "end": 55.22
+  },
+  {
+   "w": "the",
+   "start": 55.22,
+   "end": 55.4
+  },
+  {
+   "w": "rest",
+   "start": 55.4,
+   "end": 55.52
+  },
+  {
+   "w": "of",
+   "start": 55.52,
+   "end": 55.74
+  },
+  {
+   "w": "the",
+   "start": 55.74,
+   "end": 55.82
+  },
+  {
+   "w": "internet,",
+   "start": 55.82,
+   "end": 56.06
+  },
+  {
+   "w": "the",
+   "start": 56.06,
+   "end": 56.6
+  },
+  {
+   "w": "best",
+   "start": 56.6,
+   "end": 56.88
+  },
+  {
+   "w": "ones",
+   "start": 56.88,
+   "end": 57.16
+  },
+  {
+   "w": "are",
+   "start": 57.16,
+   "end": 57.4
+  },
+  {
+   "w": "built",
+   "start": 57.4,
+   "end": 57.6
+  },
+  {
+   "w": "to",
+   "start": 57.6,
+   "end": 57.76
+  },
+  {
+   "w": "keep",
+   "start": 57.76,
+   "end": 58.0
+  },
+  {
+   "w": "running",
+   "start": 58.0,
+   "end": 58.3
+  },
+  {
+   "w": "when",
+   "start": 58.3,
+   "end": 58.58
+  },
+  {
+   "w": "something",
+   "start": 58.58,
+   "end": 58.86
+  },
+  {
+   "w": "fails.",
+   "start": 58.86,
+   "end": 59.26
+  },
+  {
+   "w": "They",
+   "start": 60.04,
+   "end": 60.04
+  },
+  {
+   "w": "have",
+   "start": 60.04,
+   "end": 60.2
+  },
+  {
+   "w": "backup",
+   "start": 60.2,
+   "end": 60.44
+  },
+  {
+   "w": "power",
+   "start": 60.44,
+   "end": 60.92
+  },
+  {
+   "w": "and",
+   "start": 60.92,
+   "end": 61.38
+  },
+  {
+   "w": "spare",
+   "start": 61.38,
+   "end": 61.6
+  },
+  {
+   "w": "servers",
+   "start": 61.6,
+   "end": 62.08
+  },
+  {
+   "w": "ready",
+   "start": 62.08,
+   "end": 62.48
+  },
+  {
+   "w": "to",
+   "start": 62.48,
+   "end": 62.7
+  },
+  {
+   "w": "take",
+   "start": 62.7,
+   "end": 62.9
+  },
+  {
+   "w": "over.",
+   "start": 62.9,
+   "end": 63.2
+  },
+  {
+   "w": "Inside,",
+   "start": 63.62,
+   "end": 63.98
+  },
+  {
+   "w": "at",
+   "start": 64.16,
+   "end": 64.6
+  },
+  {
+   "w": "the",
+   "start": 64.6,
+   "end": 64.7
+  },
+  {
+   "w": "end",
+   "start": 64.7,
+   "end": 64.92
+  },
+  {
+   "w": "of",
+   "start": 64.92,
+   "end": 65.02
+  },
+  {
+   "w": "the",
+   "start": 65.02,
+   "end": 65.12
+  },
+  {
+   "w": "glass,",
+   "start": 65.12,
+   "end": 65.38
+  },
+  {
+   "w": "a",
+   "start": 65.9,
+   "end": 66.02
+  },
+  {
+   "w": "light",
+   "start": 66.02,
+   "end": 66.2
+  },
+  {
+   "w": "detector",
+   "start": 66.2,
+   "end": 66.62
+  },
+  {
+   "w": "catches",
+   "start": 66.62,
+   "end": 67.06
+  },
+  {
+   "w": "the",
+   "start": 67.06,
+   "end": 67.34
+  },
+  {
+   "w": "flashes",
+   "start": 67.34,
+   "end": 67.6
+  },
+  {
+   "w": "and",
+   "start": 67.9,
+   "end": 68.16
+  },
+  {
+   "w": "turns",
+   "start": 68.16,
+   "end": 68.38
+  },
+  {
+   "w": "them",
+   "start": 68.38,
+   "end": 68.58
+  },
+  {
+   "w": "back",
+   "start": 68.58,
+   "end": 68.88
+  },
+  {
+   "w": "into",
+   "start": 68.88,
+   "end": 69.18
+  },
+  {
+   "w": "electricity.",
+   "start": 69.18,
+   "end": 69.46
+  },
+  {
+   "w": "The",
+   "start": 70.38,
+   "end": 70.42
+  },
+  {
+   "w": "message",
+   "start": 70.42,
+   "end": 70.72
+  },
+  {
+   "w": "reaches",
+   "start": 70.72,
+   "end": 71.08
+  },
+  {
+   "w": "a",
+   "start": 71.08,
+   "end": 71.36
+  },
+  {
+   "w": "server.",
+   "start": 71.36,
+   "end": 71.58
+  },
+  {
+   "w": "Let's",
+   "start": 72.18,
+   "end": 72.42
+  },
+  {
+   "w": "pull",
+   "start": 72.42,
+   "end": 72.56
+  },
+  {
+   "w": "it",
+   "start": 72.56,
+   "end": 72.72
+  },
+  {
+   "w": "out",
+   "start": 72.72,
+   "end": 72.88
+  },
+  {
+   "w": "and",
+   "start": 72.88,
+   "end": 73.06
+  },
+  {
+   "w": "take",
+   "start": 73.06,
+   "end": 73.24
+  },
+  {
+   "w": "it",
+   "start": 73.24,
+   "end": 73.38
+  },
+  {
+   "w": "apart.",
+   "start": 73.38,
+   "end": 73.56
+  },
+  {
+   "w": "It's",
+   "start": 74.2,
+   "end": 74.28
+  },
+  {
+   "w": "a",
+   "start": 74.28,
+   "end": 74.38
+  },
+  {
+   "w": "computer",
+   "start": 74.38,
+   "end": 74.62
+  },
+  {
+   "w": "with",
+   "start": 74.62,
+   "end": 75.22
+  },
+  {
+   "w": "its",
+   "start": 75.22,
+   "end": 75.38
+  },
+  {
+   "w": "own",
+   "start": 75.38,
+   "end": 75.54
+  },
+  {
+   "w": "processors,",
+   "start": 75.54,
+   "end": 76.0
+  },
+  {
+   "w": "memory,",
+   "start": 76.56,
+   "end": 76.64
+  },
+  {
+   "w": "and",
+   "start": 77.04,
+   "end": 77.12
+  },
+  {
+   "w": "storage.",
+   "start": 77.12,
+   "end": 77.38
+  },
+  {
+   "w": "The",
+   "start": 78.2,
+   "end": 78.24
+  },
+  {
+   "w": "server",
+   "start": 78.24,
+   "end": 78.44
+  },
+  {
+   "w": "reads",
+   "start": 78.44,
+   "end": 78.8
+  },
+  {
+   "w": "the",
+   "start": 78.8,
+   "end": 79.04
+  },
+  {
+   "w": "message,",
+   "start": 79.04,
+   "end": 79.34
+  },
+  {
+   "w": "finds",
+   "start": 79.72,
+   "end": 80.04
+  },
+  {
+   "w": "the",
+   "start": 80.04,
+   "end": 80.26
+  },
+  {
+   "w": "page,",
+   "start": 80.26,
+   "end": 80.48
+  },
+  {
+   "w": "and",
+   "start": 80.9,
+   "end": 80.98
+  },
+  {
+   "w": "sends",
+   "start": 80.98,
+   "end": 81.16
+  },
+  {
+   "w": "it",
+   "start": 81.16,
+   "end": 81.36
+  },
+  {
+   "w": "back.",
+   "start": 81.36,
+   "end": 81.58
+  },
+  {
+   "w": "Cut",
+   "start": 82.1,
+   "end": 82.26
+  },
+  {
+   "w": "into",
+   "start": 82.26,
+   "end": 82.52
+  },
+  {
+   "w": "packets,",
+   "start": 82.52,
+   "end": 82.82
+  },
+  {
+   "w": "each",
+   "start": 83.42,
+   "end": 83.68
+  },
+  {
+   "w": "one",
+   "start": 83.68,
+   "end": 83.9
+  },
+  {
+   "w": "labeled",
+   "start": 83.9,
+   "end": 84.18
+  },
+  {
+   "w": "with",
+   "start": 84.18,
+   "end": 84.48
+  },
+  {
+   "w": "your",
+   "start": 84.48,
+   "end": 84.6
+  },
+  {
+   "w": "phone's",
+   "start": 84.6,
+   "end": 85.0
+  },
+  {
+   "w": "address.",
+   "start": 85.0,
+   "end": 85.32
+  },
+  {
+   "w": "Then,",
+   "start": 86.06,
+   "end": 86.26
+  },
+  {
+   "w": "the",
+   "start": 86.5,
+   "end": 86.6
+  },
+  {
+   "w": "page",
+   "start": 86.6,
+   "end": 86.86
+  },
+  {
+   "w": "makes",
+   "start": 86.86,
+   "end": 87.08
+  },
+  {
+   "w": "the",
+   "start": 87.08,
+   "end": 87.28
+  },
+  {
+   "w": "same",
+   "start": 87.28,
+   "end": 87.54
+  },
+  {
+   "w": "trip",
+   "start": 87.54,
+   "end": 87.88
+  },
+  {
+   "w": "in",
+   "start": 87.88,
+   "end": 88.1
+  },
+  {
+   "w": "reverse,",
+   "start": 88.1,
+   "end": 88.36
+  },
+  {
+   "w": "under",
+   "start": 89.1,
+   "end": 89.36
+  },
+  {
+   "w": "the",
+   "start": 89.36,
+   "end": 89.5
+  },
+  {
+   "w": "sea,",
+   "start": 89.5,
+   "end": 89.76
+  },
+  {
+   "w": "through",
+   "start": 90.18,
+   "end": 90.36
+  },
+  {
+   "w": "every",
+   "start": 90.36,
+   "end": 90.7
+  },
+  {
+   "w": "repeater,",
+   "start": 90.7,
+   "end": 91.24
+  },
+  {
+   "w": "up",
+   "start": 91.74,
+   "end": 91.86
+  },
+  {
+   "w": "the",
+   "start": 91.86,
+   "end": 92.04
+  },
+  {
+   "w": "beach,",
+   "start": 92.04,
+   "end": 92.26
+  },
+  {
+   "w": "under",
+   "start": 92.68,
+   "end": 92.98
+  },
+  {
+   "w": "the",
+   "start": 92.98,
+   "end": 93.12
+  },
+  {
+   "w": "street,",
+   "start": 93.12,
+   "end": 93.4
+  },
+  {
+   "w": "and",
+   "start": 93.68,
+   "end": 93.96
+  },
+  {
+   "w": "through",
+   "start": 93.96,
+   "end": 94.24
+  },
+  {
+   "w": "the",
+   "start": 94.24,
+   "end": 94.44
+  },
+  {
+   "w": "air",
+   "start": 94.44,
+   "end": 94.72
+  },
+  {
+   "w": "to",
+   "start": 94.72,
+   "end": 95.06
+  },
+  {
+   "w": "your",
+   "start": 95.06,
+   "end": 95.2
+  },
+  {
+   "w": "phone.",
+   "start": 95.2,
+   "end": 95.46
+  },
+  {
+   "w": "In",
+   "start": 96.04,
+   "end": 96.14
+  },
+  {
+   "w": "a",
+   "start": 96.14,
+   "end": 96.22
+  },
+  {
+   "w": "straight",
+   "start": 96.22,
+   "end": 96.4
+  },
+  {
+   "w": "line,",
+   "start": 96.4,
+   "end": 96.7
+  },
+  {
+   "w": "New",
+   "start": 97.1,
+   "end": 97.26
+  },
+  {
+   "w": "York",
+   "start": 97.26,
+   "end": 97.44
+  },
+  {
+   "w": "to",
+   "start": 97.44,
+   "end": 97.64
+  },
+  {
+   "w": "London",
+   "start": 97.64,
+   "end": 97.88
+  },
+  {
+   "w": "is",
+   "start": 97.88,
+   "end": 98.2
+  },
+  {
+   "w": "about",
+   "start": 98.2,
+   "end": 98.36
+  },
+  {
+   "w": "3",
+   "start": 98.36,
+   "end": 98.7
+  },
+  {
+   "w": ",460",
+   "start": 98.7,
+   "end": 99.42
+  },
+  {
+   "w": "miles,",
+   "start": 99.42,
+   "end": 100.18
+  },
+  {
+   "w": "or",
+   "start": 100.68,
+   "end": 100.94
+  },
+  {
+   "w": "5",
+   "start": 100.94,
+   "end": 101.32
+  },
+  {
+   "w": ",570",
+   "start": 101.32,
+   "end": 101.9
+  },
+  {
+   "w": "kilometers.",
+   "start": 101.9,
+   "end": 102.72
+  },
+  {
+   "w": "Through",
+   "start": 103.62,
+   "end": 103.84
+  },
+  {
+   "w": "glass,",
+   "start": 103.84,
+   "end": 104.12
+  },
+  {
+   "w": "light",
+   "start": 104.72,
+   "end": 104.84
+  },
+  {
+   "w": "covers",
+   "start": 104.84,
+   "end": 105.16
+  },
+  {
+   "w": "that",
+   "start": 105.16,
+   "end": 105.44
+  },
+  {
+   "w": "in",
+   "start": 105.44,
+   "end": 105.68
+  },
+  {
+   "w": "about",
+   "start": 105.68,
+   "end": 105.84
+  },
+  {
+   "w": "27",
+   "start": 105.84,
+   "end": 106.32
+  },
+  {
+   "w": ",000ths",
+   "start": 106.32,
+   "end": 107.4
+  },
+  {
+   "w": "of",
+   "start": 107.4,
+   "end": 107.52
+  },
+  {
+   "w": "a",
+   "start": 107.52,
+   "end": 107.6
+  },
+  {
+   "w": "second.",
+   "start": 107.6,
+   "end": 107.88
+  },
+  {
+   "w": "There",
+   "start": 108.56,
+   "end": 108.64
+  },
+  {
+   "w": "and",
+   "start": 108.64,
+   "end": 108.8
+  },
+  {
+   "w": "back,",
+   "start": 108.8,
+   "end": 109.0
+  },
+  {
+   "w": "that's",
+   "start": 109.36,
+   "end": 109.7
+  },
+  {
+   "w": "about",
+   "start": 109.7,
+   "end": 109.84
+  },
+  {
+   "w": "a",
+   "start": 109.84,
+   "end": 109.96
+  },
+  {
+   "w": "20th",
+   "start": 109.96,
+   "end": 110.54
+  },
+  {
+   "w": "of",
+   "start": 110.54,
+   "end": 110.62
+  },
+  {
+   "w": "a",
+   "start": 110.62,
+   "end": 110.7
+  },
+  {
+   "w": "second.",
+   "start": 110.7,
+   "end": 110.9
+  },
+  {
+   "w": "Real",
+   "start": 111.44,
+   "end": 111.72
+  },
+  {
+   "w": "cables",
+   "start": 111.72,
+   "end": 111.96
+  },
+  {
+   "w": "are",
+   "start": 111.96,
+   "end": 112.22
+  },
+  {
+   "w": "longer,",
+   "start": 112.22,
+   "end": 112.54
+  },
+  {
+   "w": "so",
+   "start": 112.9,
+   "end": 113.08
+  },
+  {
+   "w": "in",
+   "start": 113.08,
+   "end": 113.32
+  },
+  {
+   "w": "practice,",
+   "start": 113.32,
+   "end": 113.68
+  },
+  {
+   "w": "a",
+   "start": 114.06,
+   "end": 114.08
+  },
+  {
+   "w": "little",
+   "start": 114.08,
+   "end": 114.24
+  },
+  {
+   "w": "more.",
+   "start": 114.24,
+   "end": 114.48
+  },
+  {
+   "w": "That's",
+   "start": 115.04,
+   "end": 115.26
+  },
+  {
+   "w": "for",
+   "start": 115.26,
+   "end": 115.38
+  },
+  {
+   "w": "a",
+   "start": 115.38,
+   "end": 115.46
+  },
+  {
+   "w": "page",
+   "start": 115.46,
+   "end": 115.74
+  },
+  {
+   "w": "that",
+   "start": 115.74,
+   "end": 115.92
+  },
+  {
+   "w": "lives",
+   "start": 115.92,
+   "end": 116.1
+  },
+  {
+   "w": "far",
+   "start": 116.1,
+   "end": 116.42
+  },
+  {
+   "w": "away.",
+   "start": 116.42,
+   "end": 116.7
+  },
+  {
+   "w": "Some",
+   "start": 117.28,
+   "end": 117.52
+  },
+  {
+   "w": "companies",
+   "start": 117.52,
+   "end": 117.9
+  },
+  {
+   "w": "keep",
+   "start": 117.9,
+   "end": 118.24
+  },
+  {
+   "w": "copies",
+   "start": 118.24,
+   "end": 118.62
+  },
+  {
+   "w": "much",
+   "start": 118.62,
+   "end": 119.0
+  },
+  {
+   "w": "closer",
+   "start": 119.0,
+   "end": 119.36
+  },
+  {
+   "w": "to",
+   "start": 119.36,
+   "end": 119.66
+  },
+  {
+   "w": "you.",
+   "start": 119.66,
+   "end": 119.82
+  },
+  {
+   "w": "Google,",
+   "start": 120.26,
+   "end": 120.4
+  },
+  {
+   "w": "for",
+   "start": 120.66,
+   "end": 120.8
+  },
+  {
+   "w": "example,",
+   "start": 120.8,
+   "end": 121.1
+  },
+  {
+   "w": "puts",
+   "start": 121.6,
+   "end": 121.76
+  },
+  {
+   "w": "its",
+   "start": 121.76,
+   "end": 121.9
+  },
+  {
+   "w": "own",
+   "start": 121.9,
+   "end": 122.12
+  },
+  {
+   "w": "machines",
+   "start": 122.12,
+   "end": 122.38
+  },
+  {
+   "w": "inside",
+   "start": 122.38,
+   "end": 123.1
+  },
+  {
+   "w": "Internet",
+   "start": 123.1,
+   "end": 123.54
+  },
+  {
+   "w": "providers'",
+   "start": 123.54,
+   "end": 123.94
+  },
+  {
+   "w": "networks",
+   "start": 124.24,
+   "end": 124.42
+  },
+  {
+   "w": "and",
+   "start": 124.8,
+   "end": 125.08
+  },
+  {
+   "w": "serves",
+   "start": 125.08,
+   "end": 125.28
+  },
+  {
+   "w": "some",
+   "start": 125.28,
+   "end": 125.62
+  },
+  {
+   "w": "of",
+   "start": 125.62,
+   "end": 125.74
+  },
+  {
+   "w": "its",
+   "start": 125.74,
+   "end": 125.86
+  },
+  {
+   "w": "content",
+   "start": 125.86,
+   "end": 126.14
+  },
+  {
+   "w": "from",
+   "start": 126.14,
+   "end": 126.54
+  },
+  {
+   "w": "right",
+   "start": 126.54,
+   "end": 126.84
+  },
+  {
+   "w": "there.",
+   "start": 126.84,
+   "end": 127.16
+  },
+  {
+   "w": "So",
+   "start": 127.72,
+   "end": 127.84
+  },
+  {
+   "w": "that's",
+   "start": 127.84,
+   "end": 128.08
+  },
+  {
+   "w": "the",
+   "start": 128.08,
+   "end": 128.18
+  },
+  {
+   "w": "whole",
+   "start": 128.18,
+   "end": 128.34
+  },
+  {
+   "w": "trip,",
+   "start": 128.34,
+   "end": 128.64
+  },
+  {
+   "w": "there",
+   "start": 129.12,
+   "end": 129.32
+  },
+  {
+   "w": "and",
+   "start": 129.32,
+   "end": 129.68
+  },
+  {
+   "w": "back.",
+   "start": 129.68,
+   "end": 129.94
+  },
+  {
+   "w": "But",
+   "start": 130.58,
+   "end": 130.64
+  },
+  {
+   "w": "all",
+   "start": 130.64,
+   "end": 130.94
+  },
+  {
+   "w": "of",
+   "start": 130.94,
+   "end": 131.12
+  },
+  {
+   "w": "it",
+   "start": 131.12,
+   "end": 131.22
+  },
+  {
+   "w": "depends",
+   "start": 131.22,
+   "end": 131.42
+  },
+  {
+   "w": "on",
+   "start": 131.42,
+   "end": 131.76
+  },
+  {
+   "w": "those",
+   "start": 131.76,
+   "end": 131.9
+  },
+  {
+   "w": "cables",
+   "start": 131.9,
+   "end": 132.22
+  },
+  {
+   "w": "under",
+   "start": 132.22,
+   "end": 132.7
+  },
+  {
+   "w": "the",
+   "start": 132.7,
+   "end": 132.94
+  },
+  {
+   "w": "sea.",
+   "start": 132.94,
+   "end": 133.14
+  },
+  {
+   "w": "And",
+   "start": 133.76,
+   "end": 133.78
+  },
+  {
+   "w": "one",
+   "start": 133.78,
+   "end": 133.98
+  },
+  {
+   "w": "country",
+   "start": 133.98,
+   "end": 134.28
+  },
+  {
+   "w": "found",
+   "start": 134.28,
+   "end": 134.64
+  },
+  {
+   "w": "out",
+   "start": 134.64,
+   "end": 134.86
+  },
+  {
+   "w": "what",
+   "start": 134.86,
+   "end": 135.06
+  },
+  {
+   "w": "happens",
+   "start": 135.06,
+   "end": 135.42
+  },
+  {
+   "w": "when",
+   "start": 135.42,
+   "end": 135.9
+  },
+  {
+   "w": "they're",
+   "start": 135.9,
+   "end": 136.1
+  },
+  {
+   "w": "gone.",
+   "start": 136.1,
+   "end": 136.3
+  },
+  {
+   "w": "Tonga",
+   "start": 136.7,
+   "end": 137.02
+  },
+  {
+   "w": "is",
+   "start": 137.02,
+   "end": 137.2
+  },
+  {
+   "w": "a",
+   "start": 137.2,
+   "end": 137.3
+  },
+  {
+   "w": "Pacific",
+   "start": 137.3,
+   "end": 137.58
+  },
+  {
+   "w": "island",
+   "start": 137.58,
+   "end": 138.02
+  },
+  {
+   "w": "country",
+   "start": 138.02,
+   "end": 138.52
+  },
+  {
+   "w": "of",
+   "start": 138.52,
+   "end": 138.82
+  },
+  {
+   "w": "about",
+   "start": 138.82,
+   "end": 139.02
+  },
+  {
+   "w": "105",
+   "start": 139.02,
+   "end": 139.36
+  },
+  {
+   "w": ",000",
+   "start": 139.36,
+   "end": 140.46
+  },
+  {
+   "w": "people.",
+   "start": 140.46,
+   "end": 140.82
+  },
+  {
+   "w": "It",
+   "start": 141.5,
+   "end": 141.62
+  },
+  {
+   "w": "was",
+   "start": 141.62,
+   "end": 141.72
+  },
+  {
+   "w": "linked",
+   "start": 141.72,
+   "end": 141.94
+  },
+  {
+   "w": "to",
+   "start": 141.94,
+   "end": 142.14
+  },
+  {
+   "w": "the",
+   "start": 142.14,
+   "end": 142.2
+  },
+  {
+   "w": "rest",
+   "start": 142.2,
+   "end": 142.38
+  },
+  {
+   "w": "of",
+   "start": 142.38,
+   "end": 142.58
+  },
+  {
+   "w": "the",
+   "start": 142.58,
+   "end": 142.68
+  },
+  {
+   "w": "world",
+   "start": 142.68,
+   "end": 142.9
+  },
+  {
+   "w": "by",
+   "start": 142.9,
+   "end": 143.22
+  },
+  {
+   "w": "a",
+   "start": 143.22,
+   "end": 143.34
+  },
+  {
+   "w": "single",
+   "start": 143.34,
+   "end": 143.66
+  },
+  {
+   "w": "cable,",
+   "start": 143.66,
+   "end": 144.18
+  },
+  {
+   "w": "to",
+   "start": 144.8,
+   "end": 144.82
+  },
+  {
+   "w": "Fiji,",
+   "start": 144.82,
+   "end": 145.02
+  },
+  {
+   "w": "about",
+   "start": 145.48,
+   "end": 145.66
+  },
+  {
+   "w": "500",
+   "start": 145.66,
+   "end": 146.12
+  },
+  {
+   "w": "miles",
+   "start": 146.12,
+   "end": 146.64
+  },
+  {
+   "w": "or",
+   "start": 146.64,
+   "end": 147.08
+  },
+  {
+   "w": "800",
+   "start": 147.08,
+   "end": 147.52
+  },
+  {
+   "w": "kilometers",
+   "start": 147.52,
+   "end": 147.88
+  },
+  {
+   "w": "away.",
+   "start": 147.88,
+   "end": 148.6
+  },
+  {
+   "w": "On",
+   "start": 149.42,
+   "end": 149.58
+  },
+  {
+   "w": "January",
+   "start": 149.58,
+   "end": 149.76
+  },
+  {
+   "w": "15,",
+   "start": 149.76,
+   "end": 150.3
+  },
+  {
+   "w": "2022,",
+   "start": 150.42,
+   "end": 151.56
+  },
+  {
+   "w": "an",
+   "start": 152.16,
+   "end": 152.3
+  },
+  {
+   "w": "underwater",
+   "start": 152.3,
+   "end": 152.68
+  },
+  {
+   "w": "volcano",
+   "start": 152.68,
+   "end": 153.32
+  },
+  {
+   "w": "near",
+   "start": 153.32,
+   "end": 153.74
+  },
+  {
+   "w": "Tonga",
+   "start": 153.74,
+   "end": 154.26
+  },
+  {
+   "w": "erupted.",
+   "start": 154.26,
+   "end": 154.58
+  },
+  {
+   "w": "It",
+   "start": 155.62,
+   "end": 155.76
+  },
+  {
+   "w": "was",
+   "start": 155.76,
+   "end": 155.88
+  },
+  {
+   "w": "the",
+   "start": 155.88,
+   "end": 156.02
+  },
+  {
+   "w": "most",
+   "start": 156.02,
+   "end": 156.32
+  },
+  {
+   "w": "explosive",
+   "start": 156.32,
+   "end": 157.14
+  },
+  {
+   "w": "eruption",
+   "start": 157.14,
+   "end": 157.4
+  },
+  {
+   "w": "on",
+   "start": 157.4,
+   "end": 157.82
+  },
+  {
+   "w": "Earth",
+   "start": 157.82,
+   "end": 158.14
+  },
+  {
+   "w": "in",
+   "start": 158.14,
+   "end": 158.44
+  },
+  {
+   "w": "140",
+   "start": 158.44,
+   "end": 159.02
+  },
+  {
+   "w": "years.",
+   "start": 159.02,
+   "end": 159.9
+  },
+  {
+   "w": "It",
+   "start": 160.7,
+   "end": 160.86
+  },
+  {
+   "w": "hurled",
+   "start": 160.86,
+   "end": 161.12
+  },
+  {
+   "w": "debris",
+   "start": 161.12,
+   "end": 161.56
+  },
+  {
+   "w": "35",
+   "start": 161.56,
+   "end": 162.4
+  },
+  {
+   "w": "miles",
+   "start": 162.4,
+   "end": 162.74
+  },
+  {
+   "w": "or",
+   "start": 162.74,
+   "end": 163.22
+  },
+  {
+   "w": "57",
+   "start": 163.22,
+   "end": 163.66
+  },
+  {
+   "w": "kilometers",
+   "start": 163.66,
+   "end": 164.2
+  },
+  {
+   "w": "into",
+   "start": 164.2,
+   "end": 164.82
+  },
+  {
+   "w": "the",
+   "start": 164.82,
+   "end": 165.0
+  },
+  {
+   "w": "sky.",
+   "start": 165.0,
+   "end": 165.24
+  },
+  {
+   "w": "It",
+   "start": 165.24,
+   "end": 165.96
+  },
+  {
+   "w": "was",
+   "start": 165.96,
+   "end": 166.22
+  },
+  {
+   "w": "heard",
+   "start": 166.22,
+   "end": 166.46
+  },
+  {
+   "w": "as",
+   "start": 166.46,
+   "end": 166.76
+  },
+  {
+   "w": "far",
+   "start": 166.76,
+   "end": 167.02
+  },
+  {
+   "w": "away.",
+   "start": 167.02,
+   "end": 167.34
+  }
+ ]
+}

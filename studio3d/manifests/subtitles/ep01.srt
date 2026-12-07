@@ -1,0 +1,236 @@
+1
+00:00:00,180 --> 00:00:02,069
+Let's look at how the internet actually
+
+2
+00:00:02,069 --> 00:00:03,957
+works. Most of it isn't in the
+
+3
+00:00:03,957 --> 00:00:04,767
+air at all.
+
+4
+00:00:05,213 --> 00:00:07,240
+It's a giant physical machine, hidden beneath
+
+5
+00:00:07,240 --> 00:00:09,266
+streets and oceans where you would never
+
+6
+00:00:09,266 --> 00:00:10,135
+think to look.
+
+7
+00:00:10,580 --> 00:00:12,391
+Over eighteen billion dollars has gone into
+
+8
+00:00:12,391 --> 00:00:14,201
+new cables on the sea floor in
+
+9
+00:00:14,201 --> 00:00:15,494
+just the past nine years.
+
+10
+00:00:15,947 --> 00:00:17,754
+Tap a link in New York, and
+
+11
+00:00:17,754 --> 00:00:19,562
+your request races under the street, across
+
+12
+00:00:19,562 --> 00:00:21,370
+the ocean floor to London, and back
+
+13
+00:00:21,370 --> 00:00:22,919
+in a fraction of a second.
+
+14
+00:00:23,347 --> 00:00:25,267
+Almost the whole way, it travels as
+
+15
+00:00:25,267 --> 00:00:27,188
+flashes of light inside threads of glass
+
+16
+00:00:27,188 --> 00:00:28,835
+as thin as a human hair.
+
+17
+00:00:29,280 --> 00:00:31,305
+We will follow your message step by
+
+18
+00:00:31,305 --> 00:00:33,330
+step, and see what happened when an
+
+19
+00:00:33,330 --> 00:00:35,355
+underwater volcano cut an entire country off
+
+20
+00:00:35,355 --> 00:00:35,933
+the internet.
+
+21
+00:00:36,380 --> 00:00:38,120
+You tap the link, and your phone
+
+22
+00:00:38,120 --> 00:00:39,859
+builds a request for a page stored
+
+23
+00:00:39,859 --> 00:00:41,102
+on a computer in London.
+
+24
+00:00:41,547 --> 00:00:43,711
+Like everything online, that request is broken
+
+25
+00:00:43,711 --> 00:00:45,874
+into small pieces of data called packets.
+
+26
+00:00:45,874 --> 00:00:48,038
+A whole page or photo becomes many
+
+27
+00:00:48,038 --> 00:00:48,657
+of them.
+
+28
+00:00:49,080 --> 00:00:51,115
+Each packet carries a header with two
+
+29
+00:00:51,115 --> 00:00:53,150
+addresses: where it came from, and where
+
+30
+00:00:53,150 --> 00:00:55,185
+it is going, just like an envelope.
+
+31
+00:00:55,613 --> 00:00:57,617
+Each packet also carries a sequence number,
+
+32
+00:00:57,617 --> 00:00:59,620
+so the far end can reassemble them
+
+33
+00:00:59,620 --> 00:01:01,623
+in order and ask again for any
+
+34
+00:01:01,623 --> 00:01:02,481
+that go missing.
+
+35
+00:01:02,913 --> 00:01:05,275
+First, though, your phone needs London's numeric
+
+36
+00:01:05,275 --> 00:01:07,637
+address. Links use names, so your phone
+
+37
+00:01:07,637 --> 00:01:09,999
+looks the name up, like a phone
+
+38
+00:01:09,999 --> 00:01:10,337
+book.
+
+39
+00:01:10,780 --> 00:01:12,587
+The packets leave your phone as radio
+
+40
+00:01:12,587 --> 00:01:14,394
+waves, but they only fly as far
+
+41
+00:01:14,394 --> 00:01:15,685
+as the nearest cell tower.
+
+42
+00:01:16,113 --> 00:01:18,146
+At home it is the same idea.
+
+43
+00:01:18,146 --> 00:01:20,178
+Your Wi-Fi only reaches around the house.
+
+44
+00:01:20,613 --> 00:01:22,615
+Then a wire takes over: an old
+
+45
+00:01:22,615 --> 00:01:24,617
+copper phone line, the cable that brings
+
+46
+00:01:24,617 --> 00:01:26,619
+your TV, or a glass fiber of
+
+47
+00:01:26,619 --> 00:01:27,191
+its own.
+
+48
+00:01:27,613 --> 00:01:30,096
+From there on, your message travels as
+
+49
+00:01:30,096 --> 00:01:32,578
+light. Lasers flash it down a hair-thin
+
+50
+00:01:32,578 --> 00:01:34,706
+glass thread inside cables buried underground.
+
+51
+00:01:35,147 --> 00:01:37,378
+Along the way it passes through routers.
+
+52
+00:01:37,378 --> 00:01:39,608
+A router works like a sorting office,
+
+53
+00:01:39,608 --> 00:01:41,839
+reading the destination address and forwarding each
+
+54
+00:01:41,839 --> 00:01:43,114
+packet one step closer.
+
+55
+00:01:43,547 --> 00:01:45,408
+If every router reads the label, can
+
+56
+00:01:45,408 --> 00:01:47,270
+it read your message too? Not when
+
+57
+00:01:47,270 --> 00:01:49,131
+the address starts with H T T
+
+58
+00:01:49,131 --> 00:01:50,993
+P S. Your phone and the server
+
+59
+00:01:50,993 --> 00:01:52,588
+agree on a secret code first.
+

@@ -1,0 +1,47 @@
+[  0.00 -   1.60] Let's look at how the internet works.
+[  2.64 -   4.14] Most of it isn't in the air at all.
+[  4.84 -   7.74] It's a giant machine, hidden where you'd never look.
+[  8.34 -  14.26] Over $18 billion has gone into new cables on the sea floor in just the past nine years.
+[ 14.98 -  18.18] Tap a link in New York and your message races under the street,
+[ 18.38 -  22.36] across the ocean floor to London, and back in a fraction of a second.
+[ 22.92 -  25.86] Almost the whole way, it travels as flashes of light,
+[ 26.36 -  28.98] inside threads of glass as thin as a hair.
+[ 28.98 -  32.62] In this video, we'll look at how your message finds its way,
+[ 33.18 -  36.96] the cables that carry it across the ocean, and the building at the other end.
+[ 37.64 -  42.56] And we'll see what happened when an underwater volcano cut a whole country off the internet.
+[ 46.22 -  50.04] You tap the link and your phone starts writing a message, asking for the page.
+[ 50.76 -  53.00] That page is stored on a computer in London.
+[ 53.68 -  58.90] Like everything online, the message is sent as bits of data in small pieces called packets.
+[ 59.70 -  63.86] Anything big, like a page or a photo, is cut up into many of them.
+[ 64.44 -  66.96] Each packet carries a label with two addresses,
+[ 67.66 -  70.58] where it's from and where it's going, like an envelope.
+[ 71.38 -  73.20] That's the big idea behind the internet.
+[ 73.84 -  79.26] Small, labeled packets pass from machine to machine until they reach the address on the label.
+[ 79.98 -  81.76] Each packet also carries a number.
+[ 82.52 -  85.72] That lets the computer at the far end put the packets back in order,
+[ 86.18 -  87.84] and ask again for any that go missing.
+[ 88.36 -  92.38] Before they can leave, though, your phone needs the London computers address.
+[ 93.26 -  95.82] Every computer on the internet is found by a number.
+[ 96.48 -  99.82] Links use names instead, so your phone looks the name up,
+[100.08 - 102.08] a bit like finding a number in a phone book.
+[102.74 - 105.44] Now, every packet is labeled and ready to go.
+[106.18 - 108.34] The packets leave your phone as radio waves,
+[108.80 - 111.38] but they only fly as far as the nearest cell tower.
+[111.98 - 114.42] That's the only part of the trip that goes through the air.
+[114.84 - 116.56] At home, it's the same idea.
+[117.06 - 119.42] Your Wi-Fi only reaches around the house.
+[120.22 - 123.62] Then, a wire takes over, an old copper phone line,
+[124.04 - 127.62] the cable that brings your TV, or a glass fiber of its own.
+[128.36 - 131.16] From the tower on, your message travels as light.
+[131.98 - 135.92] Lasers flash it extremely fast down a thin thread of glass,
+[136.40 - 138.02] inside a cable that runs underground.
+[138.92 - 141.04] Along the way, it passes through routers.
+[141.82 - 143.70] A router works like a sorting office.
+[144.26 - 147.56] It reads the two address on each packet and sends it on,
+[147.92 - 148.72] one step closer.
+[149.66 - 151.78] The next router does the same, and the next.
+[152.60 - 154.74] So, if every router reads the label,
+[155.28 - 156.66] can it read your message too?
+[157.48 - 159.02] Not if the link starts with HTTPS.
+[160.72 - 164.22] First, your phone and the server agree on a secret code.
+[164.66 - 167.34] From then on, what's inside each packet is

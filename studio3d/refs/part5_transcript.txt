@@ -1,0 +1,56 @@
+[  0.00 -   1.00] Repairship heads out.
+[  1.50 -   3.70] Ships like this are stationed around the world,
+[  4.08 -   5.10] just to fix cables.
+[  5.84 -   8.98] The crew drags a hook called a grapple across the sea floor,
+[  9.40 -  11.22] catches the cable and hauls it up.
+[ 11.60 -  14.12] They cut out the damaged part, join in a new piece,
+[ 14.64 -  15.54] and lower it back down.
+[ 16.10 -  17.76] Most repairs are in shallow water.
+[ 18.28 -  21.34] There, a robot submarine buries the cable again,
+[ 21.60 -  22.60] using jets of water.
+[ 23.12 -  25.16] Meanwhile, our message has made it across.
+[ 25.76 -  28.74] On the far side, the cable comes ashore on another beach
+[ 28.74 -  32.38] and cables on land carry the light the rest of the way to London.
+[ 33.02 -  35.86] And this is where the page lives, a data center.
+[ 36.46 -  38.92] It's a building full of computers, called servers.
+[ 39.70 -  43.44] A big data center can use as much electricity as a small town.
+[ 44.06 -  45.74] And all that computing makes heat,
+[ 46.10 -  47.92] so the building needs powerful cooling.
+[ 48.54 -  51.08] On average, for every watt the servers use,
+[ 51.56 -  54.56] about another half a watt goes on cooling and running the building.
+[ 55.10 -  56.06] Like the rest of the internet,
+[ 56.06 -  59.26] the best ones are built to keep running when something fails.
+[ 60.04 -  63.20] They have backup power and spare servers ready to take over.
+[ 63.62 -  65.38] Inside, at the end of the glass,
+[ 65.90 -  67.60] a light detector catches the flashes
+[ 67.90 -  69.46] and turns them back into electricity.
+[ 70.38 -  71.58] The message reaches a server.
+[ 72.18 -  73.56] Let's pull it out and take it apart.
+[ 74.20 -  77.38] It's a computer with its own processors, memory, and storage.
+[ 78.20 -  81.58] The server reads the message, finds the page, and sends it back.
+[ 82.10 -  82.82] Cut into packets,
+[ 83.42 -  85.32] each one labeled with your phone's address.
+[ 86.06 -  88.36] Then, the page makes the same trip in reverse,
+[ 89.10 -  91.24] under the sea, through every repeater,
+[ 91.74 -  95.46] up the beach, under the street, and through the air to your phone.
+[ 96.04 - 100.18] In a straight line, New York to London is about 3,460 miles,
+[100.68 - 102.72] or 5,570 kilometers.
+[103.62 - 107.88] Through glass, light covers that in about 27,000ths of a second.
+[108.56 - 110.90] There and back, that's about a 20th of a second.
+[111.44 - 114.48] Real cables are longer, so in practice, a little more.
+[115.04 - 116.70] That's for a page that lives far away.
+[117.28 - 119.82] Some companies keep copies much closer to you.
+[120.26 - 122.38] Google, for example, puts its own machines
+[122.38 - 124.42] inside Internet providers' networks
+[124.80 - 127.16] and serves some of its content from right there.
+[127.72 - 129.94] So that's the whole trip, there and back.
+[130.58 - 133.14] But all of it depends on those cables under the sea.
+[133.76 - 136.30] And one country found out what happens when they're gone.
+[136.70 - 138.52] Tonga is a Pacific island country
+[138.52 - 140.82] of about 105,000 people.
+[141.50 - 144.18] It was linked to the rest of the world by a single cable,
+[144.80 - 148.60] to Fiji, about 500 miles or 800 kilometers away.
+[149.42 - 154.58] On January 15, 2022, an underwater volcano near Tonga erupted.
+[155.62 - 159.90] It was the most explosive eruption on Earth in 140 years.
+[160.70 - 165.24] It hurled debris 35 miles or 57 kilometers into the sky.
+[165.24 - 167.34] It was heard as far away.

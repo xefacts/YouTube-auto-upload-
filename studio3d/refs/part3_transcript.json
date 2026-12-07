@@ -1,0 +1,2588 @@
+{
+ "part": 3,
+ "language": "en",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.06,
+   "text": "hose, about three quarters of an inch or two centimeters."
+  },
+  {
+   "start": 3.96,
+   "end": 4.66,
+   "text": "Let's cut it open."
+  },
+  {
+   "start": 5.28,
+   "end": 8.04,
+   "text": "On the outside is a jacket of polyethylene plastic."
+  },
+  {
+   "start": 8.92,
+   "end": 12.66,
+   "text": "Under it is a copper tube, then a layer of steel wires"
+  },
+  {
+   "start": 13.0,
+   "end": 14.34,
+   "text": "wrapped around for protection."
+  },
+  {
+   "start": 15.08,
+   "end": 17.52,
+   "text": "And at the center, a steel pipe packed"
+  },
+  {
+   "start": 17.52,
+   "end": 19.3,
+   "text": "with a filling that keeps water out."
+  },
+  {
+   "start": 19.7,
+   "end": 23.56,
+   "text": "Inside that pipe are the threads of glass, the optical fibers."
+  },
+  {
+   "start": 24.22,
+   "end": 27.24,
+   "text": "A cable like this one carries up to 16 of them."
+  },
+  {
+   "start": 27.74,
+   "end": 30.62,
+   "text": "Each fiber is roughly as thin as a human hair."
+  },
+  {
+   "start": 31.42,
+   "end": 34.52,
+   "text": "So how does light state inside a thread that thin?"
+  },
+  {
+   "start": 35.14,
+   "end": 38.64,
+   "text": "The glass has two layers, a core, and around it,"
+  },
+  {
+   "start": 38.9,
+   "end": 41.12,
+   "text": "a cladding that bends light a little less."
+  },
+  {
+   "start": 41.82,
+   "end": 45.0,
+   "text": "When light in the core grazes the edge, it reflects back in."
+  },
+  {
+   "start": 45.62,
+   "end": 47.98,
+   "text": "The fiber works like a tube lined with mirrors,"
+  },
+  {
+   "start": 48.52,
+   "end": 49.96,
+   "text": "and the light stays in the core."
+  },
+  {
+   "start": 50.68,
+   "end": 52.02,
+   "text": "The light itself is infrared."
+  },
+  {
+   "start": 53.02,
+   "end": 54.94,
+   "text": "Its waves are too long for our eyes,"
+  },
+  {
+   "start": 54.94,
+   "end": 57.0,
+   "text": "so in real life you couldn't see it."
+  },
+  {
+   "start": 57.42,
+   "end": 59.52,
+   "text": "We've made it glow so you can follow it."
+  },
+  {
+   "start": 60.02,
+   "end": 65.24,
+   "text": "Inside the glass, light travels at about 127,000 miles a second,"
+  },
+  {
+   "start": 65.8,
+   "end": 68.58,
+   "text": "or 204,000 kilometers a second."
+  },
+  {
+   "start": 69.2,
+   "end": 71.38,
+   "text": "That's about two-thirds of its speed in space."
+  },
+  {
+   "start": 72.34,
+   "end": 74.68,
+   "text": "And one fiber carries many signals at once,"
+  },
+  {
+   "start": 75.26,
+   "end": 76.9,
+   "text": "each on its own wavelength of light,"
+  },
+  {
+   "start": 77.26,
+   "end": 78.44,
+   "text": "like a slightly different color."
+  },
+  {
+   "start": 79.12,
+   "end": 80.62,
+   "text": "That's how so much fits through."
+  },
+  {
+   "start": 81.24,
+   "end": 83.2,
+   "text": "One newer cable, called Mirea,"
+  },
+  {
+   "start": 83.2,
+   "end": 87.86,
+   "text": "could in theory carry nearly 45 million full HD videos"
+  },
+  {
+   "start": 87.86,
+   "end": 88.96,
+   "text": "at the same time."
+  },
+  {
+   "start": 89.64,
+   "end": 92.6,
+   "text": "But even glass this clear soaks up a little light."
+  },
+  {
+   "start": 93.14,
+   "end": 95.82,
+   "text": "After about 37 miles, or 60 kilometers,"
+  },
+  {
+   "start": 96.52,
+   "end": 97.46,
+   "text": "most of it is gone."
+  },
+  {
+   "start": 98.24,
+   "end": 100.48,
+   "text": "So, again and again along the way,"
+  },
+  {
+   "start": 100.88,
+   "end": 102.36,
+   "text": "the cable runs through one of these."
+  },
+  {
+   "start": 103.08,
+   "end": 103.64,
+   "text": "A repeater."
+  },
+  {
+   "start": 104.4,
+   "end": 105.08,
+   "text": "Let's open one up."
+  },
+  {
+   "start": 105.76,
+   "end": 108.66,
+   "text": "Inside are amplifiers, one for every fiber."
+  },
+  {
+   "start": 109.36,
+   "end": 111.74,
+   "text": "Each one boosts the fading light back up,"
+  },
+  {
+   "start": 111.74,
+   "end": 113.7,
+   "text": "before it sets off on the next stretch."
+  },
+  {
+   "start": 114.36,
+   "end": 117.14,
+   "text": "And it does that without ever turning the light into electricity."
+  },
+  {
+   "start": 118.14,
+   "end": 120.7,
+   "text": "The trick is a stretch of special glass fiber,"
+  },
+  {
+   "start": 121.14,
+   "end": 123.7,
+   "text": "with a trace of an element called Herbium mixed in."
+  },
+  {
+   "start": 124.26,
+   "end": 126.38,
+   "text": "A small laser pumps energy into it,"
+  },
+  {
+   "start": 126.66,
+   "end": 128.82,
+   "text": "and the light passing through comes out stronger."
+  },
+  {
+   "start": 129.64,
+   "end": 131.5,
+   "text": "But all those amplifiers need power."
+  },
+  {
+   "start": 132.4,
+   "end": 133.64,
+   "text": "That's what the copper is for."
+  },
+  {
+   "start": 134.24,
+   "end": 137.0,
+   "text": "Machines on the shore send electricity down the cable,"
+  },
+  {
+   "start": 137.0,
+   "end": 141.72,
+   "text": "at up to 15,000 volts, to power every repeater along the way."
+  },
+  {
+   "start": 142.34,
+   "end": 147.0,
+   "text": "A cable across the Pacific has around 150 to 180 of them."
+  },
+  {
+   "start": 147.3,
+   "end": 150.8,
+   "text": "And the whole system is built to last at least 25 years."
+  },
+  {
+   "start": 151.36,
+   "end": 152.6,
+   "text": "Down on the seafloor."
+  },
+  {
+   "start": 153.06,
+   "end": 155.68,
+   "text": "Later, we'll see what happened when one of these cables"
+  },
+  {
+   "start": 155.68,
+   "end": 157.48,
+   "text": "met an underwater volcano."
+  },
+  {
+   "start": 158.36,
+   "end": 160.74,
+   "text": "So, how do you lay a cable across an ocean?"
+  },
+  {
+   "start": 161.58,
+   "end": 165.1,
+   "text": "With a ship like this one, one of the biggest, the Reliance,"
+  },
+  {
+   "start": 165.1,
+   "end": 167.32,
+   "text": "can carry enough cable to cross-"
+  }
+ ],
+ "words": [
+  {
+   "w": "hose,",
+   "start": 0.0,
+   "end": 0.22
+  },
+  {
+   "w": "about",
+   "start": 0.74,
+   "end": 0.9
+  },
+  {
+   "w": "three",
+   "start": 0.9,
+   "end": 1.2
+  },
+  {
+   "w": "quarters",
+   "start": 1.2,
+   "end": 1.54
+  },
+  {
+   "w": "of",
+   "start": 1.54,
+   "end": 1.7
+  },
+  {
+   "w": "an",
+   "start": 1.7,
+   "end": 1.78
+  },
+  {
+   "w": "inch",
+   "start": 1.78,
+   "end": 2.08
+  },
+  {
+   "w": "or",
+   "start": 2.08,
+   "end": 2.4
+  },
+  {
+   "w": "two",
+   "start": 2.4,
+   "end": 2.72
+  },
+  {
+   "w": "centimeters.",
+   "start": 2.72,
+   "end": 3.06
+  },
+  {
+   "w": "Let's",
+   "start": 3.96,
+   "end": 4.18
+  },
+  {
+   "w": "cut",
+   "start": 4.18,
+   "end": 4.34
+  },
+  {
+   "w": "it",
+   "start": 4.34,
+   "end": 4.44
+  },
+  {
+   "w": "open.",
+   "start": 4.44,
+   "end": 4.66
+  },
+  {
+   "w": "On",
+   "start": 5.28,
+   "end": 5.46
+  },
+  {
+   "w": "the",
+   "start": 5.46,
+   "end": 5.56
+  },
+  {
+   "w": "outside",
+   "start": 5.56,
+   "end": 5.78
+  },
+  {
+   "w": "is",
+   "start": 5.78,
+   "end": 6.28
+  },
+  {
+   "w": "a",
+   "start": 6.28,
+   "end": 6.38
+  },
+  {
+   "w": "jacket",
+   "start": 6.38,
+   "end": 6.68
+  },
+  {
+   "w": "of",
+   "start": 6.68,
+   "end": 6.96
+  },
+  {
+   "w": "polyethylene",
+   "start": 6.96,
+   "end": 7.74
+  },
+  {
+   "w": "plastic.",
+   "start": 7.74,
+   "end": 8.04
+  },
+  {
+   "w": "Under",
+   "start": 8.92,
+   "end": 9.1
+  },
+  {
+   "w": "it",
+   "start": 9.1,
+   "end": 9.34
+  },
+  {
+   "w": "is",
+   "start": 9.34,
+   "end": 9.64
+  },
+  {
+   "w": "a",
+   "start": 9.64,
+   "end": 9.76
+  },
+  {
+   "w": "copper",
+   "start": 9.76,
+   "end": 9.92
+  },
+  {
+   "w": "tube,",
+   "start": 9.92,
+   "end": 10.3
+  },
+  {
+   "w": "then",
+   "start": 10.98,
+   "end": 11.26
+  },
+  {
+   "w": "a",
+   "start": 11.26,
+   "end": 11.5
+  },
+  {
+   "w": "layer",
+   "start": 11.5,
+   "end": 11.8
+  },
+  {
+   "w": "of",
+   "start": 11.8,
+   "end": 11.96
+  },
+  {
+   "w": "steel",
+   "start": 11.96,
+   "end": 12.22
+  },
+  {
+   "w": "wires",
+   "start": 12.22,
+   "end": 12.66
+  },
+  {
+   "w": "wrapped",
+   "start": 13.0,
+   "end": 13.28
+  },
+  {
+   "w": "around",
+   "start": 13.28,
+   "end": 13.64
+  },
+  {
+   "w": "for",
+   "start": 13.64,
+   "end": 13.96
+  },
+  {
+   "w": "protection.",
+   "start": 13.96,
+   "end": 14.34
+  },
+  {
+   "w": "And",
+   "start": 15.08,
+   "end": 15.18
+  },
+  {
+   "w": "at",
+   "start": 15.18,
+   "end": 15.26
+  },
+  {
+   "w": "the",
+   "start": 15.26,
+   "end": 15.36
+  },
+  {
+   "w": "center,",
+   "start": 15.36,
+   "end": 15.66
+  },
+  {
+   "w": "a",
+   "start": 16.02,
+   "end": 16.16
+  },
+  {
+   "w": "steel",
+   "start": 16.16,
+   "end": 16.42
+  },
+  {
+   "w": "pipe",
+   "start": 16.42,
+   "end": 16.78
+  },
+  {
+   "w": "packed",
+   "start": 16.78,
+   "end": 17.52
+  },
+  {
+   "w": "with",
+   "start": 17.52,
+   "end": 17.8
+  },
+  {
+   "w": "a",
+   "start": 17.8,
+   "end": 17.88
+  },
+  {
+   "w": "filling",
+   "start": 17.88,
+   "end": 18.16
+  },
+  {
+   "w": "that",
+   "start": 18.16,
+   "end": 18.42
+  },
+  {
+   "w": "keeps",
+   "start": 18.42,
+   "end": 18.64
+  },
+  {
+   "w": "water",
+   "start": 18.64,
+   "end": 18.96
+  },
+  {
+   "w": "out.",
+   "start": 18.96,
+   "end": 19.3
+  },
+  {
+   "w": "Inside",
+   "start": 19.7,
+   "end": 20.12
+  },
+  {
+   "w": "that",
+   "start": 20.12,
+   "end": 20.48
+  },
+  {
+   "w": "pipe",
+   "start": 20.48,
+   "end": 20.76
+  },
+  {
+   "w": "are",
+   "start": 20.76,
+   "end": 21.18
+  },
+  {
+   "w": "the",
+   "start": 21.18,
+   "end": 21.3
+  },
+  {
+   "w": "threads",
+   "start": 21.3,
+   "end": 21.56
+  },
+  {
+   "w": "of",
+   "start": 21.56,
+   "end": 21.86
+  },
+  {
+   "w": "glass,",
+   "start": 21.86,
+   "end": 22.14
+  },
+  {
+   "w": "the",
+   "start": 22.7,
+   "end": 22.92
+  },
+  {
+   "w": "optical",
+   "start": 22.92,
+   "end": 23.2
+  },
+  {
+   "w": "fibers.",
+   "start": 23.2,
+   "end": 23.56
+  },
+  {
+   "w": "A",
+   "start": 24.22,
+   "end": 24.58
+  },
+  {
+   "w": "cable",
+   "start": 24.58,
+   "end": 24.76
+  },
+  {
+   "w": "like",
+   "start": 24.76,
+   "end": 25.02
+  },
+  {
+   "w": "this",
+   "start": 25.02,
+   "end": 25.24
+  },
+  {
+   "w": "one",
+   "start": 25.24,
+   "end": 25.42
+  },
+  {
+   "w": "carries",
+   "start": 25.42,
+   "end": 25.82
+  },
+  {
+   "w": "up",
+   "start": 25.82,
+   "end": 26.06
+  },
+  {
+   "w": "to",
+   "start": 26.06,
+   "end": 26.22
+  },
+  {
+   "w": "16",
+   "start": 26.22,
+   "end": 26.64
+  },
+  {
+   "w": "of",
+   "start": 26.64,
+   "end": 27.04
+  },
+  {
+   "w": "them.",
+   "start": 27.04,
+   "end": 27.24
+  },
+  {
+   "w": "Each",
+   "start": 27.74,
+   "end": 28.02
+  },
+  {
+   "w": "fiber",
+   "start": 28.02,
+   "end": 28.3
+  },
+  {
+   "w": "is",
+   "start": 28.3,
+   "end": 28.72
+  },
+  {
+   "w": "roughly",
+   "start": 28.72,
+   "end": 29.0
+  },
+  {
+   "w": "as",
+   "start": 29.0,
+   "end": 29.34
+  },
+  {
+   "w": "thin",
+   "start": 29.34,
+   "end": 29.6
+  },
+  {
+   "w": "as",
+   "start": 29.6,
+   "end": 29.88
+  },
+  {
+   "w": "a",
+   "start": 29.88,
+   "end": 29.94
+  },
+  {
+   "w": "human",
+   "start": 29.94,
+   "end": 30.28
+  },
+  {
+   "w": "hair.",
+   "start": 30.28,
+   "end": 30.62
+  },
+  {
+   "w": "So",
+   "start": 31.42,
+   "end": 31.58
+  },
+  {
+   "w": "how",
+   "start": 31.58,
+   "end": 31.98
+  },
+  {
+   "w": "does",
+   "start": 31.98,
+   "end": 32.14
+  },
+  {
+   "w": "light",
+   "start": 32.14,
+   "end": 32.38
+  },
+  {
+   "w": "state",
+   "start": 32.38,
+   "end": 32.74
+  },
+  {
+   "w": "inside",
+   "start": 32.74,
+   "end": 33.18
+  },
+  {
+   "w": "a",
+   "start": 33.18,
+   "end": 33.48
+  },
+  {
+   "w": "thread",
+   "start": 33.48,
+   "end": 33.8
+  },
+  {
+   "w": "that",
+   "start": 33.8,
+   "end": 34.12
+  },
+  {
+   "w": "thin?",
+   "start": 34.12,
+   "end": 34.52
+  },
+  {
+   "w": "The",
+   "start": 35.14,
+   "end": 35.36
+  },
+  {
+   "w": "glass",
+   "start": 35.36,
+   "end": 35.56
+  },
+  {
+   "w": "has",
+   "start": 35.56,
+   "end": 35.92
+  },
+  {
+   "w": "two",
+   "start": 35.92,
+   "end": 36.2
+  },
+  {
+   "w": "layers,",
+   "start": 36.2,
+   "end": 36.5
+  },
+  {
+   "w": "a",
+   "start": 37.18,
+   "end": 37.26
+  },
+  {
+   "w": "core,",
+   "start": 37.26,
+   "end": 37.58
+  },
+  {
+   "w": "and",
+   "start": 38.06,
+   "end": 38.16
+  },
+  {
+   "w": "around",
+   "start": 38.16,
+   "end": 38.38
+  },
+  {
+   "w": "it,",
+   "start": 38.38,
+   "end": 38.64
+  },
+  {
+   "w": "a",
+   "start": 38.9,
+   "end": 39.06
+  },
+  {
+   "w": "cladding",
+   "start": 39.06,
+   "end": 39.52
+  },
+  {
+   "w": "that",
+   "start": 39.52,
+   "end": 39.86
+  },
+  {
+   "w": "bends",
+   "start": 39.86,
+   "end": 40.1
+  },
+  {
+   "w": "light",
+   "start": 40.1,
+   "end": 40.42
+  },
+  {
+   "w": "a",
+   "start": 40.42,
+   "end": 40.64
+  },
+  {
+   "w": "little",
+   "start": 40.64,
+   "end": 40.82
+  },
+  {
+   "w": "less.",
+   "start": 40.82,
+   "end": 41.12
+  },
+  {
+   "w": "When",
+   "start": 41.82,
+   "end": 41.94
+  },
+  {
+   "w": "light",
+   "start": 41.94,
+   "end": 42.14
+  },
+  {
+   "w": "in",
+   "start": 42.14,
+   "end": 42.32
+  },
+  {
+   "w": "the",
+   "start": 42.32,
+   "end": 42.42
+  },
+  {
+   "w": "core",
+   "start": 42.42,
+   "end": 42.66
+  },
+  {
+   "w": "grazes",
+   "start": 42.66,
+   "end": 43.22
+  },
+  {
+   "w": "the",
+   "start": 43.22,
+   "end": 43.38
+  },
+  {
+   "w": "edge,",
+   "start": 43.38,
+   "end": 43.66
+  },
+  {
+   "w": "it",
+   "start": 44.04,
+   "end": 44.12
+  },
+  {
+   "w": "reflects",
+   "start": 44.12,
+   "end": 44.38
+  },
+  {
+   "w": "back",
+   "start": 44.38,
+   "end": 44.74
+  },
+  {
+   "w": "in.",
+   "start": 44.74,
+   "end": 45.0
+  },
+  {
+   "w": "The",
+   "start": 45.62,
+   "end": 45.76
+  },
+  {
+   "w": "fiber",
+   "start": 45.76,
+   "end": 46.04
+  },
+  {
+   "w": "works",
+   "start": 46.04,
+   "end": 46.42
+  },
+  {
+   "w": "like",
+   "start": 46.42,
+   "end": 46.66
+  },
+  {
+   "w": "a",
+   "start": 46.66,
+   "end": 46.78
+  },
+  {
+   "w": "tube",
+   "start": 46.78,
+   "end": 47.04
+  },
+  {
+   "w": "lined",
+   "start": 47.04,
+   "end": 47.42
+  },
+  {
+   "w": "with",
+   "start": 47.42,
+   "end": 47.68
+  },
+  {
+   "w": "mirrors,",
+   "start": 47.68,
+   "end": 47.98
+  },
+  {
+   "w": "and",
+   "start": 48.52,
+   "end": 48.68
+  },
+  {
+   "w": "the",
+   "start": 48.68,
+   "end": 48.8
+  },
+  {
+   "w": "light",
+   "start": 48.8,
+   "end": 49.0
+  },
+  {
+   "w": "stays",
+   "start": 49.0,
+   "end": 49.44
+  },
+  {
+   "w": "in",
+   "start": 49.44,
+   "end": 49.66
+  },
+  {
+   "w": "the",
+   "start": 49.66,
+   "end": 49.74
+  },
+  {
+   "w": "core.",
+   "start": 49.74,
+   "end": 49.96
+  },
+  {
+   "w": "The",
+   "start": 50.68,
+   "end": 50.8
+  },
+  {
+   "w": "light",
+   "start": 50.8,
+   "end": 50.96
+  },
+  {
+   "w": "itself",
+   "start": 50.96,
+   "end": 51.32
+  },
+  {
+   "w": "is",
+   "start": 51.32,
+   "end": 51.78
+  },
+  {
+   "w": "infrared.",
+   "start": 51.78,
+   "end": 52.02
+  },
+  {
+   "w": "Its",
+   "start": 53.02,
+   "end": 53.12
+  },
+  {
+   "w": "waves",
+   "start": 53.12,
+   "end": 53.3
+  },
+  {
+   "w": "are",
+   "start": 53.3,
+   "end": 53.64
+  },
+  {
+   "w": "too",
+   "start": 53.64,
+   "end": 53.88
+  },
+  {
+   "w": "long",
+   "start": 53.88,
+   "end": 54.16
+  },
+  {
+   "w": "for",
+   "start": 54.16,
+   "end": 54.44
+  },
+  {
+   "w": "our",
+   "start": 54.44,
+   "end": 54.58
+  },
+  {
+   "w": "eyes,",
+   "start": 54.58,
+   "end": 54.94
+  },
+  {
+   "w": "so",
+   "start": 54.94,
+   "end": 55.4
+  },
+  {
+   "w": "in",
+   "start": 55.4,
+   "end": 55.68
+  },
+  {
+   "w": "real",
+   "start": 55.68,
+   "end": 55.84
+  },
+  {
+   "w": "life",
+   "start": 55.84,
+   "end": 56.12
+  },
+  {
+   "w": "you",
+   "start": 56.12,
+   "end": 56.36
+  },
+  {
+   "w": "couldn't",
+   "start": 56.36,
+   "end": 56.62
+  },
+  {
+   "w": "see",
+   "start": 56.62,
+   "end": 56.84
+  },
+  {
+   "w": "it.",
+   "start": 56.84,
+   "end": 57.0
+  },
+  {
+   "w": "We've",
+   "start": 57.42,
+   "end": 57.66
+  },
+  {
+   "w": "made",
+   "start": 57.66,
+   "end": 57.8
+  },
+  {
+   "w": "it",
+   "start": 57.8,
+   "end": 57.92
+  },
+  {
+   "w": "glow",
+   "start": 57.92,
+   "end": 58.12
+  },
+  {
+   "w": "so",
+   "start": 58.12,
+   "end": 58.72
+  },
+  {
+   "w": "you",
+   "start": 58.72,
+   "end": 58.86
+  },
+  {
+   "w": "can",
+   "start": 58.86,
+   "end": 58.98
+  },
+  {
+   "w": "follow",
+   "start": 58.98,
+   "end": 59.3
+  },
+  {
+   "w": "it.",
+   "start": 59.3,
+   "end": 59.52
+  },
+  {
+   "w": "Inside",
+   "start": 60.02,
+   "end": 60.42
+  },
+  {
+   "w": "the",
+   "start": 60.42,
+   "end": 60.7
+  },
+  {
+   "w": "glass,",
+   "start": 60.7,
+   "end": 60.94
+  },
+  {
+   "w": "light",
+   "start": 61.26,
+   "end": 61.56
+  },
+  {
+   "w": "travels",
+   "start": 61.56,
+   "end": 61.94
+  },
+  {
+   "w": "at",
+   "start": 61.94,
+   "end": 62.24
+  },
+  {
+   "w": "about",
+   "start": 62.24,
+   "end": 62.44
+  },
+  {
+   "w": "127",
+   "start": 62.44,
+   "end": 62.86
+  },
+  {
+   "w": ",000",
+   "start": 62.86,
+   "end": 64.46
+  },
+  {
+   "w": "miles",
+   "start": 64.46,
+   "end": 64.7
+  },
+  {
+   "w": "a",
+   "start": 64.7,
+   "end": 64.94
+  },
+  {
+   "w": "second,",
+   "start": 64.94,
+   "end": 65.24
+  },
+  {
+   "w": "or",
+   "start": 65.8,
+   "end": 65.92
+  },
+  {
+   "w": "204",
+   "start": 65.92,
+   "end": 66.3
+  },
+  {
+   "w": ",000",
+   "start": 66.3,
+   "end": 67.5
+  },
+  {
+   "w": "kilometers",
+   "start": 67.5,
+   "end": 67.94
+  },
+  {
+   "w": "a",
+   "start": 67.94,
+   "end": 68.32
+  },
+  {
+   "w": "second.",
+   "start": 68.32,
+   "end": 68.58
+  },
+  {
+   "w": "That's",
+   "start": 69.2,
+   "end": 69.46
+  },
+  {
+   "w": "about",
+   "start": 69.46,
+   "end": 69.6
+  },
+  {
+   "w": "two",
+   "start": 69.6,
+   "end": 69.92
+  },
+  {
+   "w": "-thirds",
+   "start": 69.92,
+   "end": 70.26
+  },
+  {
+   "w": "of",
+   "start": 70.26,
+   "end": 70.5
+  },
+  {
+   "w": "its",
+   "start": 70.5,
+   "end": 70.6
+  },
+  {
+   "w": "speed",
+   "start": 70.6,
+   "end": 70.86
+  },
+  {
+   "w": "in",
+   "start": 70.86,
+   "end": 71.08
+  },
+  {
+   "w": "space.",
+   "start": 71.08,
+   "end": 71.38
+  },
+  {
+   "w": "And",
+   "start": 72.34,
+   "end": 72.4
+  },
+  {
+   "w": "one",
+   "start": 72.4,
+   "end": 72.62
+  },
+  {
+   "w": "fiber",
+   "start": 72.62,
+   "end": 72.92
+  },
+  {
+   "w": "carries",
+   "start": 72.92,
+   "end": 73.36
+  },
+  {
+   "w": "many",
+   "start": 73.36,
+   "end": 73.76
+  },
+  {
+   "w": "signals",
+   "start": 73.76,
+   "end": 74.24
+  },
+  {
+   "w": "at",
+   "start": 74.24,
+   "end": 74.46
+  },
+  {
+   "w": "once,",
+   "start": 74.46,
+   "end": 74.68
+  },
+  {
+   "w": "each",
+   "start": 75.26,
+   "end": 75.44
+  },
+  {
+   "w": "on",
+   "start": 75.44,
+   "end": 75.68
+  },
+  {
+   "w": "its",
+   "start": 75.68,
+   "end": 75.82
+  },
+  {
+   "w": "own",
+   "start": 75.82,
+   "end": 76.04
+  },
+  {
+   "w": "wavelength",
+   "start": 76.04,
+   "end": 76.36
+  },
+  {
+   "w": "of",
+   "start": 76.36,
+   "end": 76.7
+  },
+  {
+   "w": "light,",
+   "start": 76.7,
+   "end": 76.9
+  },
+  {
+   "w": "like",
+   "start": 77.26,
+   "end": 77.48
+  },
+  {
+   "w": "a",
+   "start": 77.48,
+   "end": 77.58
+  },
+  {
+   "w": "slightly",
+   "start": 77.58,
+   "end": 77.82
+  },
+  {
+   "w": "different",
+   "start": 77.82,
+   "end": 78.22
+  },
+  {
+   "w": "color.",
+   "start": 78.22,
+   "end": 78.44
+  },
+  {
+   "w": "That's",
+   "start": 79.12,
+   "end": 79.5
+  },
+  {
+   "w": "how",
+   "start": 79.5,
+   "end": 79.62
+  },
+  {
+   "w": "so",
+   "start": 79.62,
+   "end": 79.84
+  },
+  {
+   "w": "much",
+   "start": 79.84,
+   "end": 80.06
+  },
+  {
+   "w": "fits",
+   "start": 80.06,
+   "end": 80.32
+  },
+  {
+   "w": "through.",
+   "start": 80.32,
+   "end": 80.62
+  },
+  {
+   "w": "One",
+   "start": 81.24,
+   "end": 81.52
+  },
+  {
+   "w": "newer",
+   "start": 81.52,
+   "end": 81.74
+  },
+  {
+   "w": "cable,",
+   "start": 81.74,
+   "end": 82.16
+  },
+  {
+   "w": "called",
+   "start": 82.5,
+   "end": 82.64
+  },
+  {
+   "w": "Mirea,",
+   "start": 82.64,
+   "end": 83.2
+  },
+  {
+   "w": "could",
+   "start": 83.2,
+   "end": 83.78
+  },
+  {
+   "w": "in",
+   "start": 83.78,
+   "end": 84.04
+  },
+  {
+   "w": "theory",
+   "start": 84.04,
+   "end": 84.4
+  },
+  {
+   "w": "carry",
+   "start": 84.4,
+   "end": 84.82
+  },
+  {
+   "w": "nearly",
+   "start": 84.82,
+   "end": 85.22
+  },
+  {
+   "w": "45",
+   "start": 85.22,
+   "end": 86.02
+  },
+  {
+   "w": "million",
+   "start": 86.02,
+   "end": 86.54
+  },
+  {
+   "w": "full",
+   "start": 86.54,
+   "end": 87.04
+  },
+  {
+   "w": "HD",
+   "start": 87.04,
+   "end": 87.28
+  },
+  {
+   "w": "videos",
+   "start": 87.28,
+   "end": 87.86
+  },
+  {
+   "w": "at",
+   "start": 87.86,
+   "end": 88.14
+  },
+  {
+   "w": "the",
+   "start": 88.14,
+   "end": 88.24
+  },
+  {
+   "w": "same",
+   "start": 88.24,
+   "end": 88.52
+  },
+  {
+   "w": "time.",
+   "start": 88.52,
+   "end": 88.96
+  },
+  {
+   "w": "But",
+   "start": 89.64,
+   "end": 89.78
+  },
+  {
+   "w": "even",
+   "start": 89.78,
+   "end": 90.08
+  },
+  {
+   "w": "glass",
+   "start": 90.08,
+   "end": 90.42
+  },
+  {
+   "w": "this",
+   "start": 90.42,
+   "end": 90.8
+  },
+  {
+   "w": "clear",
+   "start": 90.8,
+   "end": 91.16
+  },
+  {
+   "w": "soaks",
+   "start": 91.16,
+   "end": 91.76
+  },
+  {
+   "w": "up",
+   "start": 91.76,
+   "end": 91.88
+  },
+  {
+   "w": "a",
+   "start": 91.88,
+   "end": 92.08
+  },
+  {
+   "w": "little",
+   "start": 92.08,
+   "end": 92.3
+  },
+  {
+   "w": "light.",
+   "start": 92.3,
+   "end": 92.6
+  },
+  {
+   "w": "After",
+   "start": 93.14,
+   "end": 93.5
+  },
+  {
+   "w": "about",
+   "start": 93.5,
+   "end": 93.7
+  },
+  {
+   "w": "37",
+   "start": 93.7,
+   "end": 94.08
+  },
+  {
+   "w": "miles,",
+   "start": 94.08,
+   "end": 94.62
+  },
+  {
+   "w": "or",
+   "start": 95.0,
+   "end": 95.12
+  },
+  {
+   "w": "60",
+   "start": 95.12,
+   "end": 95.5
+  },
+  {
+   "w": "kilometers,",
+   "start": 95.5,
+   "end": 95.82
+  },
+  {
+   "w": "most",
+   "start": 96.52,
+   "end": 96.74
+  },
+  {
+   "w": "of",
+   "start": 96.74,
+   "end": 96.96
+  },
+  {
+   "w": "it",
+   "start": 96.96,
+   "end": 97.06
+  },
+  {
+   "w": "is",
+   "start": 97.06,
+   "end": 97.28
+  },
+  {
+   "w": "gone.",
+   "start": 97.28,
+   "end": 97.46
+  },
+  {
+   "w": "So,",
+   "start": 98.24,
+   "end": 98.44
+  },
+  {
+   "w": "again",
+   "start": 98.74,
+   "end": 99.08
+  },
+  {
+   "w": "and",
+   "start": 99.08,
+   "end": 99.38
+  },
+  {
+   "w": "again",
+   "start": 99.38,
+   "end": 99.68
+  },
+  {
+   "w": "along",
+   "start": 99.68,
+   "end": 99.98
+  },
+  {
+   "w": "the",
+   "start": 99.98,
+   "end": 100.26
+  },
+  {
+   "w": "way,",
+   "start": 100.26,
+   "end": 100.48
+  },
+  {
+   "w": "the",
+   "start": 100.88,
+   "end": 100.98
+  },
+  {
+   "w": "cable",
+   "start": 100.98,
+   "end": 101.24
+  },
+  {
+   "w": "runs",
+   "start": 101.24,
+   "end": 101.56
+  },
+  {
+   "w": "through",
+   "start": 101.56,
+   "end": 101.84
+  },
+  {
+   "w": "one",
+   "start": 101.84,
+   "end": 102.08
+  },
+  {
+   "w": "of",
+   "start": 102.08,
+   "end": 102.2
+  },
+  {
+   "w": "these.",
+   "start": 102.2,
+   "end": 102.36
+  },
+  {
+   "w": "A",
+   "start": 103.08,
+   "end": 103.22
+  },
+  {
+   "w": "repeater.",
+   "start": 103.22,
+   "end": 103.64
+  },
+  {
+   "w": "Let's",
+   "start": 104.4,
+   "end": 104.56
+  },
+  {
+   "w": "open",
+   "start": 104.56,
+   "end": 104.64
+  },
+  {
+   "w": "one",
+   "start": 104.64,
+   "end": 104.92
+  },
+  {
+   "w": "up.",
+   "start": 104.92,
+   "end": 105.08
+  },
+  {
+   "w": "Inside",
+   "start": 105.76,
+   "end": 105.92
+  },
+  {
+   "w": "are",
+   "start": 105.92,
+   "end": 106.38
+  },
+  {
+   "w": "amplifiers,",
+   "start": 106.38,
+   "end": 107.04
+  },
+  {
+   "w": "one",
+   "start": 107.46,
+   "end": 107.78
+  },
+  {
+   "w": "for",
+   "start": 107.78,
+   "end": 108.06
+  },
+  {
+   "w": "every",
+   "start": 108.06,
+   "end": 108.38
+  },
+  {
+   "w": "fiber.",
+   "start": 108.38,
+   "end": 108.66
+  },
+  {
+   "w": "Each",
+   "start": 109.36,
+   "end": 109.64
+  },
+  {
+   "w": "one",
+   "start": 109.64,
+   "end": 109.92
+  },
+  {
+   "w": "boosts",
+   "start": 109.92,
+   "end": 110.26
+  },
+  {
+   "w": "the",
+   "start": 110.26,
+   "end": 110.6
+  },
+  {
+   "w": "fading",
+   "start": 110.6,
+   "end": 110.9
+  },
+  {
+   "w": "light",
+   "start": 110.9,
+   "end": 111.16
+  },
+  {
+   "w": "back",
+   "start": 111.16,
+   "end": 111.42
+  },
+  {
+   "w": "up,",
+   "start": 111.42,
+   "end": 111.74
+  },
+  {
+   "w": "before",
+   "start": 111.74,
+   "end": 112.3
+  },
+  {
+   "w": "it",
+   "start": 112.3,
+   "end": 112.48
+  },
+  {
+   "w": "sets",
+   "start": 112.48,
+   "end": 112.64
+  },
+  {
+   "w": "off",
+   "start": 112.64,
+   "end": 112.94
+  },
+  {
+   "w": "on",
+   "start": 112.94,
+   "end": 113.16
+  },
+  {
+   "w": "the",
+   "start": 113.16,
+   "end": 113.24
+  },
+  {
+   "w": "next",
+   "start": 113.24,
+   "end": 113.4
+  },
+  {
+   "w": "stretch.",
+   "start": 113.4,
+   "end": 113.7
+  },
+  {
+   "w": "And",
+   "start": 114.36,
+   "end": 114.48
+  },
+  {
+   "w": "it",
+   "start": 114.48,
+   "end": 114.56
+  },
+  {
+   "w": "does",
+   "start": 114.56,
+   "end": 114.74
+  },
+  {
+   "w": "that",
+   "start": 114.74,
+   "end": 115.02
+  },
+  {
+   "w": "without",
+   "start": 115.02,
+   "end": 115.26
+  },
+  {
+   "w": "ever",
+   "start": 115.26,
+   "end": 115.86
+  },
+  {
+   "w": "turning",
+   "start": 115.86,
+   "end": 116.12
+  },
+  {
+   "w": "the",
+   "start": 116.12,
+   "end": 116.34
+  },
+  {
+   "w": "light",
+   "start": 116.34,
+   "end": 116.56
+  },
+  {
+   "w": "into",
+   "start": 116.56,
+   "end": 116.86
+  },
+  {
+   "w": "electricity.",
+   "start": 116.86,
+   "end": 117.14
+  },
+  {
+   "w": "The",
+   "start": 118.14,
+   "end": 118.26
+  },
+  {
+   "w": "trick",
+   "start": 118.26,
+   "end": 118.5
+  },
+  {
+   "w": "is",
+   "start": 118.5,
+   "end": 118.92
+  },
+  {
+   "w": "a",
+   "start": 118.92,
+   "end": 119.02
+  },
+  {
+   "w": "stretch",
+   "start": 119.02,
+   "end": 119.3
+  },
+  {
+   "w": "of",
+   "start": 119.3,
+   "end": 119.54
+  },
+  {
+   "w": "special",
+   "start": 119.54,
+   "end": 119.96
+  },
+  {
+   "w": "glass",
+   "start": 119.96,
+   "end": 120.26
+  },
+  {
+   "w": "fiber,",
+   "start": 120.26,
+   "end": 120.7
+  },
+  {
+   "w": "with",
+   "start": 121.14,
+   "end": 121.3
+  },
+  {
+   "w": "a",
+   "start": 121.3,
+   "end": 121.38
+  },
+  {
+   "w": "trace",
+   "start": 121.38,
+   "end": 121.64
+  },
+  {
+   "w": "of",
+   "start": 121.64,
+   "end": 121.9
+  },
+  {
+   "w": "an",
+   "start": 121.9,
+   "end": 121.98
+  },
+  {
+   "w": "element",
+   "start": 121.98,
+   "end": 122.24
+  },
+  {
+   "w": "called",
+   "start": 122.24,
+   "end": 122.6
+  },
+  {
+   "w": "Herbium",
+   "start": 122.6,
+   "end": 123.16
+  },
+  {
+   "w": "mixed",
+   "start": 123.16,
+   "end": 123.4
+  },
+  {
+   "w": "in.",
+   "start": 123.4,
+   "end": 123.7
+  },
+  {
+   "w": "A",
+   "start": 124.26,
+   "end": 124.36
+  },
+  {
+   "w": "small",
+   "start": 124.36,
+   "end": 124.58
+  },
+  {
+   "w": "laser",
+   "start": 124.58,
+   "end": 124.98
+  },
+  {
+   "w": "pumps",
+   "start": 124.98,
+   "end": 125.4
+  },
+  {
+   "w": "energy",
+   "start": 125.4,
+   "end": 125.76
+  },
+  {
+   "w": "into",
+   "start": 125.76,
+   "end": 126.2
+  },
+  {
+   "w": "it,",
+   "start": 126.2,
+   "end": 126.38
+  },
+  {
+   "w": "and",
+   "start": 126.66,
+   "end": 126.8
+  },
+  {
+   "w": "the",
+   "start": 126.8,
+   "end": 126.92
+  },
+  {
+   "w": "light",
+   "start": 126.92,
+   "end": 127.12
+  },
+  {
+   "w": "passing",
+   "start": 127.12,
+   "end": 127.38
+  },
+  {
+   "w": "through",
+   "start": 127.38,
+   "end": 127.86
+  },
+  {
+   "w": "comes",
+   "start": 127.86,
+   "end": 128.24
+  },
+  {
+   "w": "out",
+   "start": 128.24,
+   "end": 128.48
+  },
+  {
+   "w": "stronger.",
+   "start": 128.48,
+   "end": 128.82
+  },
+  {
+   "w": "But",
+   "start": 129.64,
+   "end": 129.72
+  },
+  {
+   "w": "all",
+   "start": 129.72,
+   "end": 130.1
+  },
+  {
+   "w": "those",
+   "start": 130.1,
+   "end": 130.24
+  },
+  {
+   "w": "amplifiers",
+   "start": 130.24,
+   "end": 130.94
+  },
+  {
+   "w": "need",
+   "start": 130.94,
+   "end": 131.18
+  },
+  {
+   "w": "power.",
+   "start": 131.18,
+   "end": 131.5
+  },
+  {
+   "w": "That's",
+   "start": 132.4,
+   "end": 132.74
+  },
+  {
+   "w": "what",
+   "start": 132.74,
+   "end": 132.88
+  },
+  {
+   "w": "the",
+   "start": 132.88,
+   "end": 132.98
+  },
+  {
+   "w": "copper",
+   "start": 132.98,
+   "end": 133.12
+  },
+  {
+   "w": "is",
+   "start": 133.12,
+   "end": 133.46
+  },
+  {
+   "w": "for.",
+   "start": 133.46,
+   "end": 133.64
+  },
+  {
+   "w": "Machines",
+   "start": 134.24,
+   "end": 134.46
+  },
+  {
+   "w": "on",
+   "start": 134.46,
+   "end": 134.84
+  },
+  {
+   "w": "the",
+   "start": 134.84,
+   "end": 134.96
+  },
+  {
+   "w": "shore",
+   "start": 134.96,
+   "end": 135.2
+  },
+  {
+   "w": "send",
+   "start": 135.2,
+   "end": 135.6
+  },
+  {
+   "w": "electricity",
+   "start": 135.6,
+   "end": 136.0
+  },
+  {
+   "w": "down",
+   "start": 136.0,
+   "end": 136.56
+  },
+  {
+   "w": "the",
+   "start": 136.56,
+   "end": 136.78
+  },
+  {
+   "w": "cable,",
+   "start": 136.78,
+   "end": 137.0
+  },
+  {
+   "w": "at",
+   "start": 137.0,
+   "end": 137.5
+  },
+  {
+   "w": "up",
+   "start": 137.5,
+   "end": 137.64
+  },
+  {
+   "w": "to",
+   "start": 137.64,
+   "end": 137.74
+  },
+  {
+   "w": "15",
+   "start": 137.74,
+   "end": 138.14
+  },
+  {
+   "w": ",000",
+   "start": 138.14,
+   "end": 138.98
+  },
+  {
+   "w": "volts,",
+   "start": 138.98,
+   "end": 139.22
+  },
+  {
+   "w": "to",
+   "start": 139.64,
+   "end": 139.84
+  },
+  {
+   "w": "power",
+   "start": 139.84,
+   "end": 140.08
+  },
+  {
+   "w": "every",
+   "start": 140.08,
+   "end": 140.4
+  },
+  {
+   "w": "repeater",
+   "start": 140.4,
+   "end": 141.0
+  },
+  {
+   "w": "along",
+   "start": 141.0,
+   "end": 141.32
+  },
+  {
+   "w": "the",
+   "start": 141.32,
+   "end": 141.52
+  },
+  {
+   "w": "way.",
+   "start": 141.52,
+   "end": 141.72
+  },
+  {
+   "w": "A",
+   "start": 142.34,
+   "end": 142.44
+  },
+  {
+   "w": "cable",
+   "start": 142.44,
+   "end": 142.68
+  },
+  {
+   "w": "across",
+   "start": 142.68,
+   "end": 142.98
+  },
+  {
+   "w": "the",
+   "start": 142.98,
+   "end": 143.22
+  },
+  {
+   "w": "Pacific",
+   "start": 143.22,
+   "end": 143.52
+  },
+  {
+   "w": "has",
+   "start": 143.52,
+   "end": 144.02
+  },
+  {
+   "w": "around",
+   "start": 144.02,
+   "end": 144.24
+  },
+  {
+   "w": "150",
+   "start": 144.24,
+   "end": 144.84
+  },
+  {
+   "w": "to",
+   "start": 144.84,
+   "end": 145.62
+  },
+  {
+   "w": "180",
+   "start": 145.62,
+   "end": 146.36
+  },
+  {
+   "w": "of",
+   "start": 146.36,
+   "end": 146.8
+  },
+  {
+   "w": "them.",
+   "start": 146.8,
+   "end": 147.0
+  },
+  {
+   "w": "And",
+   "start": 147.3,
+   "end": 147.4
+  },
+  {
+   "w": "the",
+   "start": 147.4,
+   "end": 147.52
+  },
+  {
+   "w": "whole",
+   "start": 147.52,
+   "end": 147.72
+  },
+  {
+   "w": "system",
+   "start": 147.72,
+   "end": 148.06
+  },
+  {
+   "w": "is",
+   "start": 148.06,
+   "end": 148.44
+  },
+  {
+   "w": "built",
+   "start": 148.44,
+   "end": 148.7
+  },
+  {
+   "w": "to",
+   "start": 148.7,
+   "end": 148.86
+  },
+  {
+   "w": "last",
+   "start": 148.86,
+   "end": 149.06
+  },
+  {
+   "w": "at",
+   "start": 149.06,
+   "end": 149.36
+  },
+  {
+   "w": "least",
+   "start": 149.36,
+   "end": 149.66
+  },
+  {
+   "w": "25",
+   "start": 149.66,
+   "end": 150.18
+  },
+  {
+   "w": "years.",
+   "start": 150.18,
+   "end": 150.8
+  },
+  {
+   "w": "Down",
+   "start": 151.36,
+   "end": 151.64
+  },
+  {
+   "w": "on",
+   "start": 151.64,
+   "end": 151.9
+  },
+  {
+   "w": "the",
+   "start": 151.9,
+   "end": 152.0
+  },
+  {
+   "w": "seafloor.",
+   "start": 152.0,
+   "end": 152.6
+  },
+  {
+   "w": "Later,",
+   "start": 153.06,
+   "end": 153.42
+  },
+  {
+   "w": "we'll",
+   "start": 153.74,
+   "end": 153.96
+  },
+  {
+   "w": "see",
+   "start": 153.96,
+   "end": 154.12
+  },
+  {
+   "w": "what",
+   "start": 154.12,
+   "end": 154.26
+  },
+  {
+   "w": "happened",
+   "start": 154.26,
+   "end": 154.62
+  },
+  {
+   "w": "when",
+   "start": 154.62,
+   "end": 154.92
+  },
+  {
+   "w": "one",
+   "start": 154.92,
+   "end": 155.14
+  },
+  {
+   "w": "of",
+   "start": 155.14,
+   "end": 155.3
+  },
+  {
+   "w": "these",
+   "start": 155.3,
+   "end": 155.42
+  },
+  {
+   "w": "cables",
+   "start": 155.42,
+   "end": 155.68
+  },
+  {
+   "w": "met",
+   "start": 155.68,
+   "end": 156.18
+  },
+  {
+   "w": "an",
+   "start": 156.18,
+   "end": 156.4
+  },
+  {
+   "w": "underwater",
+   "start": 156.4,
+   "end": 156.8
+  },
+  {
+   "w": "volcano.",
+   "start": 156.8,
+   "end": 157.48
+  },
+  {
+   "w": "So,",
+   "start": 158.36,
+   "end": 158.6
+  },
+  {
+   "w": "how",
+   "start": 158.8,
+   "end": 159.06
+  },
+  {
+   "w": "do",
+   "start": 159.06,
+   "end": 159.14
+  },
+  {
+   "w": "you",
+   "start": 159.14,
+   "end": 159.22
+  },
+  {
+   "w": "lay",
+   "start": 159.22,
+   "end": 159.4
+  },
+  {
+   "w": "a",
+   "start": 159.4,
+   "end": 159.52
+  },
+  {
+   "w": "cable",
+   "start": 159.52,
+   "end": 159.96
+  },
+  {
+   "w": "across",
+   "start": 159.96,
+   "end": 160.32
+  },
+  {
+   "w": "an",
+   "start": 160.32,
+   "end": 160.56
+  },
+  {
+   "w": "ocean?",
+   "start": 160.56,
+   "end": 160.74
+  },
+  {
+   "w": "With",
+   "start": 161.58,
+   "end": 161.7
+  },
+  {
+   "w": "a",
+   "start": 161.7,
+   "end": 161.8
+  },
+  {
+   "w": "ship",
+   "start": 161.8,
+   "end": 162.02
+  },
+  {
+   "w": "like",
+   "start": 162.02,
+   "end": 162.4
+  },
+  {
+   "w": "this",
+   "start": 162.4,
+   "end": 162.66
+  },
+  {
+   "w": "one,",
+   "start": 162.66,
+   "end": 162.88
+  },
+  {
+   "w": "one",
+   "start": 163.28,
+   "end": 163.5
+  },
+  {
+   "w": "of",
+   "start": 163.5,
+   "end": 163.62
+  },
+  {
+   "w": "the",
+   "start": 163.62,
+   "end": 163.72
+  },
+  {
+   "w": "biggest,",
+   "start": 163.72,
+   "end": 164.06
+  },
+  {
+   "w": "the",
+   "start": 164.44,
+   "end": 164.66
+  },
+  {
+   "w": "Reliance,",
+   "start": 164.66,
+   "end": 165.1
+  },
+  {
+   "w": "can",
+   "start": 165.1,
+   "end": 165.72
+  },
+  {
+   "w": "carry",
+   "start": 165.72,
+   "end": 166.04
+  },
+  {
+   "w": "enough",
+   "start": 166.04,
+   "end": 166.3
+  },
+  {
+   "w": "cable",
+   "start": 166.3,
+   "end": 166.6
+  },
+  {
+   "w": "to",
+   "start": 166.6,
+   "end": 166.98
+  },
+  {
+   "w": "cross",
+   "start": 166.98,
+   "end": 167.18
+  },
+  {
+   "w": "-",
+   "start": 167.18,
+   "end": 167.32
+  }
+ ]
+}

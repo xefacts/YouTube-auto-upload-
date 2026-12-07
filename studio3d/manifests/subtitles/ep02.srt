@@ -1,0 +1,216 @@
+1
+00:00:00,180 --> 00:00:02,116
+From then on, the contents of every
+
+2
+00:00:02,116 --> 00:00:04,052
+packet are scrambled so only the two
+
+3
+00:00:04,052 --> 00:00:05,159
+ends can read them.
+
+4
+00:00:05,580 --> 00:00:07,823
+The address label stays readable so routers
+
+5
+00:00:07,823 --> 00:00:10,066
+can still sort it, but no one
+
+6
+00:00:10,066 --> 00:00:12,309
+along the way, not even your internet
+
+7
+00:00:12,309 --> 00:00:14,552
+provider, can read or secretly alter what
+
+8
+00:00:14,552 --> 00:00:15,193
+is inside.
+
+9
+00:00:15,613 --> 00:00:18,220
+Those routers belong to thousands of separate
+
+10
+00:00:18,220 --> 00:00:20,827
+networks. The internet is all of them
+
+11
+00:00:20,827 --> 00:00:23,434
+joined together, meeting inside buildings called internet
+
+12
+00:00:23,434 --> 00:00:23,806
+exchanges.
+
+13
+00:00:24,247 --> 00:00:26,445
+Every packet finds its own path. If
+
+14
+00:00:26,445 --> 00:00:28,644
+a router fails or a line is
+
+15
+00:00:28,644 --> 00:00:30,843
+cut, the network rearranges itself and traffic
+
+16
+00:00:30,843 --> 00:00:32,100
+flows another way around.
+
+17
+00:00:32,547 --> 00:00:34,539
+That resilience was the plan from the
+
+18
+00:00:34,539 --> 00:00:36,532
+start, in a research network designed to
+
+19
+00:00:36,532 --> 00:00:38,524
+keep working even when parts of it
+
+20
+00:00:38,524 --> 00:00:39,093
+were lost.
+
+21
+00:00:39,547 --> 00:00:41,835
+So how does your message cross an
+
+22
+00:00:41,835 --> 00:00:44,122
+ocean? Not by satellite. Satellites carry less
+
+23
+00:00:44,122 --> 00:00:46,410
+than half of one percent of international
+
+24
+00:00:46,410 --> 00:00:46,737
+capacity.
+
+25
+00:00:47,180 --> 00:00:49,878
+At comparable prices, satellite capacity cost about
+
+26
+00:00:49,878 --> 00:00:52,575
+fifty times as much as cable, though
+
+27
+00:00:52,575 --> 00:00:55,273
+satellites remain vital where no cable reaches.
+
+28
+00:00:55,713 --> 00:00:57,846
+To reach another continent, there is almost
+
+29
+00:00:57,846 --> 00:00:59,979
+always one way across: a cable under
+
+30
+00:00:59,979 --> 00:01:02,113
+the sea. So your message heads for
+
+31
+00:01:02,113 --> 00:01:02,722
+the coast.
+
+32
+00:01:03,147 --> 00:01:05,103
+Near the beach sits a landing station,
+
+33
+00:01:05,103 --> 00:01:07,059
+where land cables meet the submarine cable
+
+34
+00:01:07,059 --> 00:01:09,015
+and where power for the entire crossing
+
+35
+00:01:09,015 --> 00:01:09,853
+is fed in.
+
+36
+00:01:10,280 --> 00:01:12,071
+When a new cable arrives, its end
+
+37
+00:01:12,071 --> 00:01:13,863
+is floated ashore from the ship, then
+
+38
+00:01:13,863 --> 00:01:15,654
+buried beneath the sand so you never
+
+39
+00:01:15,654 --> 00:01:16,934
+see it on the beach.
+
+40
+00:01:17,380 --> 00:01:19,654
+Close to shore, fishing gear and anchors
+
+41
+00:01:19,654 --> 00:01:21,929
+are a constant threat, so the cable
+
+42
+00:01:21,929 --> 00:01:24,203
+wears extra armor: steel wires wrapped around
+
+43
+00:01:24,203 --> 00:01:24,853
+the outside.
+
+44
+00:01:25,280 --> 00:01:27,116
+A ship tows a plow along the
+
+45
+00:01:27,116 --> 00:01:28,952
+sea floor, cutting a trench up to
+
+46
+00:01:28,952 --> 00:01:30,788
+six and a half feet deep, laying
+
+47
+00:01:30,788 --> 00:01:32,623
+the cable inside, and letting the sand
+
+48
+00:01:32,623 --> 00:01:33,673
+fall back over it.
+
+49
+00:01:34,113 --> 00:01:36,426
+Beyond about five thousand feet of water,
+
+50
+00:01:36,426 --> 00:01:38,739
+fishing and anchoring fade away, and the
+
+51
+00:01:38,739 --> 00:01:41,052
+cable rests directly on the ocean floor.
+
+52
+00:01:41,480 --> 00:01:43,556
+Across parts of the Pacific it lies
+
+53
+00:01:43,556 --> 00:01:45,633
+five miles down. And down here, it
+
+54
+00:01:45,633 --> 00:01:47,709
+is barely wider than a garden hose.
+

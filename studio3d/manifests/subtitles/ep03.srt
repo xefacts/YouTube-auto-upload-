@@ -1,0 +1,176 @@
+1
+00:00:00,180 --> 00:00:02,375
+About three quarters of an inch across,
+
+2
+00:00:02,375 --> 00:00:04,570
+or two centimeters. Let's cut it open.
+
+3
+00:00:05,013 --> 00:00:07,357
+Outside is a polyethylene jacket, then a
+
+4
+00:00:07,357 --> 00:00:09,701
+copper tube, a wrap of steel wires
+
+5
+00:00:09,701 --> 00:00:12,044
+for strength, and a central tube filled
+
+6
+00:00:12,044 --> 00:00:13,049
+with water-blocking gel.
+
+7
+00:00:13,480 --> 00:00:15,370
+Inside that tube are the optical fibers.
+
+8
+00:00:15,370 --> 00:00:17,260
+A cable like this carries up to
+
+9
+00:00:17,260 --> 00:00:19,150
+sixteen of them, each roughly as thin
+
+10
+00:00:19,150 --> 00:00:20,229
+as a human hair.
+
+11
+00:00:20,680 --> 00:00:22,733
+How does light stay inside? The glass
+
+12
+00:00:22,733 --> 00:00:24,786
+has a core surrounded by cladding that
+
+13
+00:00:24,786 --> 00:00:26,839
+bends light less, so grazing rays reflect
+
+14
+00:00:26,839 --> 00:00:28,012
+back in like mirrors.
+
+15
+00:00:28,447 --> 00:00:30,733
+The light is infrared, invisible to our
+
+16
+00:00:30,733 --> 00:00:33,020
+eyes; we have made it glow. Inside
+
+17
+00:00:33,020 --> 00:00:35,306
+glass it travels at about one hundred
+
+18
+00:00:35,306 --> 00:00:37,593
+twenty-seven thousand miles per second, two-thirds of
+
+19
+00:00:37,593 --> 00:00:38,900
+its speed in space.
+
+20
+00:00:39,347 --> 00:00:41,569
+One fiber carries many signals at once,
+
+21
+00:00:41,569 --> 00:00:43,791
+each on its own wavelength of light,
+
+22
+00:00:43,791 --> 00:00:45,378
+like a slightly different color.
+
+23
+00:00:45,813 --> 00:00:48,064
+A single modern cable like Marea could
+
+24
+00:00:48,064 --> 00:00:50,315
+theoretically carry more than forty million high-definition
+
+25
+00:00:50,315 --> 00:00:51,922
+videos at the same time.
+
+26
+00:00:52,347 --> 00:00:54,772
+But even ultra-clear glass absorbs a little
+
+27
+00:00:54,772 --> 00:00:57,197
+light. After about thirty-seven miles, most of
+
+28
+00:00:57,197 --> 00:00:58,583
+the signal has faded.
+
+29
+00:00:59,013 --> 00:01:01,523
+So again and again, the cable runs
+
+30
+00:01:01,523 --> 00:01:04,032
+through a repeater. Inside are optical amplifiers,
+
+31
+00:01:04,032 --> 00:01:06,542
+one per fiber, boosting the light without
+
+32
+00:01:06,542 --> 00:01:07,976
+converting it to electricity.
+
+33
+00:01:08,413 --> 00:01:10,761
+A pump laser feeds energy into erbium-doped
+
+34
+00:01:10,761 --> 00:01:13,109
+fiber. All those amplifiers need power, sent
+
+35
+00:01:13,109 --> 00:01:15,456
+down the copper tube from shore at
+
+36
+00:01:15,456 --> 00:01:17,133
+up to fifteen thousand volts.
+
+37
+00:01:17,580 --> 00:01:19,683
+A trans-Pacific cable has around one hundred
+
+38
+00:01:19,683 --> 00:01:21,785
+fifty to one hundred eighty repeaters, built
+
+39
+00:01:21,785 --> 00:01:23,888
+to last at least twenty-five years on
+
+40
+00:01:23,888 --> 00:01:24,489
+the seabed.
+
+41
+00:01:24,913 --> 00:01:26,821
+And how do you lay a cable
+
+42
+00:01:26,821 --> 00:01:28,728
+across an ocean? With a specialized ship
+
+43
+00:01:28,728 --> 00:01:30,635
+like the Reliance, which can carry enough
+
+44
+00:01:30,635 --> 00:01:32,270
+cable to span an entire ocean.
+

@@ -1,0 +1,167 @@
+name: Studio3D Parallel Render Farm
+
+on:
+  workflow_dispatch:
+    inputs:
+      workers:
+        description: "Number of parallel render workers (matrix jobs)"
+        required: true
+        default: "120"
+      samples:
+        description: "Cycles samples per pixel (adaptive + OIDN FAST)"
+        required: true
+        default: "8"
+      chunk_size:
+        description: "Frames per stateless render chunk"
+        required: true
+        default: "40"
+      max_parallel:
+        description: "Concurrent render jobs cap (free tier = 20)"
+        required: true
+        default: "20"
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      workers_json: ${{ steps.plan.outputs.workers_json }}
+      max_parallel: ${{ steps.plan.outputs.max_parallel }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - id: plan
+        name: Build load-balanced chunk schedule
+        run: |
+          python -m studio3d.farm --plan ${{ inputs.workers }} --chunk-size ${{ inputs.chunk_size }}
+          python - << 'EOF'
+          import json, os
+          from pathlib import Path
+          p = json.loads(Path("studio3d/manifests/chunk_plan.json").read_text())
+          nonempty = [i for i, b in enumerate(p["workers"]) if b]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write("workers_json=" + json.dumps(nonempty) + "\n")
+              fh.write(f"max_parallel={max(1, int('${{ inputs.max_parallel }}'))}\n")
+          print(f"Planned {p['total_chunks']} chunks / {p['total_frames']} frames across {len(nonempty)} workers "
+                f"(load {p['min_worker_weight']}..{p['max_worker_weight']})")
+          EOF
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.max_parallel) }}
+      matrix:
+        worker: ${{ fromJSON(needs.plan.outputs.workers_json) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install headless X11/GL runtime libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libxext6
+      - name: Install Blender bpy + encoder deps
+        run: |
+          python -m pip install --upgrade pip -q
+          pip install -q bpy==4.5.17 numpy==1.26.4 pillow imageio-ffmpeg opencv-python-headless==4.10.0.84
+      - name: Render assigned chunks (worker ${{ matrix.worker }})
+        run: |
+          python -m studio3d.farm --worker ${{ matrix.worker }} \
+            --samples ${{ inputs.samples }} --out artifacts/render
+      - name: Upload rendered chunks
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunks-w${{ matrix.worker }}
+          path: |
+            artifacts/render/chunks/*.mp4
+            artifacts/render/logs/worker_*_summary.json
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 3
+
+  blends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        ep: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install headless X11/GL runtime libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libxext6
+      - name: Install Blender bpy
+        run: |
+          pip install -q bpy==4.5.17 numpy==1.26.4 pillow imageio-ffmpeg opencv-python-headless==4.10.0.84
+      - name: Export packed .blend projects for Episode ${{ matrix.ep }}
+        run: |
+          python -m studio3d.farm --blends --ep ${{ matrix.ep }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blend-projects-ep${{ matrix.ep }}
+          path: artifacts/blends/ep${{ matrix.ep }}_*.blend
+          compression-level: 1
+          retention-days: 7
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install assemble deps
+        run: |
+          pip install -q numpy==1.26.4 pillow imageio-ffmpeg opencv-python-headless==4.10.0.84
+      - name: Restore chunk plan from plan job inputs
+        run: |
+          python -m studio3d.farm --plan ${{ inputs.workers }} --chunk-size ${{ inputs.chunk_size }} > /dev/null
+      - name: Download all rendered chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunks-w*
+          path: artifacts/render/chunks
+          merge-multiple: true
+      - name: Stitch episodes, mux master audio & run full-video QA
+        run: |
+          mkdir -p artifacts/final/subtitles
+          cp studio3d/manifests/subtitles/*.srt artifacts/final/subtitles/
+          python -m studio3d.assemble_episode --ep 0 --chunks artifacts/render/chunks --out artifacts/final
+      - name: Upload final 720p episodes + QA + thumbnails + metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-episodes
+          path: |
+            artifacts/final/*.mp4
+            artifacts/final/*.jpg
+            artifacts/final/*.json
+            artifacts/final/subtitles/*.srt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

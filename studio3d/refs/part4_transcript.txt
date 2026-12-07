@@ -1,0 +1,26 @@
+[  0.00 -   6.76] the Atlantic. First, surveys map the route to steer clear of danger. Then, in deep water,
+[  7.26 -  12.72] the cable is lowered from the ship and settles into the dips and rises of the seafloor. An
+[ 12.72 -  17.84] engineer on board keeps adjusting the ship's speed and the cable's tension so it lies just
+[ 17.84 -  23.58] right. People have been doing this for a long time. The first lasting cable across the Atlantic
+[ 23.58 -  31.28] linked Canada and Ireland in 1866 for the telegraph. The first one made of glass came in 1988,
+[ 31.84 -  37.46] just as the internet was taking shape. Today, there are more than 600 cables like this,
+[ 37.84 -  44.00] in service or planned. Late end to end, the ones in service would wrap around the earth about 37
+[ 44.00 -  51.68] times, and some go a very long way. A cable called Two Africa lands in 33 countries,
+[ 51.68 -  57.72] and it's longer than the distance around the earth. How can one cable reach that many places?
+[ 58.50 -  64.74] Along the way, it splits, at boxes on the seafloor called branching units. Each one sends some of
+[ 64.74 -  70.98] those colors of light off to a nearby country, and lets the rest carry straight on. So who pays for
+[ 70.98 -  77.28] all this? Cables used to be owned mostly by groups of phone companies. Now, tech companies like
+[ 77.28 -  83.50] Google, Meta, Microsoft, and Amazon are major investors, too. Over the past nine years,
+[ 83.76 -  90.34] new cables have cost over $2 billion a year. With so many cables, breaks are common,
+[ 90.88 -  96.64] roughly 200 a year. You may have heard that sharks bite through them. Sharks have bitten a few
+[ 96.64 - 104.48] cables in the past, but from 2007 to 2014, fish bites, sharks included, caused zero cable faults.
+[105.00 - 111.70] So the sharks are off the hook. The real culprits are people. Fishing boats dragging gear along the
+[111.70 - 119.10] bottom, and ships dragging their anchors caused two-thirds of all faults. In 2002, a container ship
+[119.10 - 124.30] was sailing from Philadelphia to New York through a gale. The captain thought the wind was slowing
+[124.30 - 130.98] the ship down. In fact, its anchor was dragging along the seafloor. It cut three of the four cables,
+[130.98 - 137.36] then linking the United States to Europe. Nature breaks them, too. Underwater avalanches of sand
+[137.36 - 144.90] and mud can race down the slopes. In 2020, one off West Africa traveled more than 620 miles,
+[145.30 - 151.80] or 1,000 kilometers into the deep sea and broke several cables. The internet slowed down from Nigeria
+[151.80 - 158.18] to South Africa. Why don't we usually notice? It's the same idea as the routers. There's usually
+[158.18 - 163.92] another way. Most networks spread their traffic across many cables. If one breaks,
+[164.48 - 166.96] the others carry on while it's fixed. Then,
