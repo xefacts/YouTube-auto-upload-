@@ -27,6 +27,16 @@ on:
         description: "Also export packed .blend project files"
         required: true
         default: "true"
+  push:
+    branches:
+      - arena/f9337097-youtube-auto-upload
+    paths:
+      - "studio3d/triggers/smoke.json"
+      - "studio3d/triggers/full.json"
+
+concurrency:
+  group: studio3d-render-farm-${{ github.ref_name }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -39,16 +49,39 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       workers_json: ${{ steps.plan.outputs.workers_json }}
-      max_parallel: ${{ steps.plan.outputs.max_parallel }}
+      workers: ${{ steps.cfg.outputs.workers }}
+      max_parallel: ${{ steps.cfg.outputs.max_parallel }}
+      samples: ${{ steps.cfg.outputs.samples }}
+      chunk_size: ${{ steps.cfg.outputs.chunk_size }}
+      smoke_chunks: ${{ steps.cfg.outputs.smoke_chunks }}
+      export_blends: ${{ steps.cfg.outputs.export_blends }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
+      - id: cfg
+        name: Resolve run parameters
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            if git diff --name-only HEAD~1 HEAD | grep -q "triggers/smoke.json"; then
+              WORKERS=2; SAMPLES=6; CHUNK=12; MAXP=2; SMOKE=1; BLENDS=false
+            else
+              WORKERS=120; SAMPLES=8; CHUNK=40; MAXP=20; SMOKE=0; BLENDS=true
+            fi
+          else
+            WORKERS="${{ inputs.workers }}"; SAMPLES="${{ inputs.samples }}"; CHUNK="${{ inputs.chunk_size }}"
+            MAXP="${{ inputs.max_parallel }}"; SMOKE="${{ inputs.smoke_chunks }}"; BLENDS="${{ inputs.export_blends }}"
+          fi
+          {
+            echo "workers=$WORKERS"; echo "samples=$SAMPLES"; echo "chunk_size=$CHUNK"
+            echo "max_parallel=$MAXP"; echo "smoke_chunks=$SMOKE"; echo "export_blends=$BLENDS"
+          } >> "$GITHUB_OUTPUT"
+          echo "Resolved: workers=$WORKERS samples=$SAMPLES chunk=$CHUNK max_parallel=$MAXP smoke=$SMOKE blends=$BLENDS"
       - id: plan
         name: Build load-balanced chunk schedule
         run: |
-          python -m studio3d.farm --plan ${{ inputs.workers }} --chunk-size ${{ inputs.chunk_size }}
+          python -m studio3d.farm --plan "${{ steps.cfg.outputs.workers }}" --chunk-size "${{ steps.cfg.outputs.chunk_size }}"
           python - << 'EOF'
           import json, os
           from pathlib import Path
@@ -56,7 +89,6 @@ jobs:
           nonempty = [i for i, b in enumerate(p["workers"]) if b]
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
               fh.write("workers_json=" + json.dumps(nonempty) + "\n")
-              fh.write(f"max_parallel={max(1, int('${{ inputs.max_parallel }}'))}\n")
           print(f"Planned {p['total_chunks']} chunks / {p['total_frames']} frames across {len(nonempty)} workers "
                 f"(load {p['min_worker_weight']}..{p['max_worker_weight']})")
           EOF
@@ -65,7 +97,6 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(needs.plan.outputs.max_parallel) }}
@@ -89,9 +120,10 @@ jobs:
       - name: Render assigned chunks (worker ${{ matrix.worker }})
         run: |
           python -m studio3d.farm --worker ${{ matrix.worker }} \
-            --samples ${{ inputs.samples }} --max-chunks ${{ inputs.smoke_chunks }} --out artifacts/render
+            --samples ${{ needs.plan.outputs.samples }} \
+            --max-chunks ${{ needs.plan.outputs.smoke_chunks }} \
+            --out artifacts/render
       - name: Upload rendered chunks
-        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: chunks-w${{ matrix.worker }}
@@ -103,9 +135,10 @@ jobs:
           retention-days: 3
 
   blends:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    if: ${{ inputs.export_blends == 'true' }}
+    if: ${{ needs.plan.outputs.export_blends == 'true' }}
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -136,10 +169,10 @@ jobs:
           retention-days: 7
 
   assemble:
-    needs: render
+    needs: [plan, render]
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    if: ${{ inputs.smoke_chunks == '0' }}
+    if: ${{ needs.plan.outputs.smoke_chunks == '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -149,9 +182,9 @@ jobs:
       - name: Install assemble deps
         run: |
           pip install -q numpy==1.26.4 pillow imageio-ffmpeg opencv-python-headless==4.10.0.84
-      - name: Restore chunk plan from plan job inputs
+      - name: Restore matching chunk plan
         run: |
-          python -m studio3d.farm --plan ${{ inputs.workers }} --chunk-size ${{ inputs.chunk_size }} > /dev/null
+          python -m studio3d.farm --plan "${{ needs.plan.outputs.workers }}" --chunk-size "${{ needs.plan.outputs.chunk_size }}" > /dev/null
       - name: Download all rendered chunks
         uses: actions/download-artifact@v4
         with:
