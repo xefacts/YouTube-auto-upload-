@@ -191,7 +191,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           pattern: chunks-w*
-          path: artifacts/render/chunks
+          path: artifacts/render
           merge-multiple: true
       - name: Stitch episodes, mux master audio & run full-video QA
         run: |

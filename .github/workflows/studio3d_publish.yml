@@ -4,9 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: "Render farm run ID whose final-episodes artifact to publish"
+        description: "Render farm run ID whose chunks/final-episodes to assemble & publish"
         required: true
         default: "47743553464"
+      workers:
+        description: "Worker count used by the source render farm plan"
+        required: true
+        default: "120"
+      chunk_size:
+        description: "Chunk size used by the source render farm plan"
+        required: true
+        default: "40"
   push:
     branches:
       - arena/f9337097-youtube-auto-upload
@@ -20,7 +28,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON || secrets.GOOGLE_CREDENTIALS_JSON }}
@@ -34,37 +42,100 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Resolve source render run ID
+      - name: Resolve source render parameters
         id: src
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            RID=$(python -c "import json; print(json.load(open('studio3d/triggers/publish.json'))['run_id'])")
+            eval "$(python - <<'EOF'
+import json
+d = json.load(open("studio3d/triggers/publish.json"))
+print(f"RID={d['run_id']}")
+print(f"WORKERS={d.get('workers', 120)}")
+print(f"CHUNK={d.get('chunk_size', 40)}")
+EOF
+)"
           else
             RID="${{ inputs.run_id }}"
+            WORKERS="${{ inputs.workers }}"
+            CHUNK="${{ inputs.chunk_size }}"
           fi
           echo "run_id=$RID" >> "$GITHUB_OUTPUT"
-          echo "Publishing artifacts from render run $RID"
+          echo "workers=$WORKERS" >> "$GITHUB_OUTPUT"
+          echo "chunk_size=$CHUNK" >> "$GITHUB_OUTPUT"
+          echo "Publishing from render run $RID (workers=$WORKERS, chunk=$CHUNK)"
+      - name: Install assemble, QA & Drive delivery deps
+        run: |
+          pip install -q google-api-core==2.33.0 google-api-python-client==2.201.0 google-auth==2.61.0 \
+            google-auth-httplib2==0.4.4 googleapis-common-protos==1.75.0 requests==2.34.2 \
+            numpy==1.26.4 pillow imageio-ffmpeg opencv-python-headless==4.10.0.84
+      - name: Check whether final-episodes artifact already exists
+        id: art
+        run: |
+          RID="${{ steps.src.outputs.run_id }}"
+          COUNT=$(gh api --paginate "repos/${{ github.repository }}/actions/runs/$RID/artifacts?per_page=100" \
+            --jq '[.artifacts[] | select(.name=="final-episodes" and .expired==false)] | length' | tail -n 1)
+          COUNT=${COUNT:-0}
+          echo "has_final=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "final-episodes artifacts present: $COUNT"
       - name: Download final-episodes artifact from render run
+        if: steps.art.outputs.has_final != '0'
         uses: actions/download-artifact@v4
         with:
           name: final-episodes
           run-id: ${{ steps.src.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: dist_final
-      - name: Flatten subtitles folder into release package
+      - name: Download all rendered chunk artifacts (zero re-render)
+        if: steps.art.outputs.has_final == '0'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunks-w*
+          run-id: ${{ steps.src.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: work_chunks_raw
+          merge-multiple: true
+      - name: Assemble episodes from chunks, mux master audio & run full-video QA
+        if: steps.art.outputs.has_final == '0'
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/render/chunks dist_final/subtitles
+          # upload-artifact preserved 'chunks/' prefix because logs/ shared the artifacts/render root
+          if [ -d work_chunks_raw/chunks ]; then
+            mv work_chunks_raw/chunks/*.mp4 artifacts/render/chunks/
+          else
+            find work_chunks_raw -name "*.mp4" -exec mv -n {} artifacts/render/chunks/ \;
+          fi
+          echo "Chunk MP4 count: $(find artifacts/render/chunks -maxdepth 1 -name '*.mp4' | wc -l)"
+          cp studio3d/manifests/subtitles/*.srt dist_final/subtitles/
+          python -m studio3d.farm --plan "${{ steps.src.outputs.workers }}" --chunk-size "${{ steps.src.outputs.chunk_size }}" > /dev/null
+          python -m studio3d.assemble_episode --ep 0 --chunks artifacts/render/chunks --out dist_final 2>&1 | tee assemble.log
+      - name: Flatten subtitles & clean concat lists from release package
         run: |
           if [ -d dist_final/subtitles ]; then cp dist_final/subtitles/*.srt dist_final/; fi
+          rm -f dist_final/*_concat.txt
           ls -lh dist_final/
-      - name: Install Drive delivery & packaging deps
+      - name: Run QA gate, generate YouTube chapters, upload guide & verify thumbnails
         run: |
-          pip install -q google-api-core==2.33.0 google-api-python-client==2.201.0 google-auth==2.61.0 \
-            google-auth-httplib2==0.4.4 googleapis-common-protos==1.75.0 requests==2.34.2 \
-            numpy==1.26.4 pillow imageio-ffmpeg
-      - name: Run QA gate, generate YouTube chapters & verify thumbnails
-        run: |
-          python -m studio3d.tools.package_metadata --dir dist_final
+          python -m studio3d.tools.package_metadata --dir dist_final 2>&1 | tee package.log
       - name: Upload final MP4s, thumbnails, subtitles & QA to Google Drive + GitHub Release
         run: |
           python -m studio3d.deliver --dir dist_final \
             --pattern "*" --tag studio3d-v1 \
-            --title "Studio3D — How the Internet Actually Works (6-Part 720p 3D Explainer Series)"
+            --title "Studio3D — How the Internet Actually Works (6-Part 720p 3D Explainer Series)" 2>&1 | tee deliver.log
+      - name: Post diagnostics to commit comment if anything failed
+        if: failure()
+        run: |
+          python - <<'EOF'
+import os, subprocess
+from pathlib import Path
+parts = [f"Studio3D publish run `{os.environ['GITHUB_RUN_ID']}` failed. Last log lines:"]
+for name in ("assemble.log", "package.log", "deliver.log"):
+    p = Path(name)
+    if p.exists():
+        tail = "\n".join(p.read_text(errors="replace").splitlines()[-45:])
+        parts.append(f"### {name}\n```\n{tail}\n```")
+body = "\n\n".join(parts)[:60000]
+repo = os.environ["GITHUB_REPOSITORY"]
+sha = os.environ["GITHUB_SHA"]
+subprocess.run(["gh", "api", f"repos/{repo}/commits/{sha}/comments", "-f", f"body={body}"], check=False)
+EOF
