@@ -80,30 +80,21 @@ jobs:
           run-id: ${{ steps.src.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: dist_final
-      - name: Download all rendered chunk artifacts (zero re-render)
+      - name: Download ALL rendered chunk artifacts via paginated gh CLI (zero re-render)
         if: steps.art.outputs.has_final == '0'
-        uses: actions/download-artifact@v4
-        with:
-          pattern: chunks-w*
-          run-id: ${{ steps.src.outputs.run_id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: work_chunks_raw
-          merge-multiple: true
+        run: |
+          # actions/download-artifact caps cross-run artifact listing at 100; gh CLI paginates all 120.
+          gh run download "${{ steps.src.outputs.run_id }}" --pattern "chunks-w*" --dir work_chunks_raw
       - name: Assemble episodes from chunks, mux master audio & run full-video QA
         if: steps.art.outputs.has_final == '0'
         run: |
           set -o pipefail
           mkdir -p artifacts/render/chunks dist_final/subtitles
-          # upload-artifact preserved 'chunks/' prefix because logs/ shared the artifacts/render root
-          if [ -d work_chunks_raw/chunks ]; then
-            mv work_chunks_raw/chunks/*.mp4 artifacts/render/chunks/
-          else
-            find work_chunks_raw -name "*.mp4" -exec mv -n {} artifacts/render/chunks/ \;
-          fi
-          echo "Chunk MP4 count: $(find artifacts/render/chunks -maxdepth 1 -name '*.mp4' | wc -l)"
+          find work_chunks_raw -name "*.mp4" -exec mv -n {} artifacts/render/chunks/ \;
           cp studio3d/manifests/subtitles/*.srt dist_final/subtitles/
           python -m studio3d.farm --plan "${{ steps.src.outputs.workers }}" --chunk-size "${{ steps.src.outputs.chunk_size }}" > /dev/null
-          python -m studio3d.assemble_episode --ep 0 --chunks artifacts/render/chunks --out dist_final 2>&1 | tee assemble.log
+          python -c "import json, pathlib; p=json.load(open('studio3d/manifests/chunk_plan.json')); d=pathlib.Path('artifacts/render/chunks'); ids=[c['id'] for b in p['workers'] for c in b]; miss=[i for i in ids if not (d/f'{i}.mp4').exists()]; print(f'Chunks present: {len(ids)-len(miss)}/{len(ids)}'); assert not miss, f'Missing {len(miss)}: {miss[:10]}'" 2>&1 | tee assemble.log
+          python -m studio3d.assemble_episode --ep 0 --chunks artifacts/render/chunks --out dist_final 2>&1 | tee -a assemble.log
       - name: Flatten subtitles & clean concat lists from release package
         run: |
           if [ -d dist_final/subtitles ]; then cp dist_final/subtitles/*.srt dist_final/; fi

@@ -40,6 +40,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read
 
 env:
   PYTHON_VERSION: "3.11"
@@ -187,12 +188,13 @@ jobs:
       - name: Restore matching chunk plan
         run: |
           python -m studio3d.farm --plan "${{ needs.plan.outputs.workers }}" --chunk-size "${{ needs.plan.outputs.chunk_size }}" > /dev/null
-      - name: Download all rendered chunks
-        uses: actions/download-artifact@v4
-        with:
-          pattern: chunks-w*
-          path: artifacts/render
-          merge-multiple: true
+      - name: Download all rendered chunks (paginated gh CLI handles >100 artifacts)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p artifacts/render/chunks
+          gh run download "${{ github.run_id }}" --pattern "chunks-w*" --dir work_chunks_raw
+          find work_chunks_raw -name "*.mp4" -exec mv -n {} artifacts/render/chunks/ \;
       - name: Stitch episodes, mux master audio & run full-video QA
         run: |
           mkdir -p artifacts/final/subtitles
