@@ -64,7 +64,8 @@ jobs:
         name: Resolve run parameters
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            if git diff --name-only HEAD~1 HEAD | grep -q "triggers/smoke.json"; then
+            CHANGED="$(git diff --name-only HEAD~1 HEAD || true)"
+            if printf '%s\n' "$CHANGED" | grep "triggers/smoke.json" >/dev/null 2>&1; then
               WORKERS=2; SAMPLES=6; CHUNK=12; MAXP=2; SMOKE=1; BLENDS=false
             else
               WORKERS=120; SAMPLES=8; CHUNK=40; MAXP=20; SMOKE=0; BLENDS=true
