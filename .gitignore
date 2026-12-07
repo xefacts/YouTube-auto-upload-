@@ -53,3 +53,7 @@ Thumbs.db
 
 # Existing studio deps
 .studio_deps/
+
+# Local QA pulls from delivered Drive package
+google_drive/ep*_final_contact.jpg
+google_drive/ep*_thumbnail.jpg
