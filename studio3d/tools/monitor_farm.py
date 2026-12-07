@@ -10,11 +10,10 @@ from collections import Counter
 def main():
     run_id = sys.argv[1] if len(sys.argv) > 1 else "47743553464"
     raw = subprocess.check_output(
-        ["gh", "api", f"repos/xefacts/YouTube-auto-upload-/actions/runs/{run_id}/jobs?per_page=200"],
+        ["gh", "api", "--paginate", "--jq", ".jobs[]", f"repos/xefacts/YouTube-auto-upload-/actions/runs/{run_id}/jobs?per_page=100"],
         text=True,
     )
-    data = json.loads(raw)
-    jobs = data["jobs"]
+    jobs = [json.loads(line) for line in raw.splitlines() if line.strip()]
     by_group: dict[str, list] = {}
     for j in jobs:
         g = j["name"].split(" ")[0]
