@@ -19,6 +19,14 @@ on:
         description: "Concurrent render jobs cap (free tier = 20)"
         required: true
         default: "20"
+      smoke_chunks:
+        description: "Smoke test: max chunks per worker (0 = full render)"
+        required: true
+        default: "0"
+      export_blends:
+        description: "Also export packed .blend project files"
+        required: true
+        default: "true"
 
 permissions:
   contents: read
@@ -81,7 +89,7 @@ jobs:
       - name: Render assigned chunks (worker ${{ matrix.worker }})
         run: |
           python -m studio3d.farm --worker ${{ matrix.worker }} \
-            --samples ${{ inputs.samples }} --out artifacts/render
+            --samples ${{ inputs.samples }} --max-chunks ${{ inputs.smoke_chunks }} --out artifacts/render
       - name: Upload rendered chunks
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -97,6 +105,7 @@ jobs:
   blends:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    if: ${{ inputs.export_blends == 'true' }}
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -130,6 +139,7 @@ jobs:
     needs: render
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    if: ${{ inputs.smoke_chunks == '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

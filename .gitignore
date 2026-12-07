@@ -40,6 +40,7 @@ artifacts/
 *.mp3
 *.aac
 *.m4a
+!studio3d/manifests/audio/*.m4a
 *.flac
 *.ogg
 

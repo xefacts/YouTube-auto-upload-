@@ -98,7 +98,7 @@ def valid_mp4(path: Path, expected_frames: int) -> bool:
     return nf == expected_frames and w == 1280
 
 
-def run_worker(worker: int, n_workers: int | None, out_dir: Path, samples: int = 8, plan: dict | None = None) -> dict:
+def run_worker(worker: int, n_workers: int | None, out_dir: Path, samples: int = 8, plan: dict | None = None, max_chunks: int = 0) -> dict:
     if plan is None:
         plan = json.loads(PLAN_PATH.read_text())
     if n_workers is None:
@@ -107,6 +107,8 @@ def run_worker(worker: int, n_workers: int | None, out_dir: Path, samples: int =
         # Re-balance dynamically if caller overrides worker count
         plan = build_plan(n_workers, plan["chunk_size"])
     queue = plan["workers"][worker]
+    if max_chunks > 0:
+        queue = queue[:max_chunks]
     t0 = time.time()
     done, skipped = 0, 0
     log_dir = out_dir / "logs"
@@ -167,6 +169,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--out", type=Path, default=ROOT / "artifacts" / "render")
     ap.add_argument("--samples", type=int, default=8)
+    ap.add_argument("--max-chunks", type=int, default=0)
     ap.add_argument("--blends", action="store_true")
     ap.add_argument("--ep", type=int, default=0)
     args = ap.parse_args()
@@ -191,7 +194,7 @@ def main():
                 print("WORKER_SUMMARY", f.result(), flush=True)
         return
     if args.worker is not None:
-        s = run_worker(args.worker, args.workers, args.out, args.samples)
+        s = run_worker(args.worker, args.workers, args.out, args.samples, max_chunks=args.max_chunks)
         print("WORKER_SUMMARY " + json.dumps(s), flush=True)
         return
     ap.print_help()
