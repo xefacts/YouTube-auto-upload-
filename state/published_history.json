@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-08T01:03:18Z",
+  "updated_at": "2026-12-08T22:54:24Z",
   "channel": {
     "niche": "personal finance and business",
     "ledger_notes": "Persistent public-safe state ledger tracking uploaded videos, semantic topics, queued videos, and rejected files. Zero secrets or private media are ever stored here."
@@ -205,8 +205,8 @@
     }
   ],
   "run_stats": {
-    "total_runs": 6,
-    "last_run_at": "2026-12-08T01:03:18Z",
+    "total_runs": 7,
+    "last_run_at": "2026-12-08T22:54:24Z",
     "last_run_mode": "live",
     "last_run_summary": "discovered=0 uploaded=0 queued=0 rejected_quality=0 rejected_dup=0"
   }
