@@ -129,6 +129,10 @@ def test_public_repo_static_hygiene_audit():
         REPO_ROOT / "docs" / "MOBILE_SETUP_CHECKLIST.md",
         REPO_ROOT / "docs" / "STEP_BY_STEP_ROMAN_URDU.md",
         REPO_ROOT / "docs" / "MULTI_CHANNEL_AND_SHEETS.md",
+        REPO_ROOT / "docs" / "MASTER_SYSTEM_DESIGN.md",
+        REPO_ROOT / "docs" / "agents" / "00_ARCHITECTURE.md",
+        REPO_ROOT / "docs" / "agents" / "A_BUILDER_CHANNEL_TASK.md",
+        REPO_ROOT / "docs" / "agents" / "C_CONTROLLER_SYSTEM.md",
     ]
     targets.extend((REPO_ROOT / "yt_pipeline").glob("*.py"))
     targets.extend((REPO_ROOT / ".github" / "workflows").glob("*.yml"))
