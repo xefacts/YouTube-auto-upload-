@@ -81,6 +81,10 @@ class PipelineConfig:
     youtube_client_secret: str = ""
     youtube_refresh_token: str = ""
     gemini_api_key: str = ""
+    # Comma-separated key list for rotation; falls back to gemini_api_key.
+    gemini_api_keys: str = ""
+    # "role:key|key, role:key" (1-based key positions or GEMINI_KEY_N labels).
+    gemini_key_roles: str = ""
 
     # Channel identity (multi-channel runs set this per channel; single-channel stays "")
     channel_id: str = ""
@@ -174,6 +178,8 @@ class PipelineConfig:
             youtube_client_secret=_env_str(source, "YOUTUBE_CLIENT_SECRET"),
             youtube_refresh_token=_env_str(source, "YOUTUBE_REFRESH_TOKEN"),
             gemini_api_key=_env_str(source, "GEMINI_API_KEY"),
+            gemini_api_keys=_env_str(source, "GEMINI_API_KEYS"),
+            gemini_key_roles=_env_str(source, "GEMINI_KEY_ROLES"),
             channel_id=_env_str(source, "CHANNEL_ID"),
             seo_sheet_id=_env_str(source, "SEO_SHEET_ID"),
             seo_sheet_tab=_env_str(source, "SEO_SHEET_TAB", default="SEO"),

@@ -246,6 +246,19 @@ def _verify_target_channel(config: PipelineConfig, channel_id: str) -> str:
     return msg
 
 
+def build_key_pool(config: PipelineConfig) -> "KeyPool":
+    """Build the shared Gemini key pool from config (multi-key rotation)."""
+    from yt_pipeline.gemini_keys import KeyPool
+
+    return KeyPool.from_env(
+        {
+            "GEMINI_API_KEY": config.gemini_api_key,
+            "GEMINI_API_KEYS": config.gemini_api_keys,
+            "GEMINI_KEY_ROLES": config.gemini_key_roles,
+        }
+    )
+
+
 def _run_single_channel(config: PipelineConfig) -> "object":
     """Build the client stack for one channel config and run a single pipeline pass."""
     quota = QuotaTracker(
@@ -262,6 +275,15 @@ def _run_single_channel(config: PipelineConfig) -> "object":
         max_model_attempts=config.max_gemini_model_attempts,
         quota_tracker=quota,
     )
+    # Multi-key rotation: one pool shared by every role in this run.
+    pool = build_key_pool(config)
+    gemini_client.key_pool = pool
+    if pool:
+        try:
+            gemini_client.api_key = pool.next_key(gemini_client.role)
+            gemini_client.session.headers["x-goog-api-key"] = gemini_client.api_key
+        except Exception as exc:  # noqa: BLE001
+            print(f"  [keys] could not select a key: {describe_error(exc)}")
     analyzer = GeminiVideoAnalyzer(config, gemini_client)
     uploader = None if config.dry_run else YouTubeAPIUploader(config, quota_tracker=quota)
 

@@ -284,10 +284,22 @@ class GeminiRestClient:
         quota_tracker: QuotaTracker | None = None,
         request_timeout: int = 180,
         max_retries: int = 4,
+        key_pool: "KeyPool | None" = None,
+        role: str = "analyze",
     ) -> None:
-        if not api_key.strip():
+        if not api_key.strip() and key_pool is None:
             raise ValueError("GEMINI_API_KEY is required for live Gemini analysis.")
         self.api_key = api_key.strip()
+        # Multi-key rotation: when a pool is present the active key is swapped
+        # transparently on every quota exhaustion instead of failing the run.
+        self.key_pool = key_pool
+        self.role = role
+        if key_pool is not None:
+            try:
+                self.api_key = key_pool.next_key(role)
+            except KeyPoolExhausted:
+                # All keys already burned before the first call.
+                self.api_key = "" 
         self.requested_model = (model or "auto").strip()
         self.model = "" if self.requested_model == "auto" else self.requested_model
         self.api_base = api_base.rstrip("/")
@@ -300,6 +312,24 @@ class GeminiRestClient:
         self.session.headers.update(
             {"x-goog-api-key": self.api_key, "Content-Type": "application/json"}
         )
+
+    def _rotate_key(self, reason: str) -> bool:
+        """Burn the current key and switch to the next healthy one.
+
+        Returns ``False`` when the pool is empty (single-key mode), so the caller
+        can fall back to the legacy behaviour.
+        """
+        if self.key_pool is None:
+            return False
+        if self.api_key:
+            self.key_pool.burn(self.api_key, reason=reason)
+        try:
+            self.api_key = self.key_pool.next_key(self.role)
+        except KeyPoolExhausted:
+            return False
+        self.session.headers["x-goog-api-key"] = self.api_key
+        print(f"  [keys] now using {self.key_pool.label(self.api_key)} for role '{self.role}'.")
+        return True
 
     @staticmethod
     def _extract_error_message(resp: requests.Response | None) -> str:
@@ -419,6 +449,11 @@ class GeminiRestClient:
                     )
                 except QuotaExhaustedError as exc:
                     errors.append(f"{model}: {exc}")
+                    # Preferred recovery: burn this key and retry the SAME model
+                    # on a fresh quota bucket. Only if no key is left do we fall
+                    # back to a lighter model, and only then give up.
+                    if self._rotate_key(f"{model} quota"):
+                        continue
                     if quota_fallbacks < 1:
                         quota_fallbacks += 1
                         print(f"  [gemini] {model} quota hit; trying one lighter model.")
