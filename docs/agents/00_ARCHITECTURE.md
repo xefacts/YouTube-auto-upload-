@@ -47,6 +47,39 @@
 
 ---
 
+# Part 1.5 — FIXED DOCUMENT NAMES
+
+Four names, never changed. Full contract in `05_COMMAND_REFERENCE.md`.
+
+| Name | Where | Who writes | Who reads |
+|---|---|---|---|
+| `COMMAND.md` | `_INBOX/` | You | Controller + Builder |
+| `REPLY.md` | `_OUTBOX/` | Controller | You |
+| `FIX_<VideoName>.md` | `<channel>_Rejected/` | Controller | Builder |
+| `_SYSTEM_BRIEF.md` | `<channel>_Raw/` | You | Builder |
+
+```
+Drive/YT_Studio/
+├── _INBOX/
+│   └── COMMAND.md                    ← you write here
+├── _OUTBOX/
+│   ├── REPLY.md                      ← agent writes here
+│   └── archive/
+│       └── REPLY_2026-11-28.md
+├── Finance_Raw/
+│   ├── _SYSTEM_BRIEF.md              ← you fill, Builder reads
+│   ├── _CHANNEL_NOTES.md             ← Controller writes, Builder reads
+│   ├── Why_Banks_Hate_Cash_04.mp4
+│   ├── Why_Banks_Hate_Cash_04.jpg
+│   └── Why_Banks_Hate_Cash_04.seo.md
+├── Finance_Rejected/
+│   ├── Why_Banks_Hate_Cash_03.mp4
+│   └── FIX_Why_Banks_Hate_Cash_03.mp4.md   ← Controller writes, Builder reads
+└── Sound_Effects/
+```
+
+---
+
 # Part 2 — The 4 Documents
 
 Everything the two agents know lives in 4 files. Each has exactly one job.
@@ -372,6 +405,7 @@ failure. But if a thumbnail is *delivered and bad*, that is a rejection.
 | `A_BUILDER_CHANNEL_TASK.md` | Builder | Each of the 15 channel chats (once, as system prompt) |
 | `B_BUILDER_DAILY_MESSAGE.md` | Builder | Each chat, daily at 09:00 |
 | `C_CONTROLLER_SYSTEM.md` | Controller | This repo — implementation reference |
+| `05_COMMAND_REFERENCE.md` | You + Builder | Fixed document names and formats |
 | `G_AUTOMATION_INSTRUCTIONS.md` | You | How to command the Controller from Drive |
 | `templates/_SYSTEM_BRIEF.md` | You | Fill per channel, save as `_SYSTEM_BRIEF.md` on Drive |
 | `templates/_CHANNEL_NOTES.md` | Controller | Auto-appends; template for reference |

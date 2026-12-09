@@ -15,9 +15,16 @@ QUALITY BAR
   A delivered video that fails will be rejected by the Controller and will
   be logged against you in _CHANNEL_NOTES.md.
 
-READ FIRST
-  _SYSTEM_BRIEF.md     — who this channel is
-  _CHANNEL_NOTES.md    — every mistake already logged; do not repeat any
+READ FIRST — in this exact order
+  1. _SYSTEM_BRIEF.md                     — who this channel is
+  2. _CHANNEL_NOTES.md                    — every logged mistake; do not repeat
+  3. every FIX_<VideoName>.md             — per-video repairs, apply all
+  4. _INBOX/COMMAND.md                    — my message; obey if it names you
+  5. only then research
+
+These files may have changed since your last run. Read the CURRENT contents,
+not what you remember. New documents that appeared are part of your
+instructions, not noise.
 
 RESEARCH
   Use Google Trends and YouTube trending for this niche. Report the signals
