@@ -4,6 +4,8 @@ A modular, public-repository-safe, mobile-first automation system powered by **G
 
 > **Zero PC required:** Configure secrets and trigger `simulate` / `doctor` / `dry_run` / `live` runs straight from a mobile browser or the GitHub Mobile app. See [`docs/STEP_BY_STEP_ROMAN_URDU.md`](docs/STEP_BY_STEP_ROMAN_URDU.md) (Roman Urdu) or [`docs/MOBILE_SETUP_CHECKLIST.md`](docs/MOBILE_SETUP_CHECKLIST.md) (English).
 
+> **Running a 15-channel agent studio?** See [`docs/agents/00_ARCHITECTURE.md`](docs/agents/00_ARCHITECTURE.md) — two Gemini agents (a **Builder** per channel that produces videos, and a **Controller** that scores, schedules and publishes), four shared documents, and a Drive-based command channel.
+
 > **Planning 15+ channels with a production team?** See [`docs/MASTER_SYSTEM_DESIGN.md`](docs/MASTER_SYSTEM_DESIGN.md) for the full multi-agent architecture and [`docs/prompts/`](docs/prompts/) for the copy-paste master prompts (Video Generator, Inspector, SEO, Thumbnail, Director).
 
 > **Multiple channels?** One `CHANNELS_JSON` secret drives an unlimited number of YouTube channels, each with its own Drive folder, OAuth token, ledger, niche, and publish schedule. See [`docs/MULTI_CHANNEL_AND_SHEETS.md`](docs/MULTI_CHANNEL_AND_SHEETS.md).
