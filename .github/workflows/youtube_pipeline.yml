@@ -137,6 +137,9 @@ jobs:
         env:
           DRY_RUN: ${{ steps.mode.outputs.run_mode != 'live' && 'true' || 'false' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Multi-key rotation: key 1 -> key 2 -> ... on quota exhaustion
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GEMINI_KEY_ROLES: ${{ vars.GEMINI_KEY_ROLES }}
           # Multi-channel: one JSON blob declares every channel (optional)
           CHANNELS_JSON: ${{ secrets.CHANNELS_JSON || vars.CHANNELS_JSON }}
           # Google Sheets SEO override (Sheet first, Gemini fallback)

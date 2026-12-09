@@ -250,6 +250,28 @@ def run_doctor(config: PipelineConfig) -> int:
     for name, present in inventory:
         print(f"  {'[SET]   ' if present else '[MISSING]'} {name}", flush=True)
 
+    # Multi-key Gemini pool: show every key as a label + its bound role. A dead
+    # key silently failing over is fine; a user who cannot see WHICH key is dead
+    # cannot top up the right account.
+    key_rows: list[tuple[str, str, str]] = []
+    try:
+        from yt_pipeline.gemini_keys import KeyPool, describe_pool
+
+        pool = KeyPool.from_env(
+            {
+                "GEMINI_API_KEY": config.gemini_api_key,
+                "GEMINI_API_KEYS": config.gemini_api_keys,
+                "GEMINI_KEY_ROLES": config.gemini_key_roles,
+            }
+        )
+        if pool:
+            print(f"Gemini key pool: {describe_pool(pool)}", flush=True)
+            for label, role, state in pool.status_rows():
+                print(f"  [{state.upper():9s}] {label} -> {role}", flush=True)
+            key_rows = pool.status_rows()
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [WARN] Key pool inspection skipped: {describe_error(exc)}", flush=True)
+
     ok_offline, ok_list, prob_list = validate_config_offline(config)
     for item in ok_list:
         print(f"  [OK] {item}")
@@ -401,6 +423,20 @@ def run_doctor(config: PipelineConfig) -> int:
     md_lines.extend(["", "### Secret inventory", "", "| Secret / Variable | State |", "| --- | --- |"])
     for name, present in inventory:
         md_lines.append(f"| `{name}` | {'✅ set' if present else '❌ MISSING'} |")
+
+    if key_rows:
+        md_lines.extend(
+            [
+                "",
+                f"### Gemini key pool ({len(key_rows)} keys)",
+                "",
+                "| Key | Role | State |",
+                "| --- | --- | --- |",
+            ]
+        )
+        for label, role, state in key_rows:
+            icon = "✅" if state == "ready" else "🔥"
+            md_lines.append(f"| `{label}` | {role} | {icon} {state} |")
 
     # Per-channel preflight. A four-channel setup with three expired tokens used
     # to show a single green tick; now every channel is checked and listed.
