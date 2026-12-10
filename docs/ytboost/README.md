@@ -36,7 +36,11 @@ Two systems that never overlap:
 | 9 | `06_VOLUME_AND_SCHEDULE.md` | Volume, buffer, slots |
 | 10 | `07_SOUND_DESIGN.md` | The sound rules |
 | 11 | `08_THUMBNAIL_PSYCHOLOGY.md` | The click decision |
-| 12 | `10_CODE_HANDOFF.md` | For the GitHub agent |
+| 12 | `11_SCRIPT_WRITING_ENGINE.md` | The Ignite Loop |
+| 13 | `12_SOUND_DIRECTOR.md` | Movement blocks + variety gate |
+| 14 | `13_CHANNEL_BRANDING.md` | Name, DP, banner, description |
+| 15 | `14_CHANNEL_MANAGEMENT.md` | 15 channels, 24/7 |
+| 16 | `10_CODE_HANDOFF.md` | For the GitHub agent |
 
 Plus `templates/` — three fill-in files.
 
@@ -69,6 +73,35 @@ Produce 4  −  publish 1  =  +3/day
 
 Every video uploads **private** with `publishAt` up to 30 days ahead.
 YouTube publishes from their servers. **Your internet is irrelevant.**
+
+### How is a script written?
+
+**The Ignite Loop.** Never fully answer — every answer opens a bigger
+question:
+
+```
+IGNITE → OPEN LOOP → PARTIAL ANSWER → BIGGER QUESTION → PAYOFF → LOOP OUT
+```
+
+Ignite in 8 seconds. A new loop every 60-90s (long) or 8-10s (short).
+Two loops open at every moment.
+
+### How is sound designed?
+
+One **palette per movement**. 5-9 movements per long video, each with its own
+2-4 sounds and its own silence. No music. No instruments. A video whose sound
+"just continues" is rejected.
+
+### How is a channel branded?
+
+Name + handle (checked available), 800×800 profile picture, 2560×1440 banner
+with everything inside the 1546×423 safe area, description containing
+**xefacts1@gmail.com**, 15-20 keywords.
+
+### How are 15 channels managed?
+
+One factory, 15 production lines. Every channel isolated. The agent loops
+every 3 hours, forever. Your job is 10 minutes a day.
 
 ### Why no music?
 
@@ -122,6 +155,10 @@ YT_BOOST_COMPLETE_SYSTEM/
 ├── 08_THUMBNAIL_PSYCHOLOGY.md     thumbnail rules
 ├── 09_SETUP_GUIDE.md              setup
 ├── 10_CODE_HANDOFF.md             for the code agent
+├── 11_SCRIPT_WRITING_ENGINE.md    the Ignite Loop
+├── 12_SOUND_DIRECTOR.md           movement blocks + variety gate
+├── 13_CHANNEL_BRANDING.md         name, DP, banner, description
+├── 14_CHANNEL_MANAGEMENT.md       15 channels, 24/7
 └── templates/
     ├── _SYSTEM_BRIEF.md
     ├── _VIDEO.seo.md
@@ -149,6 +186,7 @@ TOMORROW:  uploads begin at 17:00 PKT.
 [ ] Sound_Effects/ filled with 20+ high-quality one-shots (no music)
 [ ] 15 channels × 3 folders (_Raw, _Processed, _Rejected)
 [ ] _SYSTEM_BRIEF.md filled for each channel
+[ ] Branding pack per channel (name checked, DP, banner, xefacts1@gmail.com)
 [ ] 5 Google Cloud projects, YouTube APIs enabled
 [ ] OAuth apps in Production (not Testing)
 [ ] Refresh token per channel in GitHub Secrets

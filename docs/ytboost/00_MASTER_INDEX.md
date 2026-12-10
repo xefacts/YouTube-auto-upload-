@@ -22,6 +22,10 @@ New to this? Read in this order:
 | 8 | `06_VOLUME_AND_SCHEDULE.md` | 15 min | How much, when, why |
 | 9 | `07_SOUND_DESIGN.md` | 10 min | No music. Per-moment SFX. |
 | 10 | `08_THUMBNAIL_PSYCHOLOGY.md` | 10 min | The click decision |
+| 11 | **`11_SCRIPT_WRITING_ENGINE.md`** | 20 min | The Ignite Loop |
+| 12 | **`12_SOUND_DIRECTOR.md`** | 15 min | Movement blocks, palettes, gate |
+| 13 | **`13_CHANNEL_BRANDING.md`** | 12 min | Name, DP, banner, description |
+| 14 | **`14_CHANNEL_MANAGEMENT.md`** | 15 min | 15 channels, 24/7 |
 
 **In a hurry?** Read `00_COMPLETE_SYSTEM.md` only. It links everything else.
 
@@ -43,6 +47,11 @@ ytboost/
 ├── 07_SOUND_DESIGN.md              the sound rules (most important)
 ├── 08_THUMBNAIL_PSYCHOLOGY.md      the click decision
 ├── 09_SETUP_GUIDE.md               zero to first upload
+├── 10_CODE_HANDOFF.md              for the code agent
+├── 11_SCRIPT_WRITING_ENGINE.md     the Ignite Loop
+├── 12_SOUND_DIRECTOR.md            movement blocks + variety gate
+├── 13_CHANNEL_BRANDING.md          name, DP, banner, description
+├── 14_CHANNEL_MANAGEMENT.md        15 channels, 24/7, self-managing
 │
 └── templates/
     ├── _SYSTEM_BRIEF.md            channel constitution
@@ -125,6 +134,44 @@ Nothing is ever deleted. Nothing is silently ignored.
 
 *Full reasoning: `03_UPLOADER_SYSTEM.md` §3, §11*
 
+## How are scripts written?
+
+**The Ignite Loop.** Never fully answer — every answer opens a bigger
+question.
+
+```
+IGNITE → OPEN LOOP → PARTIAL ANSWER → BIGGER QUESTION → PAYOFF → LOOP OUT
+```
+
+Ignite lands in 8 seconds. A new loop every 60-90s (long) or 8-10s (short).
+At every moment the viewer sits inside at least two open loops.
+
+*Full engine: `11_SCRIPT_WRITING_ENGINE.md`*
+
+## How is sound designed?
+
+One **palette per movement**. A 10-minute video has 5-9 movements, each with
+its own 2-4 sounds, its own silence, and its own job. No music. No instruments.
+A video whose sound "just continues" is rejected.
+
+*Full specification: `12_SOUND_DIRECTOR.md`*
+
+## How is a channel created?
+
+Name + handle (checked available), 800×800 profile picture, 2560×1440 banner
+with everything inside the 1546×423 safe area, a description containing
+**xefacts1@gmail.com**, and 15-20 keywords.
+
+*Full specification: `13_CHANNEL_BRANDING.md`*
+
+## How do 15 channels get managed?
+
+One factory, 15 production lines. Every channel is isolated: one failure never
+touches the others. The agent loops every 3 hours, every day, forever. Your
+job is 10 minutes a day.
+
+*Full specification: `14_CHANNEL_MANAGEMENT.md`*
+
 ## How do I talk to the automation?
 
 Write `_INBOX/COMMAND.md` on Drive. It answers in `_OUTBOX/REPLY.md`.
@@ -180,12 +227,12 @@ TOMORROW:  uploads begin at 17:00 PKT.
 
 ## If you are the Builder (pasting into Gemini)
 ```
-01 → 02 → 07 → 08
+01 → 02 → 11 → 12 → 07 → 08 → 13
 ```
 
 ## If you are working on the code
 ```
-03 → 04 → 05 → 06 → templates/
+03 → 04 → 05 → 06 → 14 → 10 → templates/
 ```
 
 ## If you are reviewing the strategy
@@ -223,6 +270,8 @@ TOMORROW:  uploads begin at 17:00 PKT.
 [ ] 2-4 Gemini keys in GitHub Secrets
 [ ] config/channels.json filled
 [ ] Doctor workflow green
+[ ] Branding pack delivered for each channel (_BRAND.txt + 2 PNGs)
+[ ] Every description contains xefacts1@gmail.com
 [ ] 01_BUILDER_SYSTEM_PROMPT pasted into all 15 chats
 [ ] All 15 replied "BUILDER READY"
 [ ] Daily task scheduled for 09:00 PKT

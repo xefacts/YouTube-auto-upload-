@@ -34,6 +34,11 @@ Drive/
     ├── Finance_Raw/
     │   ├── _SYSTEM_BRIEF.md              ← YOU fill
     │   ├── _CHANNEL_NOTES.md             ← Uploader writes
+    │   ├── _TOMORROW.md                  ← Uploader writes nightly
+    │   ├── _BRANDING/                    ← Builder writes once
+    │   │   ├── _BRAND.txt
+    │   │   ├── profile_800.png
+    │   │   └── banner_2560x1440.png
     │   ├── The_10k_Rule.mp4
     │   ├── The_10k_Rule.jpg
     │   ├── The_10k_Rule.seo.md
@@ -203,6 +208,7 @@ Option 1 is strongly preferred.
 [ ] Upload your high-quality SFX into those subfolders
 [ ] For each channel: create <Channel>_Raw, _Processed, _Rejected
 [ ] In each <Channel>_Raw: add _SYSTEM_BRIEF.md (from the template)
+[ ] Each channel: run the branding task (_BRANDING/ with 2 PNGs)
 [ ] Copy each folder's ID into CHANNELS_JSON
 ```
 

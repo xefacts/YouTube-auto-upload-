@@ -21,15 +21,52 @@
 No sound-effect notes. This is the reference the Uploader compares the audio
 against — if the audio does not match, the video is rejected.>
 
+## Loop map
+
+| Time | Beat | Content |
+|---|---|---|
+| 0:00 | IGNITE | `<the opening line>` |
+| 0:08 | LOOP A opens | `<the question>` |
+| 0:45 | PARTIAL | `<60% answer>` |
+| 1:20 | LOOP B opens | `<bigger question>` |
+| ... | | |
+
 ## Sound design
 
 - **Background music:** none (voice only)
-- **SFX used:**
-  - `impact_low_02.wav` @ `00:31`
-  - `whoosh_light_01.wav` @ `01:12`
-  - `paper_rustle_03.wav` @ `01:47`
-  - `riser_short_03.wav` @ `02:44`
-- **Compliance:** vocals-only, no instruments
+- **Instruments:** none
+- **Source:** `Sound_Effects/` only
+
+### Movement map
+
+| Movement | Time | Type | Palette |
+|---|---|---|---|
+| M1 | 0:00-0:45 | DISRUPT | `impact_low_01`, `riser_short_02` |
+| M2 | 0:45-1:50 | REVEAL | `paper_rustle_01`, `stamp_01` |
+| M3 | 1:50-3:10 | DEEPEN | `tone_low_01`, `thud_soft_02` |
+
+### Cue list
+
+| Time | File | Level | Purpose |
+|---|---|---|---|
+| 0:00 | `impact_low_01.wav` | -14 dB | ignite hit |
+| 0:07 | `riser_short_02.wav` | -16 dB | into the loop |
+
+### Silence map
+
+| Time | Duration | Reason |
+|---|---|---|
+| 0:06 | 0.5s | before the loop question |
+
+### Compliance
+
+- Vocals only · No instruments · No music
+- Integrated: -16.0 LUFS · True peak: -1.2 dBTP
+
+## Series
+
+- Follows: `<previous VideoName, or "none">`
+- Next: `<next VideoName, or "none">`
 
 ## Target audience
 
@@ -81,7 +118,11 @@ Rules: first chapter must be `00:00`. Every chapter at least 10 seconds.
 # Checklist before saving this file
 
 ```
+[ ] The loop map is present and the loops escalate
 [ ] The voice-over section is the exact audio transcript
+[ ] Every movement has its own palette of 2-4 sounds
+[ ] Adjacent movements share 50% or less
+[ ] No SFX used more than 4 times
 [ ] Every SFX listed actually appears at the listed timestamp
 [ ] All SFX names exist in Sound_Effects/
 [ ] Chapters start at 00:00, all >= 10 seconds

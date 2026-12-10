@@ -67,6 +67,65 @@ FINISH WITH
 
 ---
 
+# Day 0 — Branding Task (run once, before any video)
+
+```
+BRANDING TASK — <CHANNEL_ID> — <YYYY-MM-DD>
+
+This is a one-time task. Run it before the first video, then never again
+unless I ask.
+
+PRODUCE A COMPLETE BRANDING PACK
+
+1. CHANNEL NAME + HANDLE
+   Give me 3 candidates. For each:
+     - the channel name (2-4 words, 8-22 characters)
+     - the handle @<name>
+     - CHECK: does youtube.com/@<handle> return 404?
+     - CHECK: any major channel already using it?
+     - CHECK: any trademark conflict in this niche?
+   If a handle is taken, that candidate is rejected. Do not add
+   "Official" or a number to save a taken handle.
+   Pick the strongest. Name 2 backups.
+
+2. PROFILE PICTURE — 800x800 PNG
+   One mark only (a letter, a symbol, a simple shape).
+   Solid brand colour. All content inside the centre 640px circle.
+   Must be identifiable at 24x24 px.
+   Palette from _SYSTEM_BRIEF.md.
+
+3. BANNER — 2560x1440 PNG
+   EVERY element that matters must sit inside the centred
+   1546x423 px safe area.
+   Maximum 3 text elements: channel name, one promise line
+   (max 8 words), schedule line.
+   One abstract decorative element outside the safe area only.
+
+4. DESCRIPTION — under 1000 characters, exactly this shape
+   - what the channel does, and for whom (2 sentences)
+   - what makes it different (2 sentences)
+   - "New videos every day."
+   - "Business enquiries: xefacts1@gmail.com"
+   - 15-20 keywords
+   THE EMAIL xefacts1@gmail.com MUST BE PRESENT. Not optional.
+
+5. CHANNEL KEYWORDS — 15-20 real search phrases, under 500 chars total.
+
+DELIVER TO
+  Drive › <CHANNEL_ID>_Raw/_BRANDING/
+    _BRAND.txt
+    profile_800.png
+    banner_2560x1440.png
+
+_BRAND.txt must state the availability result for every candidate, and
+confirm the exact pixel sizes, the safe area, and the email line.
+
+Run the 22-point branding checklist from Section 17 of your system prompt.
+Full specification: 13_CHANNEL_BRANDING.md.
+```
+
+---
+
 # Variations You Will Need
 
 ## Variant A — Reduced scope (early days, one channel)

@@ -96,6 +96,15 @@ FOR EACH channel in CHANNELS_JSON:
      Append entry, save, commit.
 ```
 
+## 2.1.1 Per-channel isolation
+
+Every channel runs inside its own error boundary. One channel's failure —
+expired token, deleted folder, corrupt file — never touches the other 14.
+The run continues; the failed channel is skipped and flagged in the report.
+
+Channel state machine, ranking, quota splitting and failure policy:
+see `14_CHANNEL_MANAGEMENT.md` §3, §4, §5, §7.
+
 ## 2.2 Nightly at 23:00 PKT
 
 ```
@@ -403,6 +412,33 @@ Offset 0.5s avoids a black or title frame at exactly 0.
 If the frame is near-black or near-blank, sample at 1s, then 2s, then 3s.
 
 ---
+
+# 9.2 Channel Branding Gate (first run per channel)
+
+Before a channel's **first** upload, verify its branding pack exists and is
+correct. A bare channel page loses the subscriber the video just earned.
+
+Checks, in `_BRANDING/` of that channel's `_Raw` folder:
+
+| File | Check | Result if missing |
+|---|---|---|
+| `_BRAND.txt` | handle availability result stated | warn + continue |
+| `profile_800.png` | 800x800, ≤ 4 MB | warn + continue |
+| `banner_2560x1440.png` | 2560x1440, ≤ 6 MB | warn + continue |
+
+Content checks in `_BRAND.txt`:
+
+```
+[ ] handle returns 404 on youtube.com/@<handle>
+[ ] profile: one mark, circle-safe, legible at 24px
+[ ] banner: essentials inside the centred 1546x423 safe area
+[ ] description under 1000 characters
+[ ] description contains xefacts1@gmail.com
+[ ] 15-20 keywords, under 500 characters
+```
+
+**Branding is a warning, not a gate.** A missing banner never blocks an
+upload — it is reported so you can fix it. The video still goes out.
 
 # 10. Deduplication
 

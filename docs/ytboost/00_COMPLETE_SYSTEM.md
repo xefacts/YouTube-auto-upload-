@@ -65,15 +65,17 @@ deterministic rules.
 **When:** Every day at **09:00 PKT** (set as a reminder; you paste the task message).
 **Access:** Read/write its own channel folder. Nothing else.
 
-### The 5 sub-agents inside each chat
+### The 7 sub-agents inside each chat
 
 | # | Agent | Job |
 |---|---|---|
 | 1 | **Researcher** | Google Trends + YouTube trending → picks a topic |
-| 2 | **Writer** | Script + shot list + SFX map |
-| 3 | **Inspector** | Watches the render frame by frame, finds mistakes |
-| 4 | **Thumbnail Designer** | 1280×720 cover, psychology-driven |
-| 5 | **SEO Agent** | Title, description, tags, chapters |
+| 2 | **Writer** | The Ignite Loop: chained open questions, never a flat answer |
+| 3 | **Sound Director** | One palette per movement, silence, variety gate |
+| 4 | **Producer** | Shot list + render |
+| 5 | **Inspector** | Watches frame by frame, finds mistakes |
+| 6 | **SEO + Thumbnail** | Title, description, tags, chapters, 1280×720 cover |
+| 7 | **Brand Manager** | Once per channel: name, DP, banner, description |
 
 > These are not separate chats. They are **roles the same chat performs in
 > sequence**, each with its own rules in the system prompt.
@@ -165,7 +167,11 @@ Seven documents. Each has exactly one job.
 | 4 | `03_UPLOADER_SYSTEM.md` | Code / GitHub agent | The full decision engine |
 | 5 | `04_FIXED_DOCUMENTS.md` | You + both | `COMMAND.md`, `REPLY.md`, `FIX_*.md` |
 | 6 | `05_DRIVE_LAYOUT.md` | You | Folder structure + naming |
-| 7 | `06_UPLOAD_VOLUME_AND_SCHEDULE.md` | You | How much, when, why |
+| 7 | `06_VOLUME_AND_SCHEDULE.md` | You | How much, when, why |
+| 8 | `11_SCRIPT_WRITING_ENGINE.md` | Gemini chats | The Ignite Loop |
+| 9 | `12_SOUND_DIRECTOR.md` | Gemini chats | Movement blocks + gate |
+| 10 | `13_CHANNEL_BRANDING.md` | Gemini chats | Name, DP, banner, desc |
+| 11 | `14_CHANNEL_MANAGEMENT.md` | Code / you | Running 15 channels |
 
 Plus three templates in `templates/`:
 
@@ -269,6 +275,15 @@ AND upload quota available for this channel's cloud project
 |---|---|---|---|
 | **HOLD** | good, but not now | ❌ stays in `_Raw` | ✅ next run |
 | **REJECT** | not good enough | ✅ to `_Rejected` + `FIX_*.md` | ❌ Builder must rebuild |
+
+### The variety gate (new)
+
+| Check | Method | Result |
+|---|---|---|
+| Same palette all video | adjacent movements share > 50% | **BLOCKING** |
+| One sound overused | any SFX more than 4× in 10 min | **BLOCKING** |
+| Sustained tone | tonal energy stable > 4s | **INSTANT REJECT** |
+| No silence | silence < 4% of runtime | major defect |
 
 ### The sound gate is the strictest
 
@@ -524,6 +539,61 @@ Answered: 2026-11-29T20:22:00Z
 2. **Wahi naam rakhein**
 3. Uploader khud dobara check karega
 ```
+
+---
+
+# 13. The Script Engine (summary)
+
+```
+IGNITE  →  OPEN LOOP  →  PARTIAL ANSWER  →  BIGGER QUESTION  →  PAYOFF
+```
+
+**Never fully answer. Each answer opens a better question.**
+
+| Format | One new loop every | Total loops |
+|---|---|---|
+| Short (45s) | 8-10 seconds | 4-5 |
+| Long (8 min) | 60-90 seconds | 6-8 |
+
+At every moment, at least **two** loops are open.
+Every reloop must climb the escalation ladder (distant→near, small→large,
+abstract→concrete, known→hidden).
+
+*Full engine: `11_SCRIPT_WRITING_ENGINE.md`*
+
+---
+
+# 14. Channel Branding (summary)
+
+Every channel is created complete, before the first video:
+
+| Item | Spec |
+|---|---|
+| Name + handle | 2-4 words, handle must return 404 |
+| Profile picture | 800×800, circle-safe, legible at 24px |
+| Banner | 2560×1440, essentials inside centred **1546×423** |
+| Description | < 1000 chars, must contain **xefacts1@gmail.com** |
+| Keywords | 15-20 real search phrases, < 500 chars |
+
+*Full specification: `13_CHANNEL_BRANDING.md`*
+
+---
+
+# 15. Running 15 Channels
+
+```
+One factory. 15 production lines. Every channel isolated.
+The agent loops every 3 hours, forever.
+Your job: 10 minutes a day.
+```
+
+| Your action | Time |
+|---|---|
+| Paste the daily task into 15 chats | 09:00 |
+| Read last night's reply | 09:05 |
+| Check the buffer table | 20:00 |
+
+*Full specification: `14_CHANNEL_MANAGEMENT.md`*
 
 ---
 

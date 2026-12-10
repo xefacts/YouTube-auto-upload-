@@ -61,6 +61,10 @@ tests/                  pytest suite
 | 30-day buffer monitor | `03_UPLOADER_SYSTEM.md` §8 |
 | Per-channel daily quota split across projects | `03_UPLOADER_SYSTEM.md` §7.1 |
 | Rejection re-check (modifiedTime > fix doc) | `03_UPLOADER_SYSTEM.md` §3.2 |
+| Branding gate (warn, never block) | `03_UPLOADER_SYSTEM.md` §9.2 |
+| Per-channel isolation / state machine | `14_CHANNEL_MANAGEMENT.md` §3, §7 |
+| Channel ranking and narrative fit | `14_CHANNEL_MANAGEMENT.md` §4 |
+| `_TOMORROW.md` per-channel instruction | `14_CHANNEL_MANAGEMENT.md` §9 |
 
 ---
 
@@ -201,7 +205,82 @@ def restock_priority(days: int) -> str        # normal | low | critical
 Wire into the nightly report. Any channel under 20 days gets a RESTOCK note in
 `REPLY.md`.
 
-## Step 8 — Tests (~500 lines)
+## Step 8 — `branding.py` (new, ~180 lines)
+
+Verifies a channel's branding pack on its first upload. **Warns, never blocks.**
+
+```python
+@dataclass
+class BrandingCheck:
+    has_pack: bool
+    name_available: bool | None
+    profile_ok: bool
+    banner_ok: bool
+    description_ok: bool
+    email_present: bool
+    keywords_ok: bool
+    warnings: list[str]
+
+
+def check_branding(drive, raw_folder_id) -> BrandingCheck
+def parse_brand_text(text: str) -> dict
+def png_dimensions(bytes) -> tuple[int, int]
+```
+
+Checks:
+
+```
+profile_800.png        == 800x800, <= 4 MB
+banner_2560x1440.png   == 2560x1440, <= 6 MB
+_BRAND.txt             contains "xefacts1@gmail.com"
+                       contains a 404/available result line
+                       contains 15-20 comma-separated keywords
+description            <= 1000 characters
+```
+
+Add to the nightly report under `## Branding`:
+
+```
+| Channel | Pack | DP | Banner | Email | Status |
+| finance | ✅   | ✅ | ✅     | ✅    | ok     |
+| gaming  | ✅   | ✅ | ❌     | ✅    | banner missing 2560x1440 |
+```
+
+## Step 9 — `channel_state.py` (new, ~200 lines)
+
+The state machine from `14_CHANNEL_MANAGEMENT.md` §3.
+
+```python
+class State(Enum):
+    IDLE = "idle"
+    INSPECTING = "inspecting"
+    REJECTED = "rejected"
+    SCORED = "scored"
+    DUPLICATE = "duplicate"
+    QUEUED = "queued"
+    HELD = "held"
+    UPLOADED = "uploaded"
+
+def rank_candidates(videos, slots) -> list[Candidate]
+def check_quota(project, units_needed) -> bool
+def next_slot(now, channel_cfg) -> datetime   # honours rest_day
+```
+
+Ranking order (`§4`): score desc → freshness desc → narrative fit desc →
+file age asc → format match.
+
+`next_slot` must skip the rest day:
+
+```
+if candidate day is rest_day: advance to the next non-rest day
+```
+
+## Step 10 — `tomorrow.py` (new, ~90 lines)
+
+Writes `<channel>_Raw/_TOMORROW.md` each night with one line of guidance:
+priority, topic, avoid-list, buffer status. The Builder reads it at STEP 2.5.
+
+## Step 11 — Tests (~500 lines)
 
 Add to `tests/`:
 
@@ -231,6 +310,18 @@ test_rest_day.py
   · no publish on Sunday
   · inspection still runs
   · queue rolls to Monday
+
+test_branding.py
+  · missing pack -> warning, upload still allowed
+  · wrong PNG dimensions -> warning names the size
+  · description without xefacts1@gmail.com -> warning
+  · 800x800 and 2560x1440 accepted
+
+test_channel_state.py
+  · HELD is retried, REJECTED is not
+  · ranking: score, then freshness, then narrative fit
+  · one channel failing does not raise for the others
+  · next_slot skips the rest day
 ```
 
 Target: keep the suite above 120 tests and green.
@@ -280,6 +371,20 @@ A PR is done when:
 
 ---
 
+# 5.1 New modules at a glance
+
+| Module | Lines | Depends on | Purpose |
+|---|---|---|---|
+| `instructions.py` | ~200 | drive | read `_INBOX/`, write `REPLY.md` |
+| `fixdocs.py` | ~150 | drive | `FIX_<Video>.<ext>.md` |
+| `notes.py` | ~120 | drive | `_CHANNEL_NOTES.md` write-back |
+| `branding.py` | ~180 | drive, PIL | verify `_BRANDING/` |
+| `channel_state.py` | ~200 | ledger, sequencer | state machine + ranking |
+| `buffer.py` | ~120 | ledger | days of cover + restock |
+| `tomorrow.py` | ~90 | drive, reports | per-channel daily hint |
+
+Total: ~1,060 lines of new code, plus tests.
+
 # 6. Where The Specification Lives
 
 | Question | File |
@@ -291,6 +396,10 @@ A PR is done when:
 | What are the sound rules? | `07_SOUND_DESIGN.md` |
 | What are the thumbnail rules? | `08_THUMBNAIL_PSYCHOLOGY.md` |
 | How is it all configured? | `09_SETUP_GUIDE.md` |
+| How are scripts written? | `11_SCRIPT_WRITING_ENGINE.md` |
+| How is sound designed? | `12_SOUND_DIRECTOR.md` |
+| How is a channel branded? | `13_CHANNEL_BRANDING.md` |
+| How are channels managed? | `14_CHANNEL_MANAGEMENT.md` |
 
 **This ZIP is the specification. The repository is the implementation.**
 
