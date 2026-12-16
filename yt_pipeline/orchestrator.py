@@ -251,6 +251,16 @@ def run_doctor(config: PipelineConfig) -> int:
     print("Secret inventory (set / not set):", flush=True)
     for name, present in inventory:
         print(f"  {'[SET]   ' if present else '[MISSING]'} {name}", flush=True)
+    # Surface the inventory as an annotation too, so "which secret is missing"
+    # is visible on the run page (phone friendly) without downloading logs.
+    set_names = [name for name, present in inventory if present]
+    missing_names = [name for name, present in inventory if not present]
+    emit_annotation(
+        "notice",
+        "Secret inventory",
+        "SET: " + (", ".join(set_names) or "none")
+        + " || MISSING: " + (", ".join(missing_names) or "none"),
+    )
 
     # Multi-key Gemini pool: show every key as a label + its bound role. A dead
     # key silently failing over is fine; a user who cannot see WHICH key is dead
