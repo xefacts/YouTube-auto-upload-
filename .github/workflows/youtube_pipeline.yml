@@ -2,8 +2,9 @@ name: YouTube Auto-Upload Pipeline
 
 on:
   schedule:
-    # Runs twice daily (12:00 UTC and 23:00 UTC) respecting channel pacing limits
-    - cron: "0 12,23 * * *"
+    # Fixed nightly run at 02:00 PKT (Asia/Karachi = UTC+5) = 21:00 UTC.
+    # This is the single "save + upload" moment the operator relies on.
+    - cron: "0 21 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -65,6 +66,7 @@ jobs:
           SECRET_DRIVE_SA: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           SECRET_DRIVE_LEGACY: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
           SECRET_FOLDER: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID || secrets.DRIVE_FOLDER_ID || secrets.RAW_FOLDER_ID }}
+          SECRET_CHANNELS: ${{ secrets.CHANNELS_JSON || vars.CHANNELS_JSON }}
           VAR_FOLDER: ${{ vars.GOOGLE_DRIVE_FOLDER_ID || vars.DRIVE_FOLDER_ID }}
           VAR_FOLDER_LEGACY: ${{ vars.RAW_FOLDER_ID }}
         run: |
@@ -88,7 +90,7 @@ jobs:
           # On scheduled runs, pause cleanly instead of spamming failure alerts
           # while the user is still setting up secrets from mobile.
           paused="false"
-          if [ "$EVENT_NAME" = "schedule" ] && { [ -z "$SECRET_GEMINI" ] || [ -z "$drive_cred" ] || [ -z "$folder_id" ]; }; then
+          if [ "$EVENT_NAME" = "schedule" ] && { [ -z "$SECRET_GEMINI" ] || [ -z "$drive_cred" ] || { [ -z "$folder_id" ] && [ -z "$SECRET_CHANNELS" ]; }; }; then
             paused="true"
             echo "::notice title=Pipeline paused until setup completes::Configure GEMINI_API_KEY, GOOGLE_SERVICE_ACCOUNT_JSON, GOOGLE_DRIVE_FOLDER_ID, and YouTube OAuth secrets following docs/MOBILE_SETUP_CHECKLIST.md."
             {
@@ -131,6 +133,28 @@ jobs:
             --retries 4 \
             -r requirements.txt
           python -m pip check
+
+      - name: "Export per-channel secret names for env references"
+        # CHANNELS_JSON fields may point at per-channel secrets
+        # (e.g. "youtube_refresh_token": "env:MAPCHORUS_YT_REFRESH_TOKEN").
+        # GitHub injects only secrets listed in `env:`, so mirror every repository
+        # secret into the job environment once. Values are masked and never printed.
+        if: steps.mode.outputs.paused != 'true'
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: |
+          python - <<'PY'
+          import json, os
+          data = json.loads(os.environ.get("ALL_SECRETS") or "{}")
+          exported = 0
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as fh:
+              for key, value in data.items():
+                  if not value:
+                      continue
+                  fh.write(f"{key}<<__YT_SECRETS_EOF__\n{value}\n__YT_SECRETS_EOF__\n")
+                  exported += 1
+          print(f"Exported {exported} secret names for env: references.")
+          PY
 
       - name: Validate offline configuration & credential shapes
         if: steps.mode.outputs.paused != 'true' && steps.mode.outputs.run_mode != 'simulate' && steps.mode.outputs.run_mode != 'doctor'
