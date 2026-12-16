@@ -65,7 +65,7 @@ jobs:
           SECRET_GEMINI: ${{ secrets.GEMINI_API_KEY }}
           SECRET_DRIVE_SA: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           SECRET_DRIVE_LEGACY: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
-          SECRET_FOLDER: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID || secrets.DRIVE_FOLDER_ID || secrets.RAW_FOLDER_ID }}
+          SECRET_FOLDER: ${{ secrets.MAPCHORUS_FOLDER_ID || secrets.GOOGLE_DRIVE_FOLDER_ID || secrets.DRIVE_FOLDER_ID || secrets.RAW_FOLDER_ID }}
           SECRET_CHANNELS: ${{ secrets.CHANNELS_JSON || vars.CHANNELS_JSON }}
           VAR_FOLDER: ${{ vars.GOOGLE_DRIVE_FOLDER_ID || vars.DRIVE_FOLDER_ID }}
           VAR_FOLDER_LEGACY: ${{ vars.RAW_FOLDER_ID }}
@@ -155,10 +155,11 @@ jobs:
           SEO_SHEET_TAB: ${{ vars.SEO_SHEET_TAB || 'SEO' }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON || secrets.GOOGLE_CREDENTIALS_JSON }}
           YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON || secrets.YOUTUBE_TOKEN_JSON }}
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YOUTUBE_CLIENT_SECRET_ID || secrets.GOOGLE_CLIENT_ID || secrets.CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.GOOGLE_CLIENT_SECRET || secrets.CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.GOOGLE_REFRESH_TOKEN || secrets.REFRESH_TOKEN }}
-          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID || secrets.DRIVE_FOLDER_ID || secrets.RAW_FOLDER_ID || vars.GOOGLE_DRIVE_FOLDER_ID || vars.DRIVE_FOLDER_ID || vars.RAW_FOLDER_ID }}
+          # Fresh channel-named secrets win over legacy names (docs/channels/MAPCHORUS_SETUP.md)
+          YOUTUBE_CLIENT_ID: ${{ secrets.MAPCHORUS_YT_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID || secrets.YOUTUBE_CLIENT_SECRET_ID || secrets.GOOGLE_CLIENT_ID || secrets.CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.MAPCHORUS_YT_CLIENT_SECRET || secrets.YOUTUBE_CLIENT_SECRET || secrets.GOOGLE_CLIENT_SECRET || secrets.CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.MAPCHORUS_YT_REFRESH_TOKEN || secrets.YOUTUBE_REFRESH_TOKEN || secrets.GOOGLE_REFRESH_TOKEN || secrets.REFRESH_TOKEN }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.MAPCHORUS_FOLDER_ID || secrets.GOOGLE_DRIVE_FOLDER_ID || secrets.DRIVE_FOLDER_ID || secrets.RAW_FOLDER_ID || vars.GOOGLE_DRIVE_FOLDER_ID || vars.DRIVE_FOLDER_ID || vars.RAW_FOLDER_ID }}
         run: python main.py --validate-config
 
       - name: List configured channels
@@ -190,10 +191,11 @@ jobs:
           SEO_SHEET_TAB: ${{ vars.SEO_SHEET_TAB || 'SEO' }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON || secrets.GOOGLE_CREDENTIALS_JSON }}
           YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON || secrets.YOUTUBE_TOKEN_JSON }}
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YOUTUBE_CLIENT_SECRET_ID || secrets.GOOGLE_CLIENT_ID || secrets.CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.GOOGLE_CLIENT_SECRET || secrets.CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.GOOGLE_REFRESH_TOKEN || secrets.REFRESH_TOKEN }}
-          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID || secrets.DRIVE_FOLDER_ID || secrets.RAW_FOLDER_ID || vars.GOOGLE_DRIVE_FOLDER_ID || vars.DRIVE_FOLDER_ID || vars.RAW_FOLDER_ID }}
+          # Fresh channel-named secrets win over legacy names (docs/channels/MAPCHORUS_SETUP.md)
+          YOUTUBE_CLIENT_ID: ${{ secrets.MAPCHORUS_YT_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID || secrets.YOUTUBE_CLIENT_SECRET_ID || secrets.GOOGLE_CLIENT_ID || secrets.CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.MAPCHORUS_YT_CLIENT_SECRET || secrets.YOUTUBE_CLIENT_SECRET || secrets.GOOGLE_CLIENT_SECRET || secrets.CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.MAPCHORUS_YT_REFRESH_TOKEN || secrets.YOUTUBE_REFRESH_TOKEN || secrets.GOOGLE_REFRESH_TOKEN || secrets.REFRESH_TOKEN }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.MAPCHORUS_FOLDER_ID || secrets.GOOGLE_DRIVE_FOLDER_ID || secrets.DRIVE_FOLDER_ID || secrets.RAW_FOLDER_ID || vars.GOOGLE_DRIVE_FOLDER_ID || vars.DRIVE_FOLDER_ID || vars.RAW_FOLDER_ID }}
           GOOGLE_DRIVE_PROCESSED_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_PROCESSED_FOLDER_ID || vars.GOOGLE_DRIVE_PROCESSED_FOLDER_ID || vars.PROCESSED_FOLDER_ID }}
           GOOGLE_DRIVE_REJECTED_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_REJECTED_FOLDER_ID || vars.GOOGLE_DRIVE_REJECTED_FOLDER_ID }}
           # Non-secret channel tuning variables (with safe defaults)
