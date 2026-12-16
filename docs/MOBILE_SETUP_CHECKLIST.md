@@ -67,8 +67,10 @@ Open `https://console.cloud.google.com` in your phone browser (tip: turn on **De
 3. Mint the Refresh Token in your phone browser:
    - Open `https://developers.google.com/oauthplayground`
    - **CRITICAL:** Tap the **Gear icon (Settings)** at top-right -> check **"Use your own OAuth credentials"** -> paste your exact **Client ID** and **Client Secret** -> close settings.
-   - In **Step 1 (Select & authorize APIs)**, scroll to **YouTube Data API v3** and select:
-     `https://www.googleapis.com/auth/youtube.upload`
+   - In **Step 1 (Select & authorize APIs)**, select BOTH scopes (the same
+     token drives YouTube uploads AND Drive):
+     - `https://www.googleapis.com/auth/youtube.upload`
+     - `https://www.googleapis.com/auth/drive`
    - Tap **Authorize APIs** -> sign in with your YouTube channel's Google account -> allow access.
    - In **Step 2 (Exchange authorization code for tokens)**, tap **Exchange authorization code for tokens**.
    - Copy the **Refresh token** (starts with `1//...`) -> **`YOUTUBE_REFRESH_TOKEN`**.
@@ -128,7 +130,7 @@ Go to **Actions -> YouTube Auto-Upload Pipeline -> Run workflow**:
 
 ## Mobile Troubleshooting Cheat Sheet
 
-- **`invalid_grant` on YouTube OAuth:** You forgot to check *"Use your own OAuth credentials"* in OAuth Playground, OR your Consent Screen is still in **Testing** (7-day expiry). Re-mint the refresh token and update `YOUTUBE_REFRESH_TOKEN`.
+- **`invalid_grant` on YouTube OAuth or Drive:** The refresh token is expired or revoked. The usual cause: the Consent Screen is still in **Testing** (refresh tokens die every 7 days). Fix: tap **Publish App** to Production on the OAuth consent screen, then re-mint the token in OAuth Playground (remember to check *"Use your own OAuth credentials"* and select BOTH `youtube.upload` and `drive` scopes) and update `YOUTUBE_REFRESH_TOKEN`.
 - **Drive folder 404 / permission error:** Make sure you shared `YouTube_Inbox` with the Service Account's `client_email`.
 - **Gemini 429 quota error:** Free-tier limits reset daily; set variable `GEMINI_MODEL` to `gemini-2.5-flash-lite` or reduce upload batch size.
 - **Zero-panic state inspection:** Open `state/published_history.json` right in GitHub Mobile to see every published video, queued video (with hold reason), and rejected video (with exact blur/black/audio/duplicate metrics).
