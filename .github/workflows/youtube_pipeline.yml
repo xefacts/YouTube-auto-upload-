@@ -134,28 +134,6 @@ jobs:
             -r requirements.txt
           python -m pip check
 
-      - name: "Export per-channel secret names for env references"
-        # CHANNELS_JSON fields may point at per-channel secrets
-        # (e.g. "youtube_refresh_token": "env:MAPCHORUS_YT_REFRESH_TOKEN").
-        # GitHub injects only secrets listed in `env:`, so mirror every repository
-        # secret into the job environment once. Values are masked and never printed.
-        if: steps.mode.outputs.paused != 'true'
-        env:
-          ALL_SECRETS: ${{ toJSON(secrets) }}
-        run: |
-          python - <<'PY'
-          import json, os
-          data = json.loads(os.environ.get("ALL_SECRETS") or "{}")
-          exported = 0
-          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as fh:
-              for key, value in data.items():
-                  if not value:
-                      continue
-                  fh.write(f"{key}<<__YT_SECRETS_EOF__\n{value}\n__YT_SECRETS_EOF__\n")
-                  exported += 1
-          print(f"Exported {exported} secret names for env: references.")
-          PY
-
       - name: Validate offline configuration & credential shapes
         if: steps.mode.outputs.paused != 'true' && steps.mode.outputs.run_mode != 'simulate' && steps.mode.outputs.run_mode != 'doctor'
         env:
@@ -166,6 +144,12 @@ jobs:
           GEMINI_KEY_ROLES: ${{ vars.GEMINI_KEY_ROLES }}
           # Multi-channel: one JSON blob declares every channel (optional)
           CHANNELS_JSON: ${{ secrets.CHANNELS_JSON || vars.CHANNELS_JSON }}
+          # Per-channel secrets referenced by CHANNELS_JSON "env:NAME" fields.
+          # Add one line per channel as new channels are created.
+          MAPCHORUS_FOLDER_ID: ${{ secrets.MAPCHORUS_FOLDER_ID }}
+          MAPCHORUS_YT_CLIENT_ID: ${{ secrets.MAPCHORUS_YT_CLIENT_ID }}
+          MAPCHORUS_YT_CLIENT_SECRET: ${{ secrets.MAPCHORUS_YT_CLIENT_SECRET }}
+          MAPCHORUS_YT_REFRESH_TOKEN: ${{ secrets.MAPCHORUS_YT_REFRESH_TOKEN }}
           # Google Sheets SEO override (Sheet first, Gemini fallback)
           SEO_SHEET_ID: ${{ secrets.SEO_SHEET_ID || vars.SEO_SHEET_ID }}
           SEO_SHEET_TAB: ${{ vars.SEO_SHEET_TAB || 'SEO' }}
@@ -181,6 +165,11 @@ jobs:
         if: steps.mode.outputs.paused != 'true'
         env:
           CHANNELS_JSON: ${{ secrets.CHANNELS_JSON || vars.CHANNELS_JSON }}
+          # Per-channel secrets for "env:NAME" references (see validate step)
+          MAPCHORUS_FOLDER_ID: ${{ secrets.MAPCHORUS_FOLDER_ID }}
+          MAPCHORUS_YT_CLIENT_ID: ${{ secrets.MAPCHORUS_YT_CLIENT_ID }}
+          MAPCHORUS_YT_CLIENT_SECRET: ${{ secrets.MAPCHORUS_YT_CLIENT_SECRET }}
+          MAPCHORUS_YT_REFRESH_TOKEN: ${{ secrets.MAPCHORUS_YT_REFRESH_TOKEN }}
         run: python main.py --list-channels || true
 
       - name: Execute pipeline
@@ -190,6 +179,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # Multi-channel: one JSON blob declares every channel (empty = single channel)
           CHANNELS_JSON: ${{ secrets.CHANNELS_JSON || vars.CHANNELS_JSON }}
+          # Per-channel secrets referenced by CHANNELS_JSON "env:NAME" fields.
+          # Add one line per channel as new channels are created.
+          MAPCHORUS_FOLDER_ID: ${{ secrets.MAPCHORUS_FOLDER_ID }}
+          MAPCHORUS_YT_CLIENT_ID: ${{ secrets.MAPCHORUS_YT_CLIENT_ID }}
+          MAPCHORUS_YT_CLIENT_SECRET: ${{ secrets.MAPCHORUS_YT_CLIENT_SECRET }}
+          MAPCHORUS_YT_REFRESH_TOKEN: ${{ secrets.MAPCHORUS_YT_REFRESH_TOKEN }}
           # Google Sheets SEO override (Sheet first, Gemini fallback)
           SEO_SHEET_ID: ${{ secrets.SEO_SHEET_ID || vars.SEO_SHEET_ID }}
           SEO_SHEET_TAB: ${{ vars.SEO_SHEET_TAB || 'SEO' }}
