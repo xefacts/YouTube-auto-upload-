@@ -55,12 +55,27 @@ def _read_oauth_payload(config: PipelineConfig) -> dict | None:
     return parse_json_secret(raw_oauth, "YOUTUBE_OAUTH_JSON") if raw_oauth else None
 
 
+def _drive_oauth_overrides(config: PipelineConfig) -> tuple[str, str, str]:
+    """OAuth triple used for Drive authentication.
+
+    A dedicated Drive token (``google_drive_refresh_token``) wins when present:
+    the Drive folder may live on a different Google account than the YouTube
+    channel. The OAuth client pair falls back to the YouTube client, because
+    both tokens are usually minted from the same GCP OAuth client.
+    """
+    client_id = config.google_drive_client_id.strip() or config.youtube_client_id
+    client_secret = config.google_drive_client_secret.strip() or config.youtube_client_secret
+    refresh_token = config.google_drive_refresh_token.strip() or config.youtube_refresh_token
+    return client_id, client_secret, refresh_token
+
+
 def _has_oauth_credentials(config: PipelineConfig) -> bool:
+    drive_client_id, drive_client_secret, drive_refresh_token = _drive_oauth_overrides(config)
     fields = extract_oauth_fields(
         _read_oauth_payload(config),
-        client_id_override=config.youtube_client_id,
-        client_secret_override=config.youtube_client_secret,
-        refresh_token_override=config.youtube_refresh_token,
+        client_id_override=drive_client_id,
+        client_secret_override=drive_client_secret,
+        refresh_token_override=drive_refresh_token,
     )
     return bool(
         fields.get("refresh_token") and fields.get("client_id") and fields.get("client_secret")
@@ -78,11 +93,12 @@ def _build_service_account_credentials(raw_sa: str):
 
 
 def _build_oauth_credentials(config: PipelineConfig):
+    drive_client_id, drive_client_secret, drive_refresh_token = _drive_oauth_overrides(config)
     fields = extract_oauth_fields(
         _read_oauth_payload(config),
-        client_id_override=config.youtube_client_id,
-        client_secret_override=config.youtube_client_secret,
-        refresh_token_override=config.youtube_refresh_token,
+        client_id_override=drive_client_id,
+        client_secret_override=drive_client_secret,
+        refresh_token_override=drive_refresh_token,
     )
     if not (
         fields.get("refresh_token") and fields.get("client_id") and fields.get("client_secret")
@@ -149,8 +165,8 @@ def load_drive_credentials(config: PipelineConfig):
 
     raise RuntimeError(
         "No Google Drive credentials configured. Set GOOGLE_SERVICE_ACCOUNT_JSON (Service Account JSON) "
-        "OR provide YouTube OAuth credentials (YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / "
-        "YOUTUBE_REFRESH_TOKEN) whose refresh token was minted with the Drive scope "
+        "OR provide OAuth credentials (YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / "
+        "YOUTUBE_REFRESH_TOKEN, or a dedicated GOOGLE_DRIVE_REFRESH_TOKEN) whose refresh token was minted with the Drive scope "
         "(https://www.googleapis.com/auth/drive). See docs/MOBILE_SETUP_CHECKLIST.md."
     )
 
@@ -174,7 +190,7 @@ def _describe_drive_error(exc: Exception) -> RuntimeError | None:
             "icon -> tick 'Use your own OAuth credentials' -> paste the EXACT Client ID + Client Secret "
             "saved in GitHub -> Step 1 paste BOTH scopes https://www.googleapis.com/auth/youtube.upload "
             "and https://www.googleapis.com/auth/drive -> Authorize APIs with the same Google account -> "
-            "Exchange authorization code for tokens -> update YOUTUBE_REFRESH_TOKEN. "
+            "Exchange authorization code for tokens -> update YOUTUBE_REFRESH_TOKEN (or GOOGLE_DRIVE_REFRESH_TOKEN). "
             "See docs/MOBILE_SETUP_CHECKLIST.md."
         )
     if "file not found" in text or "404" in text:
@@ -201,7 +217,7 @@ def _describe_drive_error(exc: Exception) -> RuntimeError | None:
             "-> tick 'Use your own OAuth credentials' -> paste your Client ID + Secret -> in Step 1 paste "
             "BOTH scopes: https://www.googleapis.com/auth/drive AND "
             "https://www.googleapis.com/auth/youtube.upload -> Authorize APIs -> Exchange authorization code "
-            "for tokens -> copy the new 1// refresh token into the YOUTUBE_REFRESH_TOKEN GitHub secret. "
+            "for tokens -> copy the new 1// refresh token into the GOOGLE_DRIVE_REFRESH_TOKEN (or YOUTUBE_REFRESH_TOKEN) GitHub secret. "
             "See docs/MOBILE_SETUP_CHECKLIST.md."
         )
     return None

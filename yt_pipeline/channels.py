@@ -60,6 +60,10 @@ class ChannelDefinition:
     youtube_client_id: str = ""
     youtube_client_secret: str = ""
     youtube_refresh_token: str = ""
+    # Optional dedicated Drive OAuth token (folder on a different account).
+    drive_client_id: str = ""
+    drive_client_secret: str = ""
+    drive_refresh_token: str = ""
     drive_processed_folder_id: str = ""
     drive_rejected_folder_id: str = ""
     channel_niche: str = ""
@@ -85,6 +89,11 @@ class ChannelDefinition:
             "youtube_client_id": self.youtube_client_id or base.youtube_client_id,
             "youtube_client_secret": self.youtube_client_secret or base.youtube_client_secret,
             "youtube_refresh_token": self.youtube_refresh_token or base.youtube_refresh_token,
+            "google_drive_client_id": self.drive_client_id or base.google_drive_client_id,
+            "google_drive_client_secret": self.drive_client_secret
+            or base.google_drive_client_secret,
+            "google_drive_refresh_token": self.drive_refresh_token
+            or base.google_drive_refresh_token,
             # Never share a YouTube token blob across channels: it belongs to one account.
             "youtube_oauth_json": "",
             "youtube_oauth_file": "",
@@ -137,11 +146,15 @@ class ChannelDefinition:
         return replace(base, **overrides)
 
 
-def _resolve_value(raw: str) -> str:
+def _resolve_value(raw: str, env: Mapping[str, str] | None = None) -> str:
     """Resolve ``env:NAME`` indirection so secrets stay out of the JSON blob."""
     text = (raw or "").strip()
     if text.lower().startswith(_ENV_REF_PREFIX):
-        return (os.environ.get(text[len(_ENV_REF_PREFIX) :].strip(), "") or "").strip()
+        source = os.environ if env is None else env
+        name = text[len(_ENV_REF_PREFIX) :].strip()
+        # The explicit mapping wins; the process environment stays the fallback
+        # so single secret names work in both tests and Actions.
+        return (source.get(name) or os.environ.get(name, "") or "").strip()
     return text
 
 
@@ -218,7 +231,7 @@ def load_channels(
             continue
 
         resolved = {
-            key: _resolve_value(val) if isinstance(val, str) else val
+            key: _resolve_value(val, source) if isinstance(val, str) else val
             for key, val in entry.items()
         }
 
@@ -245,6 +258,9 @@ def load_channels(
                 youtube_client_id=str(resolved.get("youtube_client_id") or "").strip(),
                 youtube_client_secret=str(resolved.get("youtube_client_secret") or "").strip(),
                 youtube_refresh_token=str(resolved.get("youtube_refresh_token") or "").strip(),
+                drive_client_id=str(resolved.get("drive_client_id") or "").strip(),
+                drive_client_secret=str(resolved.get("drive_client_secret") or "").strip(),
+                drive_refresh_token=str(resolved.get("drive_refresh_token") or "").strip(),
                 drive_processed_folder_id=str(
                     resolved.get("drive_processed_folder_id") or ""
                 ).strip(),

@@ -380,3 +380,56 @@ def test_drive_404_error_echoes_the_truncated_id_and_says_how_to_re_copy():
     assert "YtW4xKp1qg1TzebJI5qlIjNKzuo_r_J" in msg
     assert "GOOGLE_DRIVE_FOLDER_ID" in msg
     assert "Copy link" in msg
+
+
+def test_load_drive_credentials_prefers_dedicated_drive_token():
+    """A dedicated Drive-scope token (folder account) wins over the YouTube token."""
+    from yt_pipeline.drive_client import load_drive_credentials
+
+    cfg = PipelineConfig(
+        google_service_account_json="",
+        youtube_client_id="cid.apps.googleusercontent.com",
+        youtube_client_secret="csecret",
+        youtube_refresh_token="1//youtube-token",
+        google_drive_refresh_token="1//drive-token",
+    )
+
+    fake_creds = Mock()
+    fake_creds.refresh = Mock()
+    with patch(
+        "yt_pipeline.drive_client.UserCredentials", return_value=fake_creds
+    ) as cred_ctor:
+        assert load_drive_credentials(cfg) is fake_creds
+
+    kwargs = cred_ctor.call_args.kwargs
+    assert kwargs["refresh_token"] == "1//drive-token"
+    # Client pair falls back to the YouTube OAuth client (same GCP project).
+    assert kwargs["client_id"] == "cid.apps.googleusercontent.com"
+    fake_creds.refresh.assert_called_once()
+
+
+def test_load_drive_credentials_uses_dedicated_drive_client_pair():
+    """A Drive token minted from a different OAuth client keeps its own client pair."""
+    from yt_pipeline.drive_client import load_drive_credentials
+
+    cfg = PipelineConfig(
+        google_service_account_json="",
+        youtube_client_id="yt-cid.apps.googleusercontent.com",
+        youtube_client_secret="yt-secret",
+        youtube_refresh_token="1//youtube-token",
+        google_drive_client_id="drive-cid.apps.googleusercontent.com",
+        google_drive_client_secret="drive-secret",
+        google_drive_refresh_token="1//drive-token",
+    )
+
+    fake_creds = Mock()
+    fake_creds.refresh = Mock()
+    with patch(
+        "yt_pipeline.drive_client.UserCredentials", return_value=fake_creds
+    ) as cred_ctor:
+        assert load_drive_credentials(cfg) is fake_creds
+
+    kwargs = cred_ctor.call_args.kwargs
+    assert kwargs["refresh_token"] == "1//drive-token"
+    assert kwargs["client_id"] == "drive-cid.apps.googleusercontent.com"
+    assert kwargs["client_secret"] == "drive-secret"
