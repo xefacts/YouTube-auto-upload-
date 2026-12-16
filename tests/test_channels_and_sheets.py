@@ -277,3 +277,34 @@ def test_config_defaults_have_no_channel_id_or_sheet():
     cfg = PipelineConfig.from_env(env={})
     assert cfg.channel_id == ""
     assert cfg.seo_sheet_id == ""
+
+
+def test_channel_definition_maps_dedicated_drive_token() -> None:
+    """CHANNELS_JSON can bind a separate Drive token for the folder account."""
+    from yt_pipeline.config import PipelineConfig
+
+    payload = compact_json(
+        {
+            "channels": [
+                {
+                    "id": "mapchorus",
+                    "name": "MapChorus",
+                    "drive_folder_id": "env:MAPCHORUS_FOLDER_ID",
+                    "youtube_refresh_token": "env:MAPCHORUS_YT_REFRESH_TOKEN",
+                    "drive_refresh_token": "env:MAPCHORUS_DRIVE_REFRESH_TOKEN",
+                }
+            ]
+        }
+    )
+    channels, problems = load_channels(
+        env={
+            "CHANNELS_JSON": payload,
+            "MAPCHORUS_FOLDER_ID": "folder-123",
+            "MAPCHORUS_YT_REFRESH_TOKEN": "1//yt",
+            "MAPCHORUS_DRIVE_REFRESH_TOKEN": "1//drive",
+        }
+    )
+    assert not problems
+    cfg = channels[0].to_config(PipelineConfig())
+    assert cfg.google_drive_refresh_token == "1//drive"
+    assert cfg.youtube_refresh_token == "1//yt"

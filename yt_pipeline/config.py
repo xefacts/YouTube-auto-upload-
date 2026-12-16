@@ -80,6 +80,13 @@ class PipelineConfig:
     youtube_client_id: str = ""
     youtube_client_secret: str = ""
     youtube_refresh_token: str = ""
+    # Dedicated Drive OAuth token (optional). When the Drive folder lives on a
+    # different Google account than the YouTube channel, mint a Drive-scope
+    # refresh token for that account; the Drive client prefers it over the
+    # YouTube token. The OAuth client pair falls back to the YouTube client.
+    google_drive_client_id: str = ""
+    google_drive_client_secret: str = ""
+    google_drive_refresh_token: str = ""
     gemini_api_key: str = ""
     # Comma-separated key list for rotation; falls back to gemini_api_key.
     gemini_api_keys: str = ""
@@ -177,6 +184,9 @@ class PipelineConfig:
             youtube_client_id=_env_str(source, "YOUTUBE_CLIENT_ID"),
             youtube_client_secret=_env_str(source, "YOUTUBE_CLIENT_SECRET"),
             youtube_refresh_token=_env_str(source, "YOUTUBE_REFRESH_TOKEN"),
+            google_drive_client_id=_env_str(source, "GOOGLE_DRIVE_CLIENT_ID"),
+            google_drive_client_secret=_env_str(source, "GOOGLE_DRIVE_CLIENT_SECRET"),
+            google_drive_refresh_token=_env_str(source, "GOOGLE_DRIVE_REFRESH_TOKEN"),
             gemini_api_key=_env_str(source, "GEMINI_API_KEY"),
             gemini_api_keys=_env_str(source, "GEMINI_API_KEYS"),
             gemini_key_roles=_env_str(source, "GEMINI_KEY_ROLES"),

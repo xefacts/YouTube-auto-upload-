@@ -1,36 +1,39 @@
-# MapChorus — Channel Setup Sheet (Single-Token Flow)
+# MapChorus — Channel Setup Sheet (Two-Token Flow)
 
-> One-channel configuration. **One Google account, one OAuth refresh token,
-> used for BOTH YouTube upload and Drive.** Naming convention: every
-> channel-owned secret is prefixed with the channel name in upper case
-> (`MAPCHORUS_*`), so secrets are selected by channel name in the GitHub
-> Secrets tab. All channel fields in `CHANNELS_JSON` reference secrets with
-> `env:` indirection — no token is ever pasted into JSON.
+> One-channel configuration. **Two OAuth refresh tokens: one for YouTube
+> uploads (the channel account) and one dedicated token for Drive (the folder
+> account).** Naming convention: every channel-owned secret is prefixed with
+> the channel name in upper case (`MAPCHORUS_*`), so secrets are selected by
+> channel name in the GitHub Secrets tab. All channel fields in
+> `CHANNELS_JSON` reference secrets with `env:` indirection — no token is
+> ever pasted into JSON.
 
-## 1. Accounts and token
+## 1. Accounts and tokens
 
-| Role | Account | What it owns |
-|---|---|---|
-| Gmail A (the only account) | the gmail that owns the YouTube channel **MapChorus** | YouTube channel + the `MapChorus Videos` Drive folder + its OAuth refresh token |
+| Role | Account | What it owns | Secret |
+|---|---|---|---|
+| Gmail A (channel) | the gmail that owns the YouTube channel **MapChorus** | YouTube channel | `MAPCHORUS_YT_REFRESH_TOKEN` |
+| Gmail B (storage) | the gmail that owns the Drive folder **MapChorus Videos** | the raw-videos folder the pipeline reads/writes | `MAPCHORUS_DRIVE_REFRESH_TOKEN` |
 
-**The single token covers both jobs.** The pipeline's Drive client uses the
-same per-channel OAuth triple (`youtube_client_id` / `youtube_client_secret` /
-`youtube_refresh_token`) when no service account is configured — this is the
-supported fallback and needs no code changes.
+**Each token carries its own scope:**
 
-Two hard requirements for the single token:
+- `MAPCHORUS_YT_REFRESH_TOKEN` — minted with `youtube.upload` scope
+- `MAPCHORUS_DRIVE_REFRESH_TOKEN` — minted with `drive` scope
 
-1. **Mint it with BOTH scopes** — YouTube scope **and** Drive scope
-   (`https://www.googleapis.com/auth/drive` included in the OAuth consent).
-   A YouTube-only token will fail the Drive probe with "insufficient
-   permissions".
-2. **The folder must be visible to that gmail.** Either create
-   `MapChorus Videos` under Gmail A, or share the folder with Gmail A
-   (role: **Editor**). A folder that lives on some other gmail and is not
-   shared cannot be accessed by this token.
+The pipeline's Drive client prefers the dedicated Drive token
+(`google_drive_refresh_token`) over the YouTube token; the YouTube uploader
+only ever sees the YouTube token. One shared OAuth client pair is fine when
+both tokens were minted from the same GCP OAuth client (the usual case); the
+Drive token's own client pair is only needed when it came from a different
+GCP project.
 
-No service account is needed. If `GOOGLE_SERVICE_ACCOUNT_JSON` is absent,
-Drive auth falls through to the token automatically.
+Requirements:
+
+1. The Drive token's gmail must be able to see the folder (it owns it, so by
+   definition it can — no sharing needed).
+2. The YouTube token's gmail must own the channel.
+3. No service account is needed; if `GOOGLE_SERVICE_ACCOUNT_JSON` is absent,
+   Drive auth falls through to the dedicated Drive token automatically.
 
 ## 2. Naming — what to save where
 
@@ -54,7 +57,8 @@ MAPCHORUS_FOLDER_ID=PASTE_FOLDER_ID_HERE
 MAPCHORUS_FOLDER_ID=PASTE_FOLDER_ID_HERE
 MAPCHORUS_YT_CLIENT_ID=PASTE_OAUTH_CLIENT_ID.apps.googleusercontent.com
 MAPCHORUS_YT_CLIENT_SECRET=PASTE_OAUTH_CLIENT_SECRET
-MAPCHORUS_YT_REFRESH_TOKEN=PASTE_REFRESH_TOKEN_YOUTUBE_PLUS_DRIVE_SCOPES
+MAPCHORUS_YT_REFRESH_TOKEN=PASTE_REFRESH_TOKEN_YOUTUBE_SCOPE
+MAPCHORUS_DRIVE_REFRESH_TOKEN=PASTE_REFRESH_TOKEN_DRIVE_SCOPE
 ```
 
 Global (shared by every channel, save once):
@@ -66,10 +70,19 @@ CHANNELS_JSON=                # the JSON in section 3
 
 | Secret name | Meaning | Which account mints it |
 |---|---|---|
-| `MAPCHORUS_YT_REFRESH_TOKEN` | **the one token** — YouTube upload + Drive | Gmail A (YouTube + Drive scopes) |
-| `MAPCHORUS_YT_CLIENT_ID` | OAuth client id | GCP project |
-| `MAPCHORUS_YT_CLIENT_SECRET` | OAuth client secret | same GCP project |
+| `MAPCHORUS_YT_REFRESH_TOKEN` | YouTube uploads (`youtube.upload` scope) | **Gmail A** (channel owner) |
+| `MAPCHORUS_DRIVE_REFRESH_TOKEN` | Drive access (`drive` scope) | **Gmail B** (folder owner) |
+| `MAPCHORUS_YT_CLIENT_ID` | OAuth client id (shared pair) | GCP project |
+| `MAPCHORUS_YT_CLIENT_SECRET` | OAuth client secret (shared pair) | same GCP project |
 | `MAPCHORUS_FOLDER_ID` | `MapChorus Videos` folder ID | — (ID only, no minting) |
+
+Optional — only when the Drive token was minted from a **different** OAuth
+client than the YouTube token:
+
+```env
+MAPCHORUS_DRIVE_CLIENT_ID=PASTE_DRIVE_OAUTH_CLIENT_ID
+MAPCHORUS_DRIVE_CLIENT_SECRET=PASTE_DRIVE_OAUTH_CLIENT_SECRET
+```
 
 ## 3. CHANNELS_JSON
 
@@ -85,6 +98,7 @@ Save as the repository secret named exactly `CHANNELS_JSON`:
       "youtube_client_id": "env:MAPCHORUS_YT_CLIENT_ID",
       "youtube_client_secret": "env:MAPCHORUS_YT_CLIENT_SECRET",
       "youtube_refresh_token": "env:MAPCHORUS_YT_REFRESH_TOKEN",
+      "drive_refresh_token": "env:MAPCHORUS_DRIVE_REFRESH_TOKEN",
       "youtube_channel_id": "PASTE_UC_CHANNEL_ID",
       "channel_niche": "maps, geography, countries, borders",
       "channel_language": "en",
@@ -136,7 +150,9 @@ with this token is the proof the single-token flow works.**
 - [ ] `MAPCHORUS_FOLDER_ID` saved
 - [ ] `MAPCHORUS_YT_CLIENT_ID` / `MAPCHORUS_YT_CLIENT_SECRET` saved
 - [ ] `MAPCHORUS_YT_REFRESH_TOKEN` saved — minted by **Gmail A** with
-      YouTube **and** Drive scopes, consent screen in Production
+      `youtube.upload` scope, consent screen in Production
+- [ ] `MAPCHORUS_DRIVE_REFRESH_TOKEN` saved — minted by **Gmail B** with
+      `drive` scope
 - [ ] `CHANNELS_JSON` saved (section 3)
 - [ ] `GEMINI_API_KEY` (or `GEMINI_API_KEYS`) saved
 - [ ] Doctor run shows `Drive access .... PASS` (section 5)

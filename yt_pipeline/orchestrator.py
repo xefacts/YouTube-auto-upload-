@@ -228,6 +228,7 @@ def run_doctor(config: PipelineConfig) -> int:
             or Path(config.google_service_account_file).exists(),
         ),
         ("GOOGLE_DRIVE_FOLDER_ID", bool(config.drive_folder_id.strip())),
+        ("GOOGLE_DRIVE_REFRESH_TOKEN", bool(config.google_drive_refresh_token.strip())),
         ("GOOGLE_DRIVE_PROCESSED_FOLDER_ID", bool(config.drive_processed_folder_id.strip())),
         ("YOUTUBE_CLIENT_ID", bool(config.youtube_client_id.strip())),
         ("YOUTUBE_CLIENT_SECRET", bool(config.youtube_client_secret.strip())),
@@ -240,6 +241,7 @@ def run_doctor(config: PipelineConfig) -> int:
         ("YOUTUBE_CLIENT_ID", config.youtube_client_id),
         ("YOUTUBE_CLIENT_SECRET", config.youtube_client_secret),
         ("YOUTUBE_REFRESH_TOKEN", config.youtube_refresh_token),
+        ("GOOGLE_DRIVE_REFRESH_TOKEN", config.google_drive_refresh_token),
         ("GOOGLE_DRIVE_FOLDER_ID", config.drive_folder_id),
     ):
         if value.strip():

@@ -95,6 +95,8 @@ def _check_channel(
     ).exists()
     if has_sa:
         checks.append(("Drive auth", "PASS", "service account"))
+    elif cfg.google_drive_refresh_token.strip():
+        checks.append(("Drive auth", "PASS", "user OAuth (dedicated drive token)"))
     elif token:
         checks.append(("Drive auth", "PASS", "user OAuth fallback"))
     else:

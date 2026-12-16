@@ -150,6 +150,13 @@ jobs:
           MAPCHORUS_YT_CLIENT_ID: ${{ secrets.MAPCHORUS_YT_CLIENT_ID }}
           MAPCHORUS_YT_CLIENT_SECRET: ${{ secrets.MAPCHORUS_YT_CLIENT_SECRET }}
           MAPCHORUS_YT_REFRESH_TOKEN: ${{ secrets.MAPCHORUS_YT_REFRESH_TOKEN }}
+          MAPCHORUS_DRIVE_REFRESH_TOKEN: ${{ secrets.MAPCHORUS_DRIVE_REFRESH_TOKEN }}
+          MAPCHORUS_DRIVE_CLIENT_ID: ${{ secrets.MAPCHORUS_DRIVE_CLIENT_ID }}
+          MAPCHORUS_DRIVE_CLIENT_SECRET: ${{ secrets.MAPCHORUS_DRIVE_CLIENT_SECRET }}
+          # Dedicated Drive OAuth token (folder on a different Google account)
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.MAPCHORUS_DRIVE_CLIENT_ID || secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.MAPCHORUS_DRIVE_CLIENT_SECRET || secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.MAPCHORUS_DRIVE_REFRESH_TOKEN || secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
           # Google Sheets SEO override (Sheet first, Gemini fallback)
           SEO_SHEET_ID: ${{ secrets.SEO_SHEET_ID || vars.SEO_SHEET_ID }}
           SEO_SHEET_TAB: ${{ vars.SEO_SHEET_TAB || 'SEO' }}
@@ -171,6 +178,13 @@ jobs:
           MAPCHORUS_YT_CLIENT_ID: ${{ secrets.MAPCHORUS_YT_CLIENT_ID }}
           MAPCHORUS_YT_CLIENT_SECRET: ${{ secrets.MAPCHORUS_YT_CLIENT_SECRET }}
           MAPCHORUS_YT_REFRESH_TOKEN: ${{ secrets.MAPCHORUS_YT_REFRESH_TOKEN }}
+          MAPCHORUS_DRIVE_REFRESH_TOKEN: ${{ secrets.MAPCHORUS_DRIVE_REFRESH_TOKEN }}
+          MAPCHORUS_DRIVE_CLIENT_ID: ${{ secrets.MAPCHORUS_DRIVE_CLIENT_ID }}
+          MAPCHORUS_DRIVE_CLIENT_SECRET: ${{ secrets.MAPCHORUS_DRIVE_CLIENT_SECRET }}
+          # Dedicated Drive OAuth token (folder on a different Google account)
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.MAPCHORUS_DRIVE_CLIENT_ID || secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.MAPCHORUS_DRIVE_CLIENT_SECRET || secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.MAPCHORUS_DRIVE_REFRESH_TOKEN || secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
         run: python main.py --list-channels || true
 
       - name: Execute pipeline
@@ -186,6 +200,13 @@ jobs:
           MAPCHORUS_YT_CLIENT_ID: ${{ secrets.MAPCHORUS_YT_CLIENT_ID }}
           MAPCHORUS_YT_CLIENT_SECRET: ${{ secrets.MAPCHORUS_YT_CLIENT_SECRET }}
           MAPCHORUS_YT_REFRESH_TOKEN: ${{ secrets.MAPCHORUS_YT_REFRESH_TOKEN }}
+          MAPCHORUS_DRIVE_REFRESH_TOKEN: ${{ secrets.MAPCHORUS_DRIVE_REFRESH_TOKEN }}
+          MAPCHORUS_DRIVE_CLIENT_ID: ${{ secrets.MAPCHORUS_DRIVE_CLIENT_ID }}
+          MAPCHORUS_DRIVE_CLIENT_SECRET: ${{ secrets.MAPCHORUS_DRIVE_CLIENT_SECRET }}
+          # Dedicated Drive OAuth token (folder on a different Google account)
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.MAPCHORUS_DRIVE_CLIENT_ID || secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.MAPCHORUS_DRIVE_CLIENT_SECRET || secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.MAPCHORUS_DRIVE_REFRESH_TOKEN || secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
           # Google Sheets SEO override (Sheet first, Gemini fallback)
           SEO_SHEET_ID: ${{ secrets.SEO_SHEET_ID || vars.SEO_SHEET_ID }}
           SEO_SHEET_TAB: ${{ vars.SEO_SHEET_TAB || 'SEO' }}
