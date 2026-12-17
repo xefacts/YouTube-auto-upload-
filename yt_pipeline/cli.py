@@ -99,11 +99,25 @@ def main(argv: list[str] | None = None) -> int:
     if args.doctor:
         return run_doctor(config)
 
-    if args.set_private:
+    if args.set_private is not None:
+        from yt_pipeline.security import redact_secrets
         from yt_pipeline.youtube_uploader import YouTubeAPIUploader
 
-        uploader = YouTubeAPIUploader(config)
-        result = uploader.set_video_private(args.set_private)
+        # Never fall through to the full pipeline from this mode: an empty id
+        # must fail loudly instead of starting a surprise live run.
+        if not args.set_private:
+            msg = "set-private: no video id received (client_payload.video_id)"
+            print(msg, flush=True)
+            emit_annotation("error", "Set private", msg)
+            return 1
+        try:
+            uploader = YouTubeAPIUploader(config)
+            result = uploader.set_video_private(args.set_private)
+        except Exception as exc:  # noqa: BLE001
+            msg = redact_secrets(f"set-private failed: {type(exc).__name__}: {exc}")
+            print(msg, flush=True)
+            emit_annotation("error", "Set private", msg)
+            return 1
         state = "still-scheduled" if result["scheduled"] else "unscheduled"
         msg = (
             f"Video {result['video_id']}: privacy={result['privacy_status'] or '?'} "

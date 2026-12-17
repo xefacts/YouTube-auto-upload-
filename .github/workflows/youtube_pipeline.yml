@@ -255,6 +255,7 @@ jobs:
               python main.py --live
               ;;
             set_private)
+              echo "::notice title=set_private::video id received (length=${#INPUT_VIDEO_ID})"
               PYTHONUNBUFFERED=1 timeout 120 python main.py --set-private "$INPUT_VIDEO_ID"
               ;;
             *)
