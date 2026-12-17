@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import time
 from pathlib import Path
 from typing import Any, Protocol
@@ -197,6 +198,39 @@ class YouTubeAPIUploader:
             creds = resolve_youtube_credentials(config)
             service = build("youtube", "v3", credentials=creds, cache_discovery=False)
         self.service = service
+
+    def set_video_private(self, video_id: str) -> dict[str, Any]:
+        """Cancel scheduled publishing for one video and keep it private.
+
+        A scheduled video auto-publishes at ``publishAt`` even after the upload
+        run has finished, so "keep it private" requires an active videos.update
+        that clears the schedule. In the Data API an explicit ``null`` clears an
+        optional field; the follow-up list call verifies the result.
+        """
+        if not re.fullmatch(r"[A-Za-z0-9_-]{6,24}", video_id or ""):
+            raise ValueError(f"Invalid YouTube video id: {video_id!r}")
+
+        response = (
+            self.service.videos()
+            .update(
+                part="status",
+                body={
+                    "id": video_id,
+                    "status": {"privacyStatus": "private", "publishAt": None},
+                },
+            )
+            .execute()
+        )
+        listed = self.service.videos().list(part="status", id=video_id).execute()
+        items = listed.get("items") or []
+        status = (items[0].get("status") if items else {}) or {}
+        merged = {**(response.get("status") or {}), **status}
+        return {
+            "video_id": video_id,
+            "privacy_status": str(merged.get("privacyStatus") or ""),
+            "publish_at": str(merged.get("publishAt") or ""),
+            "scheduled": bool(merged.get("publishAt")),
+        }
 
     def upload(
         self,

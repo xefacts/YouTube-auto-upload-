@@ -135,7 +135,7 @@ jobs:
           python -m pip check
 
       - name: Validate offline configuration & credential shapes
-        if: steps.mode.outputs.paused != 'true' && steps.mode.outputs.run_mode != 'simulate' && steps.mode.outputs.run_mode != 'doctor'
+        if: steps.mode.outputs.paused != 'true' && steps.mode.outputs.run_mode != 'simulate' && steps.mode.outputs.run_mode != 'doctor' && steps.mode.outputs.run_mode != 'set_private'
         env:
           DRY_RUN: ${{ steps.mode.outputs.run_mode != 'live' && 'true' || 'false' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -239,6 +239,7 @@ jobs:
           GEMINI_USE_FILES_API: ${{ vars.GEMINI_USE_FILES_API || 'false' }}
           STATE_LEDGER_PATH: state/published_history.json
           WORK_DIR: work
+          INPUT_VIDEO_ID: ${{ github.event.client_payload.video_id }}
         run: |
           case "${{ steps.mode.outputs.run_mode }}" in
             simulate)
@@ -252,6 +253,9 @@ jobs:
               ;;
             live)
               python main.py --live
+              ;;
+            set_private)
+              PYTHONUNBUFFERED=1 timeout 120 python main.py --set-private "$INPUT_VIDEO_ID"
               ;;
             *)
               echo "::error::Unknown mode '${{ steps.mode.outputs.run_mode }}'"
