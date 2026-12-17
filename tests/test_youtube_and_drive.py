@@ -433,3 +433,38 @@ def test_load_drive_credentials_uses_dedicated_drive_client_pair():
     assert kwargs["refresh_token"] == "1//drive-token"
     assert kwargs["client_id"] == "drive-cid.apps.googleusercontent.com"
     assert kwargs["client_secret"] == "drive-secret"
+
+
+def test_set_video_private_clears_scheduled_publish():
+    """Cancelling the schedule sends privacyStatus=private and publishAt=null."""
+    from yt_pipeline.youtube_uploader import YouTubeAPIUploader
+
+    fake_service = Mock()
+    update_call = fake_service.videos.return_value.update.return_value
+    update_call.execute.return_value = {
+        "id": "Kk7tXiRKqOM",
+        "status": {"privacyStatus": "private"},
+    }
+    list_call = fake_service.videos.return_value.list.return_value
+    list_call.execute.return_value = {
+        "items": [{"id": "Kk7tXiRKqOM", "status": {"privacyStatus": "private"}}]
+    }
+
+    uploader = YouTubeAPIUploader(PipelineConfig(), service=fake_service)
+    result = uploader.set_video_private("Kk7tXiRKqOM")
+
+    body = fake_service.videos.return_value.update.call_args.kwargs["body"]
+    assert body == {
+        "id": "Kk7tXiRKqOM",
+        "status": {"privacyStatus": "private", "publishAt": None},
+    }
+    assert result["privacy_status"] == "private"
+    assert result["scheduled"] is False
+
+
+def test_set_video_private_rejects_bad_video_ids():
+    from yt_pipeline.youtube_uploader import YouTubeAPIUploader
+
+    uploader = YouTubeAPIUploader(PipelineConfig(), service=Mock())
+    with pytest.raises(ValueError):
+        uploader.set_video_private("bad id!; not-a-video")

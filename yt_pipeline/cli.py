@@ -57,6 +57,11 @@ def build_parser() -> argparse.ArgumentParser:
     run_flag.add_argument("--dry-run", action="store_true", help="Force dry-run mode (no YouTube upload)")
     run_flag.add_argument("--live", action="store_true", help="Force live upload mode")
 
+    mode.add_argument(
+        "--set-private",
+        metavar="VIDEO_ID",
+        help="Cancel scheduled publishing for one video and keep it private",
+    )
     parser.add_argument(
         "--channel",
         metavar="ID",
@@ -93,6 +98,20 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.doctor:
         return run_doctor(config)
+
+    if args.set_private:
+        from yt_pipeline.youtube_uploader import YouTubeAPIUploader
+
+        uploader = YouTubeAPIUploader(config)
+        result = uploader.set_video_private(args.set_private)
+        state = "still-scheduled" if result["scheduled"] else "unscheduled"
+        msg = (
+            f"Video {result['video_id']}: privacy={result['privacy_status'] or '?'} "
+            f"publishAt={result['publish_at'] or '(none)'} -> {state}"
+        )
+        print(msg, flush=True)
+        emit_annotation("notice", "Set private", msg)
+        return 0 if result["privacy_status"] == "private" and not result["scheduled"] else 1
 
     if args.inspect:
         target = Path(args.inspect)
