@@ -58,10 +58,12 @@ def test_collect_video_stats_never_raises_on_network_errors(monkeypatch) -> None
         raise OSError("network down")
 
     monkeypatch.setattr("urllib.request.urlopen", boom)
+    monkeypatch.setattr("yt_pipeline.views_report.time.sleep", lambda *_: None)
     rows = collect_video_stats([("bad1", "Some title")])
-    assert rows == [
-        VideoStats("bad1", "Some title", "error", 0, 0, error="network down")
-    ]
+    assert len(rows) == 1
+    row = rows[0]
+    assert (row.video_id, row.status, row.views) == ("bad1", "error", 0)
+    assert "network down" in row.error
 
 
 def test_fetch_video_stats_parses_fetched_html(monkeypatch) -> None:

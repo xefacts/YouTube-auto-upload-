@@ -118,10 +118,12 @@ def main(argv: list[str] | None = None) -> int:
         report = format_stats_report(rows)
         print(report, flush=True)
         for row in rows:
+            note = f" — {row.error}" if row.error else ""
             emit_annotation(
                 "notice",
                 "Views",
-                f"{row.video_id}: {row.views} views, {row.likes} likes ({row.status})",
+                f"{row.video_id}: {row.views} views, {row.likes} likes "
+                f"({row.status}){note}",
             )
         snapshot = state_dir / "views_report.json"
         write_stats_snapshot(rows, snapshot)
