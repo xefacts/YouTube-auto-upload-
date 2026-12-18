@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T02:29:58.431693+00:00",
+  "generated_at": "2026-12-18T02:37:17.262530+00:00",
   "rows": [
     {
       "video_id": "E_vzg7-J6Fc",
       "title": "Why Being 'Very Good' Makes You Go Broke",
-      "status": "error",
-      "views": 0,
+      "status": "public",
+      "views": 2,
       "likes": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "error": ""
     },
     {
       "video_id": "Kk7tXiRKqOM",
@@ -15,15 +15,15 @@
       "status": "error",
       "views": 0,
       "likes": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "error": "www.youtube.com: no counts in page; www.youtube-nocookie.com: no counts in page"
     },
     {
       "video_id": "I6b3YkHByx8",
       "title": "Where Famous Car Brands Actually Come From \ud83d\uddfa\ufe0f\ud83c\udfce\ufe0f",
-      "status": "error",
-      "views": 0,
+      "status": "public",
+      "views": 84,
       "likes": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "error": ""
     }
   ]
 }
