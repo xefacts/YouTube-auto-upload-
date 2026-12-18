@@ -270,7 +270,7 @@ jobs:
       - name: Views report (public stats for every published video)
         # Runs after every live pipeline run and on demand (mode=views-report).
         # Reads only public watch pages, so it needs no OAuth scopes at all.
-        if: always() && steps.mode.outputs.paused != 'true' && (steps.mode.outputs.run_mode == 'live' || steps.mode.outputs.run_mode == 'views-report')
+        if: always() && steps.mode.outputs.paused != 'true' && steps.mode.outputs.run_mode == 'live'
         run: |
           PYTHONUNBUFFERED=1 timeout 180 python main.py --views-report || echo "::warning::views report step failed (non-fatal)"
 
