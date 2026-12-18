@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T02:37:17.262530+00:00",
+  "generated_at": "2026-12-18T02:42:15.026388+00:00",
   "rows": [
     {
       "video_id": "E_vzg7-J6Fc",
@@ -12,17 +12,17 @@
     {
       "video_id": "Kk7tXiRKqOM",
       "title": "Where the World's Biggest Apps Were Actually Made",
-      "status": "error",
-      "views": 0,
-      "likes": 0,
-      "error": "www.youtube.com: no counts in page; www.youtube-nocookie.com: no counts in page"
+      "status": "public",
+      "views": 33,
+      "likes": 1,
+      "error": ""
     },
     {
       "video_id": "I6b3YkHByx8",
       "title": "Where Famous Car Brands Actually Come From \ud83d\uddfa\ufe0f\ud83c\udfce\ufe0f",
       "status": "public",
-      "views": 84,
-      "likes": 0,
+      "views": 88,
+      "likes": 2,
       "error": ""
     }
   ]
