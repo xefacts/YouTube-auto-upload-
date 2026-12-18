@@ -241,7 +241,7 @@ https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz
       "channel_niche": "personal finance for beginners",
       "channel_language": "en",
       "privacy_status": "private",
-      "schedule_timezone": "America/New_York",
+      "schedule_timezone": "Asia/Karachi",
       "schedule_slots_hours": "7,12,18",
       "rest_day": "sunday",
       "max_uploads_per_run": 1,

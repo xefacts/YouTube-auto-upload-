@@ -165,7 +165,7 @@ All 15 channels share the same slots, in US Eastern time.
 | `18:00` | 18:00 | 04:00 (+1) | short 2 |
 
 ```json
-"schedule_timezone": "America/New_York",
+"schedule_timezone": "Asia/Karachi",
 "schedule_slots_hours": "7,12,18"
 ```
 
