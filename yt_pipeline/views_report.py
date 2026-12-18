@@ -20,6 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 _WATCH_URL = "https://www.youtube.com/watch?v={video_id}&hl=en&gl=US"
+_MOBILE_URL = "https://m.youtube.com/watch?v={video_id}&hl=en&gl=US"
 _EMBED_URL = "https://www.youtube-nocookie.com/embed/{video_id}?hl=en"
 _REQUEST_HEADERS = {
     "User-Agent": (
@@ -35,12 +36,13 @@ _REQUEST_HEADERS = {
 _VIEWS_META_RE = re.compile(r'<meta itemprop="interactionCount" content="(\d+)">')
 _VIEWS_JSON_RE = re.compile(r'"viewCount":"(\d+)"')
 _LIKES_LABEL_RE = re.compile(
-    r'"label":"[Ll]ike this video along with ([\d,]+) other people'
+    r'"(?:label|accessibilityText)":"[Ll]ike this video along with '
+    r'([\d,]+) other (?:people|person)'
 )
 _TITLE_RE = re.compile(r"<title>(.*?)</title>", re.DOTALL)
 _TIMEOUT_SECONDS = 15
 _FETCH_PAUSE_SECONDS = 0.5
-_FETCH_ATTEMPTS = 3
+_FETCH_ATTEMPTS = 4
 _RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 
 
@@ -111,6 +113,7 @@ def fetch_video_stats(video_id: str, fallback_title: str = "") -> VideoStats:
     """Fetch a public watch page (embed fallback) and parse it. Never raises."""
     urls = [
         _WATCH_URL.format(video_id=video_id),
+        _MOBILE_URL.format(video_id=video_id),
         _EMBED_URL.format(video_id=video_id),
     ]
     errors: list[str] = []
