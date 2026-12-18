@@ -229,8 +229,8 @@ jobs:
           MAX_UPLOADS_PER_DAY: ${{ vars.MAX_UPLOADS_PER_DAY || '2' }}
           MIN_HOURS_BETWEEN_UPLOADS: ${{ vars.MIN_HOURS_BETWEEN_UPLOADS || '12' }}
           MAX_CONSECUTIVE_SAME_THEME: ${{ vars.MAX_CONSECUTIVE_SAME_THEME || '2' }}
-          SCHEDULE_TIMEZONE: ${{ vars.SCHEDULE_TIMEZONE || 'America/New_York' }}
-          SCHEDULE_SLOTS_HOURS: ${{ vars.SCHEDULE_SLOTS_HOURS || '14,20' }}
+          SCHEDULE_TIMEZONE: ${{ vars.SCHEDULE_TIMEZONE || 'Asia/Karachi' }}
+          SCHEDULE_SLOTS_HOURS: ${{ vars.SCHEDULE_SLOTS_HOURS || '14' }}
           ENABLE_SCHEDULED_PUBLISH: ${{ vars.ENABLE_SCHEDULED_PUBLISH || 'true' }}
           # Safety pin: refuse to upload when the token belongs to another channel.
           YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID || '' }}
@@ -258,18 +258,28 @@ jobs:
               echo "::notice title=set_private::video id received (length=${#INPUT_VIDEO_ID})"
               PYTHONUNBUFFERED=1 timeout 120 python main.py --set-private "$INPUT_VIDEO_ID"
               ;;
+            views-report)
+              PYTHONUNBUFFERED=1 timeout 180 python main.py --views-report
+              ;;
             *)
               echo "::error::Unknown mode '${{ steps.mode.outputs.run_mode }}'"
               exit 1
               ;;
           esac
 
+      - name: Views report (public stats for every published video)
+        # Runs after every live pipeline run and on demand (mode=views-report).
+        # Reads only public watch pages, so it needs no OAuth scopes at all.
+        if: always() && steps.mode.outputs.paused != 'true' && (steps.mode.outputs.run_mode == 'live' || steps.mode.outputs.run_mode == 'views-report')
+        run: |
+          PYTHONUNBUFFERED=1 timeout 180 python main.py --views-report || echo "::warning::views report step failed (non-fatal)"
+
       - name: Commit updated state ledgers (live runs only)
         # CRITICAL: `always()` keeps this step running even when the pipeline
         # exited non-zero (e.g. one channel crashed). Without it, videos that
         # DID upload would never be recorded, and the next run would upload the
         # same files again (YouTube rejects duplicates, but the ledger drifts).
-        if: always() && steps.mode.outputs.paused != 'true' && steps.mode.outputs.run_mode == 'live'
+        if: always() && steps.mode.outputs.paused != 'true' && (steps.mode.outputs.run_mode == 'live' || steps.mode.outputs.run_mode == 'views-report')
         run: |
           # Every channel owns its own ledger: state/published_history.json for
           # single-channel mode plus state/published_history_<channel>.json for

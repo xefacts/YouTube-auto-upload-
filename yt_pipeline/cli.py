@@ -62,6 +62,11 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="VIDEO_ID",
         help="Cancel scheduled publishing for one video and keep it private",
     )
+    mode.add_argument(
+        "--views-report",
+        action="store_true",
+        help="Fetch public view/like stats for every published video (no credentials needed).",
+    )
     parser.add_argument(
         "--channel",
         metavar="ID",
@@ -98,6 +103,30 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.doctor:
         return run_doctor(config)
+
+    if args.views_report:
+        from yt_pipeline.views_report import (
+            collect_video_stats,
+            format_stats_report,
+            load_ledger_video_ids,
+            write_stats_snapshot,
+        )
+
+        state_dir = Path(config.state_ledger_path).parent
+        entries = load_ledger_video_ids(state_dir)
+        rows = collect_video_stats(entries)
+        report = format_stats_report(rows)
+        print(report, flush=True)
+        for row in rows:
+            emit_annotation(
+                "notice",
+                "Views",
+                f"{row.video_id}: {row.views} views, {row.likes} likes ({row.status})",
+            )
+        snapshot = state_dir / "views_report.json"
+        write_stats_snapshot(rows, snapshot)
+        print(f"Wrote {snapshot}", flush=True)
+        return 0
 
     if args.set_private is not None:
         from yt_pipeline.security import redact_secrets

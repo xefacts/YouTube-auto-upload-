@@ -115,7 +115,7 @@ class PipelineConfig:
     max_uploads_per_day: int = 2
     min_hours_between_uploads: float = 12.0
     max_consecutive_same_theme: int = 2
-    schedule_timezone: str = "America/New_York"
+    schedule_timezone: str = "Asia/Karachi"
     schedule_slot_hours: tuple[int, ...] = (14, 20)
     enable_scheduled_publish: bool = True
 
@@ -208,8 +208,8 @@ class PipelineConfig:
                 0.0, _env_float(source, "MIN_HOURS_BETWEEN_UPLOADS", 12.0)
             ),
             max_consecutive_same_theme=max(1, _env_int(source, "MAX_CONSECUTIVE_SAME_THEME", 2)),
-            schedule_timezone=_env_str(source, "SCHEDULE_TIMEZONE", default="America/New_York"),
-            schedule_slot_hours=_env_int_tuple(source, "SCHEDULE_SLOTS_HOURS", (14, 20)),
+            schedule_timezone=_env_str(source, "SCHEDULE_TIMEZONE", default="Asia/Karachi"),
+            schedule_slot_hours=_env_int_tuple(source, "SCHEDULE_SLOTS_HOURS", (14,)),
             enable_scheduled_publish=_env_bool(source, "ENABLE_SCHEDULED_PUBLISH", True),
             min_quality_score=max(0, min(100, _env_int(source, "MIN_QUALITY_SCORE", 80))),
             min_duration_sec=max(1.0, _env_float(source, "MIN_DURATION_SEC", 5.0)),

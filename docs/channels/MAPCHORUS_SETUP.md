@@ -123,12 +123,35 @@ The workflow runs once per night at **02:00 PKT** (`0 21 * * *` UTC). This
 run both uploads and commits the state ledgers ("save"). Manual runs stay
 available via **Run workflow** (workflow_dispatch) and repository_dispatch.
 
+### Publish slots (PKT)
+
+Every upload is **private first** and publishes later via a booked slot.
+Defaults: **2:00 PM Pakistan time (`Asia/Karachi`)**, one video per day.
+Override any time with repo variables (no secrets involved):
+
+```bash
+gh variable set SCHEDULE_TIMEZONE --body "Asia/Karachi"
+gh variable set SCHEDULE_SLOTS_HOURS --body "14,20"
+```
+
+- `SCHEDULE_TIMEZONE` — IANA timezone for the slots (default `Asia/Karachi`).
+- `SCHEDULE_SLOTS_HOURS` — comma-separated publish hours, 24h local time
+  (default `14` = 2:00 PM PKT). Multiple hours publish multiple videos per
+  day, e.g. `14,20` = 2:00 PM and 8:00 PM PKT.
+
+### Views report
+
+After every live run the pipeline appends a **public views/likes report**
+(no OAuth scopes needed) to the run page and writes `state/views_report.json`
+(ledger-committed). On demand: dispatch with `mode=views-report`, or run
+`python main.py --views-report` anywhere.
+
 ## 5. Test
 
 Run the preflight doctor from the Actions tab (mode = `doctor`) or:
 
 ```
-gh workflow run youtube_pipeline.yml --ref arena/38ba943d-youtube-auto-upload -f mode=doctor
+gh workflow run youtube_pipeline.yml --ref main -f mode=doctor
 ```
 
 It prints a secret inventory (SET / MISSING), then live-probes Drive,

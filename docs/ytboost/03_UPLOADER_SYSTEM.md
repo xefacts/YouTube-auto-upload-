@@ -251,7 +251,7 @@ All 15 channels share the same slots. Consistency builds the audience habit.
 | Evening | **18:00 ET** | 04:00 PKT (+1) | short 2 |
 
 ```json
-"schedule_timezone": "America/New_York",
+"schedule_timezone": "Asia/Karachi",
 "schedule_slots_hours": "7,12,18"
 ```
 
