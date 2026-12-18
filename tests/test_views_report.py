@@ -82,6 +82,18 @@ def test_fetch_video_stats_parses_fetched_html(monkeypatch) -> None:
     assert stats.views == 32 and stats.status == "public"
 
 
+def test_parse_singular_like_label_and_accessibility_text() -> None:
+    page = (
+        '<html><head><title>One Like - YouTube</title>'
+        '<meta itemprop="interactionCount" content="33">'
+        '</head><body>"accessibilityText":"like this video along with 1 other person"'
+        '</body></html>'
+    )
+    stats = parse_stats_page(page, "s1")
+    assert stats.views == 33
+    assert stats.likes == 1
+
+
 def test_format_stats_report_totals_and_empty_state() -> None:
     rows = [
         VideoStats("a1", "First", "public", 10, 1),
