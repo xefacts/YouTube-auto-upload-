@@ -468,3 +468,28 @@ def test_set_video_private_rejects_bad_video_ids():
     uploader = YouTubeAPIUploader(PipelineConfig(), service=Mock())
     with pytest.raises(ValueError):
         uploader.set_video_private("bad id!; not-a-video")
+
+
+def test_delete_video_removes_it_and_verifies_it_is_gone():
+    """videos.delete runs, then a list call must show zero items."""
+    from yt_pipeline.youtube_uploader import YouTubeAPIUploader
+
+    fake_service = Mock()
+    delete_call = fake_service.videos.return_value.delete.return_value
+    delete_call.execute.return_value = ""
+    list_call = fake_service.videos.return_value.list.return_value
+    list_call.execute.return_value = {"items": []}
+
+    uploader = YouTubeAPIUploader(PipelineConfig(), service=fake_service)
+    result = uploader.delete_video("Kk7tXiRKqOM")
+
+    assert fake_service.videos.return_value.delete.call_args.kwargs["id"] == "Kk7tXiRKqOM"
+    assert result == {"video_id": "Kk7tXiRKqOM", "deleted": True, "verified_gone": True}
+
+
+def test_delete_video_rejects_bad_video_ids():
+    from yt_pipeline.youtube_uploader import YouTubeAPIUploader
+
+    uploader = YouTubeAPIUploader(PipelineConfig(), service=Mock())
+    with pytest.raises(ValueError):
+        uploader.delete_video("../../etc/passwd")

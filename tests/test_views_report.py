@@ -121,6 +121,14 @@ def test_ledger_loader_and_snapshot_roundtrip(tmp_path) -> None:
     entries = load_ledger_video_ids(tmp_path)
     assert entries == [("v1", "Title One"), ("v2", "file2.mp4"), ("v3", "Three")]
 
+    # Deleted entries are skipped so reports stop counting them.
+    (tmp_path / "published_history.json").write_text(
+        json.dumps(
+            {"published": [{"youtube_video_id": "v1", "deleted": True}, {"youtube_video_id": "v2"}]}
+        )
+    )
+    assert load_ledger_video_ids(tmp_path) == [("v2", ""), ("v3", "Three")]
+
     snapshot = tmp_path / "views_report.json"
     write_stats_snapshot([VideoStats("v1", "Title One", "public", 5, 1)], snapshot)
     payload = json.loads(snapshot.read_text())

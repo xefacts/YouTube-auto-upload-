@@ -63,6 +63,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Cancel scheduled publishing for one video and keep it private",
     )
     mode.add_argument(
+        "--delete",
+        dest="delete_video",
+        metavar="VIDEO_ID",
+        help="Permanently delete one uploaded video (irreversible).",
+    )
+    mode.add_argument(
         "--views-report",
         action="store_true",
         help="Fetch public view/like stats for every published video (no credentials needed).",
@@ -78,6 +84,25 @@ def build_parser() -> argparse.ArgumentParser:
         help="Print every channel id discovered in CHANNELS_JSON and exit",
     )
     return parser
+
+
+def _mark_ledger_entry_deleted(state_dir: Path, video_id: str) -> None:
+    """Flag a ledger entry as deleted so reports stop counting it."""
+    import json as _json
+
+    for ledger_path in sorted(state_dir.glob("published_history*.json")):
+        try:
+            data = _json.loads(ledger_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        changed = False
+        for item in data.get("published", []):
+            if item.get("youtube_video_id") == video_id and not item.get("deleted"):
+                item["deleted"] = True
+                changed = True
+        if changed:
+            ledger_path.write_text(_json.dumps(data, indent=2), encoding="utf-8")
+            print(f"Ledger updated: {ledger_path}", flush=True)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -128,6 +153,33 @@ def main(argv: list[str] | None = None) -> int:
         snapshot = state_dir / "views_report.json"
         write_stats_snapshot(rows, snapshot)
         print(f"Wrote {snapshot}", flush=True)
+        return 0
+
+    if args.delete_video is not None:
+        from yt_pipeline.security import redact_secrets
+        from yt_pipeline.youtube_uploader import YouTubeAPIUploader
+
+        # Like set-private: an empty id must fail loudly, never fall through.
+        if not args.delete_video:
+            msg = "delete: no video id received (client_payload.video_id)"
+            print(msg, flush=True)
+            emit_annotation("error", "Delete video", msg)
+            return 1
+        try:
+            uploader = YouTubeAPIUploader(config)
+            result = uploader.delete_video(args.delete_video)
+        except Exception as exc:  # noqa: BLE001
+            msg = redact_secrets(f"delete failed: {type(exc).__name__}: {exc}")
+            print(msg, flush=True)
+            emit_annotation("error", "Delete video", msg)
+            return 1
+        _mark_ledger_entry_deleted(
+            Path(config.state_ledger_path).parent, args.delete_video
+        )
+        state = "verified gone" if result["verified_gone"] else "deleted (not yet verified)"
+        msg = f"Deleted video {result['video_id']} — {state}"
+        print(msg, flush=True)
+        emit_annotation("notice", "Delete video", msg)
         return 0
 
     if args.set_private is not None:

@@ -184,6 +184,8 @@ def load_ledger_video_ids(state_dir: Path) -> list[tuple[str, str]]:
         except (OSError, ValueError):
             continue
         for item in data.get("published", []):
+            if item.get("deleted"):
+                continue
             video_id = str(item.get("youtube_video_id") or "").strip()
             if not video_id or video_id in seen:
                 continue
