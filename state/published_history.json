@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-19T00:10:09Z",
+  "updated_at": "2026-12-19T23:45:39Z",
   "channel": {
     "niche": "personal finance and business",
     "ledger_notes": "Persistent public-safe state ledger tracking uploaded videos, semantic topics, queued videos, and rejected files. Zero secrets or private media are ever stored here."
@@ -742,15 +742,14 @@
       "scheduled_publish_at": "2026-12-19T09:00:00Z",
       "scheduled_slot_key": "2026-12-19 14",
       "model_used": "gemini-3.8-flash"
-    }
-  ],
-  "queued": [
+    },
     {
       "drive_file_id": "1stHOBYWM84VgrfU5ufuxwG3HBO2gbQ1T",
-      "filename": "MapChorus_20261218_IconicSneakersByCountry.mp4",
       "file_sha256": "6d66bea87af53a8d9834593c26cdee3ef730ef472ad3476f31a6e132e1c075cb",
-      "duration_sec": 60.0,
-      "quality_score": 88,
+      "filename": "MapChorus_20261218_IconicSneakersByCountry.mp4",
+      "youtube_video_id": "aTpX1J3t1PI",
+      "youtube_url": "https://youtu.be/aTpX1J3t1PI",
+      "privacy_status": "private",
       "canonical_topic": "Iconic Sneaker Brands by Country of Origin",
       "theme_cluster": "global-brand-origins",
       "angle": "Musical geographic breakdown matching world-famous athletic footwear brands to their founding nations",
@@ -784,46 +783,6 @@
         "Nike Global Supply Chain and Brand Valuation"
       ],
       "summary": "This video maps out twelve legendary sneaker brands across six major nations, detailing the geographic birthplaces of sportswear giants like Adidas, Puma, Reebok, and Diadora. Through synchronized 3D mapping and upbeat rhythm, it provides a fast-paced overview of global athletic footwear origins.",
-      "seo": {
-        "title": "Where Iconic Sneaker Brands Actually Come From",
-        "description": "Ever wondered where your favorite sneaker brands were actually born? We map out 12 iconic footwear brands across 6 countries—from Germany's Herzogenaurach rivalry (Adidas & Puma) to classic British terrace icons (Reebok & Umbro) and Italian craftsmanship (Diadora & Fila).\n\nKey Takeaways:\n• Discover the birthplace of major European and American sneaker corporations\n• Understand how regional athletic cultures shaped global footwear giants\n• Test your knowledge of international sportswear heritage\n\n#SneakerCulture #BrandOrigins #BusinessHistory #Geography #FootwearDesign\n\nChapters:\n00:00 Global Sneaker Countdown\n00:07 USA & German Footwear Rivals\n00:13 Italy & Japan Athletic Giants\n00:20 UK & South Korea Classics\n00:27 Global Map Chorus Recap",
-        "tags": [
-          "sneaker brands by country",
-          "where sneakers are from",
-          "sneaker brand origins",
-          "adidas puma origin",
-          "reebok country of origin",
-          "diadora history",
-          "footwear brand geography",
-          "global business brands",
-          "famous sneaker brands"
-        ],
-        "category_id": "27",
-        "category_name": "Education",
-        "chapters": [
-          {
-            "timestamp": "00:00",
-            "title": "Global Sneaker Countdown"
-          },
-          {
-            "timestamp": "00:07",
-            "title": "USA & German Footwear Rivals"
-          },
-          {
-            "timestamp": "00:13",
-            "title": "Italy & Japan Athletic Giants"
-          },
-          {
-            "timestamp": "00:20",
-            "title": "UK & South Korea Classics"
-          },
-          {
-            "timestamp": "00:27",
-            "title": "Global Map Chorus Recap"
-          }
-        ],
-        "language": "en"
-      },
       "embedding": [
         0.16523,
         -0.03148,
@@ -954,11 +913,27 @@
         -0.09343,
         0.06271
       ],
-      "queued_at": "2026-12-19T00:09:22Z",
-      "model_used": "gemini-3.8-flash",
-      "hold_reason": "Queued for next cycle (run cap 1 reached; preserves channel pacing)."
+      "quality_score": 88,
+      "seo_title": "Where Iconic Sneaker Brands Actually Come From",
+      "category_id": "27",
+      "tags": [
+        "sneaker brands by country",
+        "where sneakers are from",
+        "sneaker brand origins",
+        "adidas puma origin",
+        "reebok country of origin",
+        "diadora history",
+        "footwear brand geography",
+        "global business brands",
+        "famous sneaker brands"
+      ],
+      "published_at": "2026-12-19T23:45:37Z",
+      "scheduled_publish_at": "2026-12-20T09:00:00Z",
+      "scheduled_slot_key": "2026-12-20 14",
+      "model_used": "gemini-3.8-flash"
     }
   ],
+  "queued": [],
   "rejected": [
     {
       "drive_file_id": "1E9PDFdASH9ke7oexgOPni7jD1JIAGwcI",
@@ -989,9 +964,9 @@
     }
   ],
   "run_stats": {
-    "total_runs": 14,
-    "last_run_at": "2026-12-19T00:10:09Z",
+    "total_runs": 15,
+    "last_run_at": "2026-12-19T23:45:39Z",
     "last_run_mode": "live",
-    "last_run_summary": "discovered=5 uploaded=1 queued=1 rejected_quality=0 rejected_dup=1"
+    "last_run_summary": "discovered=5 uploaded=1 queued=0 rejected_quality=0 rejected_dup=0"
   }
 }
