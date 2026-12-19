@@ -232,6 +232,25 @@ class YouTubeAPIUploader:
             "scheduled": bool(merged.get("publishAt")),
         }
 
+    def delete_video(self, video_id: str) -> dict[str, Any]:
+        """Permanently delete one uploaded video. Irreversible.
+
+        videos.delete needs the youtube.force-ssl scope (the upload-only
+        scope is not enough). The follow-up list call verifies the video is
+        really gone instead of trusting the 204 response.
+        """
+        if not re.fullmatch(r"[A-Za-z0-9_-]{6,24}", video_id or ""):
+            raise ValueError(f"Invalid YouTube video id: {video_id!r}")
+
+        self.service.videos().delete(id=video_id).execute()
+        listed = self.service.videos().list(part="status", id=video_id).execute()
+        gone = not (listed.get("items") or [])
+        return {
+            "video_id": video_id,
+            "deleted": True,
+            "verified_gone": gone,
+        }
+
     def upload(
         self,
         *,

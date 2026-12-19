@@ -258,6 +258,10 @@ jobs:
               echo "::notice title=set_private::video id received (length=${#INPUT_VIDEO_ID})"
               PYTHONUNBUFFERED=1 timeout 120 python main.py --set-private "$INPUT_VIDEO_ID"
               ;;
+            delete)
+              echo "::notice title=delete::video id received (length=${#INPUT_VIDEO_ID})"
+              PYTHONUNBUFFERED=1 timeout 120 python main.py --delete "$INPUT_VIDEO_ID"
+              ;;
             views-report)
               PYTHONUNBUFFERED=1 timeout 180 python main.py --views-report
               ;;
