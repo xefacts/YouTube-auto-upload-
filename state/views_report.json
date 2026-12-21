@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T23:45:46.828269+00:00",
+  "generated_at": "2026-12-21T00:15:38.056097+00:00",
   "rows": [
     {
       "video_id": "E_vzg7-J6Fc",
@@ -13,17 +13,17 @@
       "video_id": "Kk7tXiRKqOM",
       "title": "Where the World's Biggest Apps Were Actually Made",
       "status": "public",
-      "views": 124,
+      "views": 126,
       "likes": 4,
       "error": ""
     },
     {
       "video_id": "I6b3YkHByx8",
       "title": "Where Famous Car Brands Actually Come From \ud83d\uddfa\ufe0f\ud83c\udfce\ufe0f",
-      "status": "error",
-      "views": 0,
-      "likes": 0,
-      "error": "www.youtube.com: no counts in page; m.youtube.com: no counts in page; www.youtube-nocookie.com: no counts in page"
+      "status": "public",
+      "views": 1552,
+      "likes": 20,
+      "error": ""
     },
     {
       "video_id": "URPDxFzKsU0",
@@ -36,10 +36,10 @@
     {
       "video_id": "aTpX1J3t1PI",
       "title": "Where Iconic Sneaker Brands Actually Come From",
-      "status": "error",
-      "views": 0,
-      "likes": 0,
-      "error": "www.youtube.com: no counts in page; m.youtube.com: no counts in page; www.youtube-nocookie.com: no counts in page"
+      "status": "public",
+      "views": 947,
+      "likes": 3,
+      "error": ""
     }
   ]
 }
