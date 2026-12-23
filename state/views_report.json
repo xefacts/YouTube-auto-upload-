@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-22T02:35:28.981717+00:00",
+  "generated_at": "2026-12-23T01:04:15.895160+00:00",
   "rows": [
     {
       "video_id": "E_vzg7-J6Fc",
-      "title": "Why Being &#39;Very Good&#39; Makes You Go Broke",
+      "title": "Why Being 'Very Good' Makes You Go Broke",
       "status": "public",
       "views": 2,
       "likes": 0,
@@ -37,17 +37,17 @@
       "video_id": "aTpX1J3t1PI",
       "title": "Where Iconic Sneaker Brands Actually Come From",
       "status": "public",
-      "views": 948,
+      "views": 950,
       "likes": 3,
       "error": ""
     },
     {
       "video_id": "uDvIdjleyIc",
       "title": "Iconic Motorcycle Brands by Country of Origin | Global Superbikes Map",
-      "status": "error",
-      "views": 0,
+      "status": "public",
+      "views": 2,
       "likes": 0,
-      "error": "www.youtube.com: no counts in page; m.youtube.com: no counts in page; www.youtube-nocookie.com: no counts in page"
+      "error": ""
     }
   ]
 }
