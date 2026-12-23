@@ -139,6 +139,22 @@ gh variable set SCHEDULE_SLOTS_HOURS --body "14,20"
   (default `14` = 2:00 PM PKT). Multiple hours publish multiple videos per
   day, e.g. `14,20` = 2:00 PM and 8:00 PM PKT.
 
+### Long videos, first-frame thumbnails & description packs
+
+The MapChorus channel can now receive **long-form videos** from a **new Drive
+folder** (content change): paste the new folder id into `MAPCHORUS_FOLDER_ID`
+— nothing else changes.
+
+- Every video **longer than 60 seconds** gets a custom thumbnail cut from
+  its **first frame** (the designed thumbnail lives there). Daily Shorts
+  (60s or less) are untouched. Threshold: `LONG_VIDEO_MIN_SEC` (default 60).
+- Ship a **description pack** next to each video (same filename, `.txt`):
+  `Title:` first line (optional), `Tags:` line (optional), everything else
+  becomes the description. Without a pack, Gemini generates SEO as before.
+  Full format: `docs/channels/UNSEALEDWORLD_SETUP.md` section 4.
+- Second channel "Unsealed World" runs beside MapChorus through the
+  `CHANNELS_JSON` secret: see `docs/channels/UNSEALEDWORLD_SETUP.md`.
+
 ### Views report
 
 After every live run the pipeline appends a **public views/likes report**

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -308,3 +309,25 @@ def test_channel_definition_maps_dedicated_drive_token() -> None:
     cfg = channels[0].to_config(PipelineConfig())
     assert cfg.google_drive_refresh_token == "1//drive"
     assert cfg.youtube_refresh_token == "1//yt"
+
+
+def test_channel_with_missing_env_secret_is_skipped_never_falls_back():
+    """An env: ref that resolves empty must skip the channel, not reuse base tokens."""
+    env = {
+        "CHANNELS_JSON": json.dumps(
+            {
+                "channels": [
+                    {
+                        "id": "unsealedworld",
+                        "name": "Unsealed World",
+                        "drive_folder_id": "env:UNSEALEDWORLD_FOLDER_ID",
+                        "youtube_refresh_token": "env:UNSEALEDWORLD_YT_REFRESH_TOKEN",
+                    }
+                ]
+            }
+        ),
+        "YOUTUBE_REFRESH_TOKEN": "base-token-must-not-be-used",
+    }
+    channels, problems = load_channels(env)
+    assert channels == []
+    assert any("UNSEALEDWORLD_FOLDER_ID" in p and "skipped" in p for p in problems)

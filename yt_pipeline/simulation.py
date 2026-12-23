@@ -192,6 +192,9 @@ class MockDriveProvider:
     def list_videos(self) -> list[DriveVideo]:
         return [pair[0] for pair in self.files.values()]
 
+    def list_text_files(self) -> list[DriveVideo]:
+        return []
+
     def download_video(self, video: DriveVideo, dest_path: Path) -> Path:
         _, src_path = self.files[video.file_id]
         dest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -208,6 +211,11 @@ class MockYouTubeUploader:
     def __init__(self, quota_tracker: QuotaTracker) -> None:
         self.quota_tracker = quota_tracker
         self.uploads: list[dict] = []
+        self.thumbnails: list[dict] = []
+
+    def set_thumbnail(self, video_id: str, image_path: Path) -> dict:
+        self.thumbnails.append({"video_id": video_id, "image_path": str(image_path)})
+        return {"video_id": video_id, "thumbnail_set": True}
 
     def upload(
         self,

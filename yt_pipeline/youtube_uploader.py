@@ -251,6 +251,20 @@ class YouTubeAPIUploader:
             "verified_gone": gone,
         }
 
+    def set_thumbnail(self, video_id: str, image_path: Path) -> dict[str, Any]:
+        """Upload a custom thumbnail for a video (thumbnails.set).
+
+        Covered by the youtube.upload scope used for videos.insert, so no
+        extra consent is needed.
+        """
+        if not re.fullmatch(r"[A-Za-z0-9_-]{6,24}", video_id or ""):
+            raise ValueError(f"Invalid YouTube video id: {video_id!r}")
+        if not Path(image_path).is_file():
+            raise FileNotFoundError(f"Thumbnail image not found: {image_path}")
+        media = MediaFileUpload(str(image_path), mimetype="image/jpeg", resumable=False)
+        self.service.thumbnails().set(videoId=video_id, media_body=media).execute()
+        return {"video_id": video_id, "thumbnail_set": True}
+
     def upload(
         self,
         *,
