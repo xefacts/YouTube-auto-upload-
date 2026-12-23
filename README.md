@@ -127,4 +127,5 @@ python main.py --validate-config       # Offline check of secrets & ledger schem
 DRY_RUN=true python main.py --doctor   # Preflight live API diagnostics
 python main.py --views-report          # Public views/likes report for every published video (no credentials)
 python main.py --set-private VIDEO_ID  # Cancel scheduled publishing and keep one video private
+python main.py --delete VIDEO_ID       # Permanently delete one uploaded video (irreversible)
 ```

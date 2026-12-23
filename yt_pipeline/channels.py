@@ -230,10 +230,21 @@ def load_channels(
             problems.append(f"channels[{index}] is not an object; skipped.")
             continue
 
-        resolved = {
-            key: _resolve_value(val, source) if isinstance(val, str) else val
-            for key, val in entry.items()
-        }
+        resolved: dict[str, Any] = {}
+        missing_env: list[str] = []
+        for key, val in entry.items():
+            if isinstance(val, str):
+                text = val.strip()
+                if text.lower().startswith(_ENV_REF_PREFIX):
+                    env_name = text[len(_ENV_REF_PREFIX) :].strip()
+                    value = _resolve_value(text, source)
+                    if not value:
+                        missing_env.append(env_name or text)
+                    resolved[key] = value
+                else:
+                    resolved[key] = val
+            else:
+                resolved[key] = val
 
         name = str(resolved.get("name") or "").strip()
         channel_id = _slugify(
@@ -242,6 +253,17 @@ def load_channels(
         )
         if channel_id in seen_ids:
             problems.append(f"Duplicate channel id '{channel_id}'; skipped.")
+            continue
+
+        # A channel whose declared env: secret resolved empty must NEVER fall
+        # back to the base account's token — that would upload to the wrong
+        # YouTube channel. Skip it loudly instead.
+        if missing_env:
+            problems.append(
+                f"Channel '{channel_id}' skipped: secret(s) missing or empty: "
+                f"{', '.join(sorted(set(missing_env)))} — it will not upload to "
+                "another channel's account."
+            )
             continue
 
         drive_folder_id = str(resolved.get("drive_folder_id") or "").strip()

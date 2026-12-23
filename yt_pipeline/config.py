@@ -122,6 +122,9 @@ class PipelineConfig:
     # Technical + AI quality gates
     min_quality_score: int = 80
     min_duration_sec: float = 5.0
+    # Videos longer than this count as long-form: they get a first-frame
+    # custom thumbnail. Daily Shorts (<=60s) keep YouTube's auto thumbnail.
+    long_video_min_sec: float = 60.0
     max_duration_sec: float = 7200.0
     min_short_edge_px: int = 360
     max_black_frame_ratio: float = 0.60
@@ -213,6 +216,7 @@ class PipelineConfig:
             enable_scheduled_publish=_env_bool(source, "ENABLE_SCHEDULED_PUBLISH", True),
             min_quality_score=max(0, min(100, _env_int(source, "MIN_QUALITY_SCORE", 80))),
             min_duration_sec=max(1.0, _env_float(source, "MIN_DURATION_SEC", 5.0)),
+            long_video_min_sec=max(1.0, _env_float(source, "LONG_VIDEO_MIN_SEC", 60.0)),
             max_duration_sec=max(10.0, _env_float(source, "MAX_DURATION_SEC", 7200.0)),
             min_short_edge_px=max(120, _env_int(source, "MIN_SHORT_EDGE_PX", 360)),
             max_black_frame_ratio=max(

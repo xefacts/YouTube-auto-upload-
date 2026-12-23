@@ -49,6 +49,7 @@ from yt_pipeline.youtube_uploader import (
     load_youtube_oauth_payload,
     resolve_youtube_credentials,
 )
+from yt_pipeline.thumbnail import extract_first_frame, is_long_video
 
 
 def _format_bytes_mb(num_bytes: int) -> str:
@@ -590,6 +591,24 @@ class PipelineOrchestrator:
         drive_by_id: dict[str, DriveVideo] = {v.file_id: v for v in discovered}
         print(f"[discover] Found {len(discovered)} video file(s) in Drive folder.")
 
+        # Optional description packs: plain-text files shipped next to their
+        # videos ("My Video.txt" beside "My Video.mp4"). Best-effort — listing
+        # them must never stop the pipeline.
+        description_packs: dict[str, str] = {}
+        try:
+            from yt_pipeline.description_packs import sidecar_stem
+
+            for text_file in self.drive.list_text_files():
+                stem = sidecar_stem(text_file.name)
+                if stem:
+                    description_packs[stem] = text_file.file_id
+            if description_packs:
+                print(f"[packs] Found {len(description_packs)} description pack(s) in Drive.")
+        except Exception as exc:  # noqa: BLE001
+            warn = f"Description packs could not be listed: {describe_error(exc)}"
+            print(f"[packs] {warn}")
+            report.warnings.append(warn)
+
         # Reconcile previously queued items: keep only those still present in Drive
         existing_queued: list[CandidatePackage] = []
         for q_cand in self.ledger.queued_candidates():
@@ -719,6 +738,43 @@ class PipelineOrchestrator:
                         tech_report=tech,
                         recent_topics=self._recent_topics(),
                     )
+
+                    # Step 1B1: User description pack (sidecar text file wins over Gemini)
+                    from yt_pipeline.description_packs import (
+                        match_pack,
+                        parse_description_pack,
+                    )
+                    from yt_pipeline.models import SEOMetadata as _SEOMetadata
+
+                    pack_file_id = match_pack(video.name, description_packs)
+                    if pack_file_id:
+                        try:
+                            pack_local = workspace / "description_pack.txt"
+                            self.drive.download_video(
+                                DriveVideo(file_id=pack_file_id, name="description_pack.txt"),
+                                pack_local,
+                            )
+                            pack_text = pack_local.read_text(encoding="utf-8", errors="replace")
+                            fallback_title = Path(video.name).stem.replace("_", " ").strip()
+                            pack_title, pack_description, pack_tags = parse_description_pack(
+                                pack_text, fallback_title
+                            )
+                            base_seo = analysis.seo
+                            analysis.seo = _SEOMetadata(
+                                title=pack_title,
+                                description=pack_description,
+                                tags=pack_tags or (base_seo.tags if base_seo else []),
+                                category_id=base_seo.category_id if base_seo else "27",
+                                category_name=base_seo.category_name if base_seo else "Education",
+                                chapters=base_seo.chapters if base_seo else [],
+                                language=base_seo.language if base_seo else "en",
+                            )
+                            analysis.is_usable = True
+                            print(f"  [pack] description pack applied for {video.name}")
+                        except Exception as exc:  # noqa: BLE001
+                            warn = f"Description pack failed for {video.name}: {describe_error(exc)}"
+                            print(f"  [pack] WARNING {warn}")
+                            report.warnings.append(warn)
 
                     # Step 1B2: Google Sheets SEO override (Sheet wins, Gemini is fallback)
                     if self._seo_rows:
@@ -963,6 +1019,22 @@ class PipelineOrchestrator:
                         made_for_kids=self.config.made_for_kids,
                     )
                     print(f"  [uploaded] YouTube video ID={yt_id} (https://youtu.be/{yt_id})")
+
+                    # Long-form videos (not daily Shorts) get their designed
+                    # thumbnail cut from frame 0 and set as custom thumbnail.
+                    if is_long_video(cand.duration_sec, self.config.long_video_min_sec):
+                        try:
+                            frame_path = upload_ws / "thumbnail.jpg"
+                            extract_first_frame(upload_path, frame_path)
+                            self.uploader.set_thumbnail(yt_id, frame_path)
+                            print(f"  [thumbnail] first frame set for long video {yt_id}")
+                        except Exception as exc:  # noqa: BLE001
+                            warn = (
+                                f"First-frame thumbnail failed for {cand.filename}: "
+                                f"{describe_error(exc)}"
+                            )
+                            print(f"  [thumbnail] WARNING {warn}")
+                            report.warnings.append(warn)
 
                     # Persist ledger IMMEDIATELY upon upload success (prevents duplicate upload on later failure)
                     computed_slot_key = ""
