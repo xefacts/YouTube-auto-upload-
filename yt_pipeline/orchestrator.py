@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
@@ -234,6 +235,15 @@ def run_doctor(config: PipelineConfig) -> int:
         ("YOUTUBE_CLIENT_ID", bool(config.youtube_client_id.strip())),
         ("YOUTUBE_CLIENT_SECRET", bool(config.youtube_client_secret.strip())),
         ("YOUTUBE_REFRESH_TOKEN", bool(config.youtube_refresh_token.strip())),
+        # Named per-channel secrets (presence only — never values). This is
+        # the ground truth for "have the channel secrets been added yet?".
+        ("CHANNELS_JSON", bool(os.environ.get("CHANNELS_JSON", "").strip())),
+        ("MAPCHORUS_FOLDER_ID", bool(os.environ.get("MAPCHORUS_FOLDER_ID", "").strip())),
+        ("MAPCHORUS_YT_REFRESH_TOKEN", bool(os.environ.get("MAPCHORUS_YT_REFRESH_TOKEN", "").strip())),
+        ("MAPCHORUS_DRIVE_REFRESH_TOKEN", bool(os.environ.get("MAPCHORUS_DRIVE_REFRESH_TOKEN", "").strip())),
+        ("UNSEALEDWORLD_FOLDER_ID", bool(os.environ.get("UNSEALEDWORLD_FOLDER_ID", "").strip())),
+        ("UNSEALEDWORLD_YT_REFRESH_TOKEN", bool(os.environ.get("UNSEALEDWORLD_YT_REFRESH_TOKEN", "").strip())),
+        ("UNSEALEDWORLD_DRIVE_REFRESH_TOKEN", bool(os.environ.get("UNSEALEDWORLD_DRIVE_REFRESH_TOKEN", "").strip())),
     ]
 
     # Safe fingerprints help spot a swapped/updated secret across runs without leaking values.
@@ -471,6 +481,47 @@ def run_doctor(config: PipelineConfig) -> int:
                         fatal += 1
                     elif status == "WARN":
                         emit_annotation("warning", f"Doctor: {res.channel_id}", f"{comp}: {detail}")
+        if ch_results:
+            emit_annotation(
+                "notice",
+                "Channels configured",
+                f"{len(ch_results)} channel(s): " + ", ".join(r.channel_id for r in ch_results),
+            )
+            # LIVE per-channel probes: each channel's own YouTube token and
+            # Drive folder are exercised end-to-end (the base-config probes
+            # above only cover the primary channel).
+            from yt_pipeline.channels import load_channels as _load_channels
+
+            ch_defs, _ch_load_problems = _load_channels()
+            for ch in ch_defs:
+                ch_cfg = ch.to_config(config)
+                try:
+                    resolve_youtube_credentials(ch_cfg, timeout=20)
+                    emit_annotation(
+                        "notice",
+                        f"Channel {ch.channel_id}: YouTube",
+                        "PASS — OAuth token authenticated.",
+                    )
+                    summary_rows.append((f"Channel {ch.channel_id}: YouTube", "PASS", "token authenticated"))
+                except Exception as exc:  # noqa: BLE001
+                    msg = f"FAIL — {describe_error(exc)}"
+                    emit_annotation("error", f"Channel {ch.channel_id}: YouTube", msg)
+                    summary_rows.append((f"Channel {ch.channel_id}: YouTube", "FAIL", msg))
+                    fatal += 1
+                try:
+                    from yt_pipeline.drive_client import GoogleDriveClient as _GDC
+
+                    ch_drive = _GDC(ch_cfg)
+                    meta = ch_drive.verify_folder_access()
+                    vids = ch_drive.list_videos()
+                    info = f"folder '{meta.get('name', '?')}' reachable ({len(vids)} video(s))"
+                    emit_annotation("notice", f"Channel {ch.channel_id}: Drive", f"PASS — {info}")
+                    summary_rows.append((f"Channel {ch.channel_id}: Drive", "PASS", info))
+                except Exception as exc:  # noqa: BLE001
+                    msg = f"FAIL — {describe_error(exc)}"
+                    emit_annotation("error", f"Channel {ch.channel_id}: Drive", msg)
+                    summary_rows.append((f"Channel {ch.channel_id}: Drive", "FAIL", msg))
+                    fatal += 1
     except Exception as exc:  # noqa: BLE001
         # Doctor must never crash because of a diagnostic helper.
         print(f"  [WARN] Per-channel preflight skipped: {describe_error(exc)}", flush=True)

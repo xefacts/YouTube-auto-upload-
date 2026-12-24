@@ -242,6 +242,18 @@ def main(argv: list[str] | None = None) -> int:
     for problem in channel_problems:
         print(f"[CHANNELS] {problem}")
         emit_annotation("warning", "CHANNELS_JSON", problem)
+    if channels:
+        emit_annotation(
+            "notice",
+            "Channels configured",
+            f"{len(channels)} channel(s): " + ", ".join(ch.channel_id for ch in channels),
+        )
+    elif not channel_problems:
+        emit_annotation(
+            "notice",
+            "Channels configured",
+            "CHANNELS_JSON not set — single-channel mode.",
+        )
 
     if args.list_channels:
         if not channels:
