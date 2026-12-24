@@ -331,3 +331,45 @@ def test_channel_with_missing_env_secret_is_skipped_never_falls_back():
     channels, problems = load_channels(env)
     assert channels == []
     assert any("UNSEALEDWORLD_FOLDER_ID" in p and "skipped" in p for p in problems)
+
+
+def test_cli_emits_channels_configured_notice(monkeypatch, capsys) -> None:
+    """Every run announces how many channels CHANNELS_JSON declares (or that it is unset)."""
+    import yt_pipeline.cli as cli
+
+    captured: list[tuple[str, str, str]] = []
+    monkeypatch.setattr(
+        cli,
+        "emit_annotation",
+        lambda level, title, message: captured.append((level, title, message)),
+    )
+    monkeypatch.setenv(
+        "CHANNELS_JSON",
+        json.dumps(
+            {
+                "channels": [
+                    {
+                        "id": "mapchorus",
+                        "name": "MapChorus",
+                        "drive_folder_id": "folder-a",
+                        "youtube_refresh_token": "tok-a",
+                    },
+                    {
+                        "id": "unsealedworld",
+                        "name": "Unsealed World",
+                        "drive_folder_id": "folder-b",
+                        "youtube_refresh_token": "tok-b",
+                    },
+                ]
+            }
+        ),
+    )
+    assert cli.main(["--list-channels"]) == 0
+    notices = [msg for level, title, msg in captured if title == "Channels configured"]
+    assert notices == ["2 channel(s): mapchorus, unsealedworld"]
+
+    captured.clear()
+    monkeypatch.delenv("CHANNELS_JSON", raising=False)
+    assert cli.main(["--list-channels"]) == 0
+    notices = [msg for level, title, msg in captured if title == "Channels configured"]
+    assert notices == ["CHANNELS_JSON not set — single-channel mode."]
