@@ -18,18 +18,34 @@ normal AI-generated title/description path runs unchanged.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 _SIDECAR_SUFFIXES = (".description", ".desc", ".seo")
+_IMAGE_SUFFIXES = (".jpg", ".jpeg", ".png", ".webp")
+_PART_SUFFIX_RE = re.compile(r"\s+part\s+\d+\s*$", re.IGNORECASE)
 
 
 def normalize_stem(name: str) -> str:
-    """Lowercase stem of a filename with known sidecar suffixes stripped."""
+    """Lowercase stem of a filename with sidecar and part suffixes stripped.
+
+    'My Video part 2.mp4' -> 'my video' so packs and thumbnails sharing the
+    base name match every part of the video.
+    """
     stem = Path(name or "").stem.strip().lower()
     for suffix in _SIDECAR_SUFFIXES:
         if stem.endswith(suffix):
             stem = stem[: -len(suffix)].strip()
+    stem = _PART_SUFFIX_RE.sub("", stem).strip()
     return stem
+
+
+def image_stem(image_filename: str) -> str:
+    """Normalised video stem a thumbnail image belongs to ('' when not an image)."""
+    suffix = Path(image_filename or "").suffix.lower()
+    if suffix not in _IMAGE_SUFFIXES:
+        return ""
+    return normalize_stem(image_filename)
 
 
 def sidecar_stem(pack_filename: str) -> str:

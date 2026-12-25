@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
@@ -50,6 +51,7 @@ from yt_pipeline.youtube_uploader import (
     load_youtube_oauth_payload,
     resolve_youtube_credentials,
 )
+from yt_pipeline.part_stitcher import group_video_parts, stitch_parts
 from yt_pipeline.thumbnail import extract_first_frame, is_long_video
 
 
@@ -594,6 +596,260 @@ class PipelineOrchestrator:
         )
         return topics
 
+    def _process_part_groups(
+        self,
+        part_groups: list,
+        description_packs: dict[str, str],
+        thumbnail_images: dict[str, str],
+        report: RunReport,
+        should_mutate_ledger: bool,
+    ) -> None:
+        """Stitch '<BaseName> part N' groups into one long video and upload it.
+
+        A group is processed only when its parts are contiguous 1..N and the
+        matching '<BaseName>.txt' description pack exists — the pack is the
+        delivery-complete signal. Each part is recorded in the ledger so the
+        same set is never stitched or uploaded twice.
+        """
+        from yt_pipeline.description_packs import (
+            match_pack,
+            parse_description_pack,
+        )
+        from yt_pipeline.models import CandidatePackage as _CandidatePackage
+        from yt_pipeline.models import SEOMetadata as _SEOMetadata
+        from yt_pipeline.sequencer import compute_next_publish_slots, to_rfc3339_utc
+
+        for group in part_groups:
+            base = group.base_name
+            parts = group.sorted_parts()
+            tracked = [self.ledger.is_drive_file_tracked(v.file_id) for _, v in parts]
+            if all(tracked):
+                continue
+            if any(tracked):
+                warn = (
+                    f"Part set '{base}' is partially tracked in the ledger; skipped "
+                    "to avoid a double upload."
+                )
+                print(f"  [parts] {warn}")
+                report.warnings.append(warn)
+                continue
+            if not group.contiguous:
+                print(
+                    f"  [parts] '{base}' not complete yet (parts {group.part_numbers}); "
+                    "waiting for the missing parts."
+                )
+                continue
+            pack_id = match_pack(f"{base}.mp4", description_packs)
+            if not pack_id:
+                print(
+                    f"  [parts] '{base}' has {len(parts)} part(s) but no description pack "
+                    f"yet — waiting for '{base}.txt' (delivery signal)."
+                )
+                continue
+            if not self.quota_tracker.can_consume_youtube_upload():
+                warn = f"YouTube quota guard reached before stitching '{base}'."
+                report.warnings.append(warn)
+                continue
+
+            print(f"\n[parts] Stitching '{base}' from {len(parts)} part(s): {[v.name for _, v in parts]}")
+            try:
+                label = re.sub(r"[^A-Za-z0-9_-]+", "_", base).strip("_")[:40] or "video"
+                with temporary_video_workspace(
+                    self.config.work_dir,
+                    f"parts_{label}",
+                    min_free_disk_mb=self.config.min_free_disk_mb,
+                    stats=self.cleanup_stats,
+                ) as workspace:
+                    part_paths: list[Path] = []
+                    for _, part_video in parts:
+                        local_part = workspace / (
+                            Path(part_video.name).name or f"part_{part_video.file_id}.mp4"
+                        )
+                        self.drive.download_video(part_video, local_part)
+                        part_paths.append(local_part)
+
+                    stitched_path = workspace / f"{base}.mp4"
+                    stitch_parts(part_paths, stitched_path)
+                    print(f"  [parts] stitched into {stitched_path.name}")
+
+                    tech = inspect_video_quality(
+                        stitched_path,
+                        workspace / "artifacts",
+                        self.config,
+                        extract_artifacts_on_pass=False,
+                    )
+                    analysis = self.analyzer.analyze(
+                        video_path=stitched_path,
+                        filename=stitched_path.name,
+                        tech_report=tech,
+                        recent_topics=self._recent_topics(),
+                    )
+
+                    # The description pack provides the final title/description.
+                    pack_local = workspace / "description_pack.txt"
+                    self.drive.download_video(
+                        DriveVideo(file_id=pack_id, name="description_pack.txt"),
+                        pack_local,
+                    )
+                    pack_text = pack_local.read_text(encoding="utf-8", errors="replace")
+                    pack_title, pack_description, pack_tags = parse_description_pack(
+                        pack_text, base.replace("_", " ").strip()
+                    )
+                    base_seo = analysis.seo
+                    analysis.seo = _SEOMetadata(
+                        title=pack_title,
+                        description=pack_description,
+                        tags=pack_tags or (base_seo.tags if base_seo else []),
+                        category_id=base_seo.category_id if base_seo else "27",
+                        category_name=base_seo.category_name if base_seo else "Education",
+                        chapters=base_seo.chapters if base_seo else [],
+                        language=base_seo.language if base_seo else "en",
+                    )
+                    analysis.is_usable = True
+
+                    # Publish slot (same PKT slot system as single videos).
+                    now = self._current_utc()
+                    publish_at = ""
+                    slot_key_val = ""
+                    if (
+                        self.config.enable_scheduled_publish
+                        and self.config.youtube_privacy_status == "private"
+                    ):
+                        slots = compute_next_publish_slots(
+                            1,
+                            now_utc=now,
+                            tz_name=self.config.schedule_timezone,
+                            slot_hours=self.config.schedule_slot_hours,
+                            max_per_day=self.config.max_uploads_per_day,
+                            booked_slots=self.ledger.booked_schedule_slots(),
+                        )
+                        if slots:
+                            publish_at = to_rfc3339_utc(slots[0])
+                            slot_key_val = slot_key(
+                                slots[0]
+                            )
+
+                    if not self.config.dry_run and self.uploader is None:
+                        raise RuntimeError("Live mode requires a configured YouTube uploader.")
+                    if self.uploader is None:
+                        report.uploaded_count += 1
+                        print(f"  [dry-run] would upload stitched '{base}'")
+                        continue
+
+                    yt_id = self.uploader.upload(
+                        video_path=stitched_path,
+                        seo=analysis.seo,
+                        privacy_status=self.config.youtube_privacy_status,
+                        publish_at_rfc3339=publish_at,
+                        made_for_kids=self.config.made_for_kids,
+                    )
+                    print(f"  [uploaded] stitched video ID={yt_id} (https://youtu.be/{yt_id})")
+
+                    # Thumbnail: '<BaseName>.jpg' image wins; long videos without
+                    # one get their first frame.
+                    thumb_image_id = match_pack(f"{base}.mp4", thumbnail_images)
+                    try:
+                        if thumb_image_id:
+                            thumb_local = workspace / "thumbnail.jpg"
+                            self.drive.download_video(
+                                DriveVideo(file_id=thumb_image_id, name="thumbnail.jpg"),
+                                thumb_local,
+                            )
+                            self.uploader.set_thumbnail(yt_id, thumb_local)
+                            print(f"  [thumbnail] image file set for {yt_id}")
+                        elif is_long_video(tech.duration_sec, self.config.long_video_min_sec):
+                            frame_path = workspace / "thumbnail.jpg"
+                            extract_first_frame(stitched_path, frame_path)
+                            self.uploader.set_thumbnail(yt_id, frame_path)
+                            print(f"  [thumbnail] first frame set for long video {yt_id}")
+                    except Exception as exc:  # noqa: BLE001
+                        warn = f"Thumbnail failed for '{base}': {describe_error(exc)}"
+                        print(f"  [thumbnail] WARNING {warn}")
+                        report.warnings.append(warn)
+
+                    # Record every part in the ledger so this set is never
+                    # stitched or uploaded again.
+                    if should_mutate_ledger:
+                        for _, part_video in parts:
+                            cand = _CandidatePackage(
+                                drive_file_id=part_video.file_id,
+                                filename=part_video.name,
+                                file_sha256=tech.file_sha256,
+                                duration_sec=tech.duration_sec,
+                                quality_score=analysis.quality_score,
+                                canonical_topic=analysis.canonical_topic,
+                                theme_cluster=analysis.theme_cluster,
+                                angle=analysis.angle,
+                                subtopics=list(analysis.subtopics),
+                                keywords=list(analysis.keywords),
+                                difficulty_level=analysis.difficulty_level,
+                                prerequisite_topics=list(analysis.prerequisite_topics),
+                                next_logical_topics=list(analysis.next_logical_topics),
+                                summary=analysis.summary,
+                                seo=analysis.seo,
+                                embedding=[],
+                                queued_at=now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                model_used=analysis.model_used,
+                            )
+                            self.ledger.record_published(
+                                cand,
+                                youtube_video_id=yt_id,
+                                privacy_status=(
+                                    "private" if publish_at else self.config.youtube_privacy_status
+                                ),
+                                published_at=now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                scheduled_publish_at=publish_at,
+                                scheduled_slot_key=slot_key_val,
+                            )
+                        self.ledger.save()
+
+                    # Move parts + pack + thumbnail out of the inbox.
+                    if not self.config.dry_run:
+                        for _, part_video in parts:
+                            self._move_drive_safe(
+                                part_video.file_id, self.config.drive_processed_folder_id, report
+                            )
+                        self._move_drive_safe(
+                            pack_id, self.config.drive_processed_folder_id, report
+                        )
+                        if thumb_image_id:
+                            self._move_drive_safe(
+                                thumb_image_id, self.config.drive_processed_folder_id, report
+                            )
+
+                    report.uploaded_count += 1
+                    report.records.append(
+                        ActionRecord(
+                            filename=f"{base}.mp4",
+                            drive_file_id=parts[0][1].file_id,
+                            outcome="UPLOADED",
+                            topic=analysis.canonical_topic,
+                            title=analysis.seo.title,
+                            quality_score=analysis.quality_score,
+                            youtube_video_id=yt_id,
+                            reason=f"stitched from {len(parts)} part(s)",
+                        )
+                    )
+            except QuotaExhaustedError as exc:
+                warn = f"API quota limit reached while stitching '{base}': {describe_error(exc)}"
+                report.warnings.append(warn)
+                print(f"  [quota] {warn} — stopping part processing for this run.")
+                break
+            except Exception as exc:  # noqa: BLE001
+                err = f"Part stitching failed for '{base}': {describe_error(exc)}"
+                report.errors.append(err)
+                report.failed_count += 1
+                report.records.append(
+                    ActionRecord(
+                        filename=f"{base}.mp4",
+                        drive_file_id=parts[0][1].file_id,
+                        outcome="FAILED",
+                        reason=err,
+                    )
+                )
+                print(f"  [error] {err}")
+
+
     def _move_drive_safe(self, file_id: str, dest_folder_id: str, report: RunReport) -> None:
         if not dest_folder_id:
             return
@@ -639,8 +895,14 @@ class PipelineOrchestrator:
             return report
 
         report.discovered_count = len(discovered)
-        drive_by_id: dict[str, DriveVideo] = {v.file_id: v for v in discovered}
+        part_groups, standalone_discovered = group_video_parts(discovered)
+        drive_by_id: dict[str, DriveVideo] = {v.file_id: v for v in standalone_discovered}
         print(f"[discover] Found {len(discovered)} video file(s) in Drive folder.")
+        if part_groups:
+            print(
+                f"[discover] {len(part_groups)} part-based video(s): "
+                + ", ".join(f"'{g.base_name}' x{len(g.parts)}" for g in part_groups)
+            )
 
         # Optional description packs: plain-text files shipped next to their
         # videos ("My Video.txt" beside "My Video.mp4"). Best-effort — listing
@@ -660,6 +922,22 @@ class PipelineOrchestrator:
             print(f"[packs] {warn}")
             report.warnings.append(warn)
 
+        # Optional thumbnail images: '<BaseName>.jpg' beside '<BaseName>.mp4'.
+        thumbnail_images: dict[str, str] = {}
+        try:
+            from yt_pipeline.description_packs import image_stem
+
+            for image_file in self.drive.list_image_files():
+                stem = image_stem(image_file.name)
+                if stem:
+                    thumbnail_images[stem] = image_file.file_id
+            if thumbnail_images:
+                print(f"[images] Found {len(thumbnail_images)} thumbnail image(s) in Drive.")
+        except Exception as exc:  # noqa: BLE001
+            warn = f"Thumbnail images could not be listed: {describe_error(exc)}"
+            print(f"[images] {warn}")
+            report.warnings.append(warn)
+
         # Reconcile previously queued items: keep only those still present in Drive
         existing_queued: list[CandidatePackage] = []
         for q_cand in self.ledger.queued_candidates():
@@ -672,7 +950,7 @@ class PipelineOrchestrator:
 
         # Filter fresh Drive videos (skip already published, queued, or permanently rejected)
         fresh_videos: list[DriveVideo] = []
-        for vid in discovered:
+        for vid in standalone_discovered:
             if self.ledger.is_drive_file_tracked(vid.file_id):
                 report.already_tracked_count += 1
                 continue
@@ -742,7 +1020,11 @@ class PipelineOrchestrator:
                                 )
                             continue
 
-                    if not tech.passed:
+                    if not tech.passed and not self.config.quality_gate_enabled:
+                        print(
+                            f"  [gate-off] technical gate bypassed ({tech.summary_reason()})"
+                        )
+                    elif not tech.passed:
                         reason = tech.summary_reason()
                         print(f"  [reject-tech] {reason}")
                         report.rejected_quality_count += 1
@@ -839,6 +1121,16 @@ class PipelineOrchestrator:
                             analysis.seo = merged_seo
                             if merged_seo is not None:
                                 analysis.is_usable = True
+
+                    if (
+                        not self.config.quality_gate_enabled
+                        and analysis.seo is not None
+                        and not analysis.is_usable
+                    ):
+                        analysis.is_usable = True
+                        print(
+                            f"  [gate-off] AI quality gate bypassed (score={analysis.quality_score})"
+                        )
 
                     if not analysis.is_usable or analysis.seo is None:
                         reason = analysis.rejection_reason or (
@@ -960,6 +1252,18 @@ class PipelineOrchestrator:
                 print(f"  [error] {err}")
 
         # ------------------------------------------------------------------
+        # PHASE 1.5: Stitch & upload part-based long videos
+        # ------------------------------------------------------------------
+        if part_groups:
+            self._process_part_groups(
+                part_groups,
+                description_packs,
+                thumbnail_images,
+                report,
+                should_mutate_ledger,
+            )
+
+        # ------------------------------------------------------------------
         # PHASE 2: Narrative Sequencing & Channel Pacing
         # ------------------------------------------------------------------
         all_candidates = existing_queued + newly_accepted
@@ -1071,17 +1375,30 @@ class PipelineOrchestrator:
                     )
                     print(f"  [uploaded] YouTube video ID={yt_id} (https://youtu.be/{yt_id})")
 
-                    # Long-form videos (not daily Shorts) get their designed
-                    # thumbnail cut from frame 0 and set as custom thumbnail.
-                    if is_long_video(cand.duration_sec, self.config.long_video_min_sec):
+                    # Custom thumbnail: '<name>.jpg' image file wins; long-form
+                    # videos without one get their first frame. Shorts keep
+                    # YouTube's auto thumbnail.
+                    from yt_pipeline.description_packs import match_pack as _match_pack
+
+                    thumb_image_id = _match_pack(cand.filename, thumbnail_images)
+                    if thumb_image_id or is_long_video(cand.duration_sec, self.config.long_video_min_sec):
                         try:
-                            frame_path = upload_ws / "thumbnail.jpg"
-                            extract_first_frame(upload_path, frame_path)
-                            self.uploader.set_thumbnail(yt_id, frame_path)
-                            print(f"  [thumbnail] first frame set for long video {yt_id}")
+                            if thumb_image_id:
+                                thumb_local = upload_ws / "thumbnail.jpg"
+                                self.drive.download_video(
+                                    DriveVideo(file_id=thumb_image_id, name="thumbnail.jpg"),
+                                    thumb_local,
+                                )
+                                self.uploader.set_thumbnail(yt_id, thumb_local)
+                                print(f"  [thumbnail] image file set for {yt_id}")
+                            else:
+                                frame_path = upload_ws / "thumbnail.jpg"
+                                extract_first_frame(upload_path, frame_path)
+                                self.uploader.set_thumbnail(yt_id, frame_path)
+                                print(f"  [thumbnail] first frame set for long video {yt_id}")
                         except Exception as exc:  # noqa: BLE001
                             warn = (
-                                f"First-frame thumbnail failed for {cand.filename}: "
+                                f"Thumbnail failed for {cand.filename}: "
                                 f"{describe_error(exc)}"
                             )
                             print(f"  [thumbnail] WARNING {warn}")

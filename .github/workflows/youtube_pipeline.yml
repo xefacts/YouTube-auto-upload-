@@ -247,6 +247,8 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'auto' }}
           GEMINI_USE_FILES_API: ${{ vars.GEMINI_USE_FILES_API || 'false' }}
           STATE_LEDGER_PATH: state/published_history.json
+          # Quality gate OFF per operator order: stitch + upload whatever arrives.
+          QUALITY_GATE_ENABLED: false
           WORK_DIR: work
           INPUT_VIDEO_ID: ${{ github.event.client_payload.video_id }}
         run: |

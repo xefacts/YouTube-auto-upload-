@@ -26,6 +26,7 @@ from yt_pipeline.security import (
 DRIVE_SCOPES: tuple[str, ...] = ("https://www.googleapis.com/auth/drive",)
 VIDEO_EXTENSIONS: frozenset[str] = frozenset({".mp4", ".mov", ".mkv", ".avi", ".webm", ".m4v"})
 TEXT_EXTENSIONS: frozenset[str] = frozenset({".txt", ".md", ".text"})
+IMAGE_EXTENSIONS: frozenset[str] = frozenset({".jpg", ".jpeg", ".png", ".webp"})
 
 
 class DriveProviderProtocol(Protocol):
@@ -34,6 +35,8 @@ class DriveProviderProtocol(Protocol):
     def list_videos(self) -> list[DriveVideo]: ...
 
     def list_text_files(self) -> list[DriveVideo]: ...
+
+    def list_image_files(self) -> list[DriveVideo]: ...
 
     def download_video(self, video: DriveVideo, dest_path: Path) -> Path: ...
 
@@ -360,6 +363,46 @@ class GoogleDriveClient:
             if not page_token:
                 break
         return texts
+
+    def list_image_files(self) -> list[DriveVideo]:
+        """List thumbnail image files shipped next to their videos."""
+        service = self._service()
+        images: list[DriveVideo] = []
+        page_token: str | None = None
+        while True:
+            resp = (
+                service.files()
+                .list(
+                    q=f"'{self.config.drive_folder_id}' in parents and trashed = false"
+                    " and mimeType != 'application/vnd.google-apps.folder'",
+                    spaces="drive",
+                    fields="nextPageToken, files(id, name, mimeType, size, createdTime, modifiedTime, md5Checksum)",
+                    pageSize=100,
+                    pageToken=page_token,
+                )
+                .execute()
+            )
+            for item in resp.get("files") or []:
+                name = str(item.get("name") or "")
+                mime = str(item.get("mimeType") or "")
+                ext = Path(name).suffix.lower()
+                if not (mime.startswith("image/") or ext in IMAGE_EXTENSIONS):
+                    continue
+                images.append(
+                    DriveVideo(
+                        file_id=str(item["id"]),
+                        name=name,
+                        mime_type=mime or "image/jpeg",
+                        size_bytes=int(item.get("size") or 0),
+                        created_time=str(item.get("createdTime") or ""),
+                        modified_time=str(item.get("modifiedTime") or ""),
+                        md5_checksum=str(item.get("md5Checksum") or ""),
+                    )
+                )
+            page_token = resp.get("nextPageToken")
+            if not page_token:
+                break
+        return images
 
     def download_video(self, video: DriveVideo, dest_path: Path) -> Path:
         """Download one Drive file to dest_path."""
