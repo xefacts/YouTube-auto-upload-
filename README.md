@@ -129,3 +129,8 @@ python main.py --views-report          # Public views/likes report for every pub
 python main.py --set-private VIDEO_ID  # Cancel scheduled publishing and keep one video private
 python main.py --delete VIDEO_ID       # Permanently delete one uploaded video (irreversible)
 ```
+
+Long videos arrive as numbered parts (`<name> part 1.mp4`, `part 2.mp4`, ...)
+and are stitched into one video automatically — full file-format spec for the
+video generation agent: `docs/VIDEO_GENERATION_PROMPT.md`. The quality gate
+can be switched off entirely with `QUALITY_GATE_ENABLED=false`.

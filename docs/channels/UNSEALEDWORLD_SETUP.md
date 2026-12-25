@@ -101,7 +101,22 @@ Shorts (60s or less) are untouched and keep YouTube's auto thumbnail.
 - Long landscape videos pass the technical gate exactly like Shorts do
   (5s–2h, ≥360p short edge, blur/black-frame checks).
 
-## 4. Description packs (optional, recommended)
+## 4. Part-based long videos + quality gate (2026-12 update)
+
+Videos may now arrive as numbered parts — the pipeline stitches them in
+order and uploads one long video. Full delivery spec for the generation
+agent: **`docs/VIDEO_GENERATION_PROMPT.md`**.
+
+- `<BaseName> part 1.mp4`, `<BaseName> part 2.mp4`, ... — stitched into one
+  video once the matching `<BaseName>.txt` pack appears (pack last = delivery
+  complete signal). Parts must be numbered `1..N` with no gaps.
+- `<BaseName>.jpg` (or .png) — thumbnail image, same base name — is set as
+  the custom thumbnail; without it, long videos (>60s) get their first frame.
+- **Quality gate OFF** — the workflow sets `QUALITY_GATE_ENABLED: false`, so
+  no technical or AI-quality rejections happen: stitch and upload whatever
+  arrives. Set the variable to `true` to bring the gate back.
+
+## 5. Description packs (optional, recommended)
 
 Ship each video together with a plain-text description pack sharing its
 filename:
@@ -125,7 +140,7 @@ Supported pack names: `.txt`, `.md`, `.text` and the suffixes
 When a pack exists it wins over the AI-generated title/description; without
 a pack the normal Gemini SEO generation runs unchanged.
 
-## 5. Test
+## 6. Test
 
 Run the preflight doctor from the Actions tab (mode = `doctor`) or dispatch
 `{"mode":"doctor"}`. It prints a secret inventory (SET / MISSING), probes
@@ -135,7 +150,7 @@ Then drop one long video (plus a pack if you want) into the
 `Unsealed World` folder and dispatch `mode=live` — the run page shows the
 upload, the `[thumbnail] first frame set` line and the views report.
 
-## 6. Links
+## 7. Links
 
 | What | URL |
 |---|---|

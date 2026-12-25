@@ -185,18 +185,29 @@ def create_synthetic_mp4(
 class MockDriveProvider:
     """In-memory / local-directory Drive mock implementing DriveProviderProtocol."""
 
-    def __init__(self, files: dict[str, tuple[DriveVideo, Path]]) -> None:
+    def __init__(
+        self,
+        files: dict[str, tuple[DriveVideo, Path]],
+        text_files: dict[str, tuple[DriveVideo, Path]] | None = None,
+        image_files: dict[str, tuple[DriveVideo, Path]] | None = None,
+    ) -> None:
         self.files = dict(files)
+        self.text_files = dict(text_files or {})
+        self.image_files = dict(image_files or {})
         self.moved: list[tuple[str, str]] = []
 
     def list_videos(self) -> list[DriveVideo]:
         return [pair[0] for pair in self.files.values()]
 
     def list_text_files(self) -> list[DriveVideo]:
-        return []
+        return [pair[0] for pair in self.text_files.values()]
+
+    def list_image_files(self) -> list[DriveVideo]:
+        return [pair[0] for pair in self.image_files.values()]
 
     def download_video(self, video: DriveVideo, dest_path: Path) -> Path:
-        _, src_path = self.files[video.file_id]
+        lookup = self.files.get(video.file_id) or self.text_files.get(video.file_id) or self.image_files.get(video.file_id)
+        _, src_path = lookup
         dest_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src_path, dest_path)
         return dest_path
