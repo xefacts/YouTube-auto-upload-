@@ -134,6 +134,9 @@ def _check_pacing_capacity(
     """Determine how many videos can safely upload right now without spamming the channel."""
     recent_24h = 0
     latest_ts: datetime | None = None
+    # One YouTube video = one upload, even when it was stitched from several
+    # part files (each part is its own ledger entry with the same video id).
+    counted_video_ids: set[str] = set()
 
     for entry in published_history:
         ts = parse_iso_utc(str(entry.get("published_at") or ""))
@@ -142,6 +145,11 @@ def _check_pacing_capacity(
         if latest_ts is None or ts > latest_ts:
             latest_ts = ts
         if (now_utc - ts) < timedelta(hours=24) and ts <= now_utc + timedelta(minutes=5):
+            video_id = str(entry.get("youtube_video_id") or "")
+            if video_id:
+                if video_id in counted_video_ids:
+                    continue
+                counted_video_ids.add(video_id)
             recent_24h += 1
 
     remaining_daily = max(0, config.max_uploads_per_day - recent_24h)

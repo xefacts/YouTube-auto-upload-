@@ -61,7 +61,10 @@ def test_split_part_name() -> None:
     assert split_part_name("My Video part 01.mp4") == ("My Video", 1)
     assert split_part_name("My Video.mp4") is None
     assert split_part_name("part 1.mp4") is None  # empty base rejected
-    assert split_part_name("Movie part one.mp4") is None
+    assert split_part_name("Movie part one.mp4") == ("Movie", 1)
+    assert split_part_name("Movie Part Twelve.mp4") == ("Movie", 12)
+    assert split_part_name("Movie chapter 3.mp4") == ("Movie", 3)
+    assert split_part_name("Movie part review.mp4") is None  # not a number
 
 
 def test_strip_part_suffix_and_pack_matching() -> None:
@@ -235,3 +238,68 @@ def test_quality_gate_off_uploads_short_videos_that_would_be_rejected(tmp_path: 
     report = PipelineOrchestrator(cfg, drive=drive, analyzer=analyzer, uploader=uploader, quota_tracker=quota).run()
     assert report.uploaded_count == 1
     assert len(uploader.uploads) == 1
+
+
+def test_four_folder_layout_routes_each_role_to_its_folder(tmp_path: Path) -> None:
+    """Long parts + SEO pack + thumbnails folder; shorts + its own pack in the shorts folder."""
+    from yt_pipeline.orchestrator import PipelineOrchestrator
+    from yt_pipeline.retry import QuotaTracker
+
+    drive_dir = tmp_path / "drive"
+    long_p1 = create_synthetic_mp4(drive_dir / "Big Story part One.mp4", duration_sec=3.0)
+    long_p2 = create_synthetic_mp4(drive_dir / "Big Story part Two.mp4", duration_sec=3.0)
+    short = create_synthetic_mp4(drive_dir / "Quick Fact.mp4", duration_sec=4.0)
+    short_pack = drive_dir / "Quick Fact.txt"
+    short_pack.write_text("Title: Quick Fact Title\nTags: a, b\n\nShort body.", encoding="utf-8")
+    seo_pack = drive_dir / "Big Story.txt"
+    seo_pack.write_text("Title: Big Story Title\nTags: x, y\n\nLong body.", encoding="utf-8")
+    thumb = drive_dir / "Big Story.jpg"
+    thumb.write_bytes(b"\xff\xd8\xff\xe0thumb")
+
+    long_drive = MockDriveProvider(
+        {
+            "l1": (DriveVideo(file_id="l1", name="Big Story part One.mp4"), long_p1),
+            "l2": (DriveVideo(file_id="l2", name="Big Story part Two.mp4"), long_p2),
+        }
+    )
+    shorts_drive = MockDriveProvider(
+        {"s1": (DriveVideo(file_id="s1", name="Quick Fact.mp4"), short)},
+        text_files={"st": (DriveVideo(file_id="st", name="Quick Fact.txt"), short_pack)},
+    )
+    seo_drive = MockDriveProvider({}, text_files={"sg": (DriveVideo(file_id="sg", name="Big Story.txt"), seo_pack)})
+    thumbs_drive = MockDriveProvider({}, image_files={"th": (DriveVideo(file_id="th", name="Big Story.jpg"), thumb)})
+
+    quota = QuotaTracker()
+    analyzer = MockMultimodalAnalyzer(
+        {"Big Story.mp4": _analysis("Big Story"), "Quick Fact.mp4": _analysis("Quick Fact")}, quota
+    )
+    uploader = MockYouTubeUploader(quota)
+    cfg = PipelineConfig(
+        drive_folder_id="LONG",
+        shorts_folder_id="SHORTS",
+        seo_folder_id="SEO",
+        thumbnails_folder_id="THUMBS",
+        dry_run=False,
+        state_ledger_path=tmp_path / "state" / "published_history.json",
+        work_dir=tmp_path / "work",
+        min_free_disk_mb=64,
+        quality_gate_enabled=False,
+        min_hours_between_uploads=0.0,
+        max_uploads_per_day=5,
+    )
+    orch = PipelineOrchestrator(
+        cfg,
+        drive=long_drive,
+        analyzer=analyzer,
+        uploader=uploader,
+        quota_tracker=quota,
+        folder_drives={"SHORTS": shorts_drive, "SEO": seo_drive, "THUMBS": thumbs_drive},
+    )
+    report = orch.run()
+
+    titles = sorted(u["title"] for u in uploader.uploads)
+    assert titles == ["Big Story Title", "Quick Fact Title"]
+    assert report.uploaded_count == 2
+    # Only the long video gets the custom thumbnail from the thumbnails folder.
+    assert len(uploader.thumbnails) == 1
+    assert uploader.thumbnails[0]["image_path"].endswith("thumbnail.jpg")

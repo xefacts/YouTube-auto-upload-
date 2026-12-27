@@ -10,14 +10,17 @@ Design goals
   token, Gemini niche, pacing rules and publish slots. One channel failing must never
   stop the others.
 
-``CHANNELS_JSON`` shape (all keys optional except ``id`` and ``drive_folder_id``)::
+``CHANNELS_JSON`` shape (all keys optional except ``id`` and ``long_folder_id``)::
 
     {
       "channels": [
         {
           "id": "finance",
           "name": "Money Matters",
-          "drive_folder_id": "...",
+          "long_folder_id": "...",
+          "shorts_folder_id": "...",
+          "thumbnails_folder_id": "...",
+          "seo_folder_id": "...",
           "drive_processed_folder_id": "...",
           "drive_rejected_folder_id": "...",
           "youtube_client_id": "env:YOUTUBE_CLIENT_ID",
@@ -56,7 +59,7 @@ class ChannelDefinition:
 
     channel_id: str
     name: str
-    drive_folder_id: str
+    drive_folder_id: str  # long-video folder (parts); also the legacy single folder
     youtube_client_id: str = ""
     youtube_client_secret: str = ""
     youtube_refresh_token: str = ""
@@ -66,6 +69,9 @@ class ChannelDefinition:
     drive_refresh_token: str = ""
     drive_processed_folder_id: str = ""
     drive_rejected_folder_id: str = ""
+    shorts_folder_id: str = ""
+    thumbnails_folder_id: str = ""
+    seo_folder_id: str = ""
     channel_niche: str = ""
     channel_language: str = ""
     privacy_status: str = ""
@@ -85,6 +91,9 @@ class ChannelDefinition:
         """Overlay this channel onto a base config loaded from the environment."""
         overrides: dict[str, Any] = {
             "drive_folder_id": self.drive_folder_id,
+            "shorts_folder_id": self.shorts_folder_id,
+            "thumbnails_folder_id": self.thumbnails_folder_id,
+            "seo_folder_id": self.seo_folder_id,
             "google_service_account_file": "",
             "youtube_client_id": self.youtube_client_id or base.youtube_client_id,
             "youtube_client_secret": self.youtube_client_secret or base.youtube_client_secret,
@@ -266,9 +275,12 @@ def load_channels(
             )
             continue
 
-        drive_folder_id = str(resolved.get("drive_folder_id") or "").strip()
+        # Long folder: accepts the new "long_folder_id" or the legacy "drive_folder_id".
+        drive_folder_id = str(
+            resolved.get("long_folder_id") or resolved.get("drive_folder_id") or ""
+        ).strip()
         if not drive_folder_id:
-            problems.append(f"Channel '{channel_id}' has no drive_folder_id; skipped.")
+            problems.append(f"Channel '{channel_id}' has no long_folder_id; skipped.")
             continue
 
         seen_ids.add(channel_id)
@@ -289,6 +301,9 @@ def load_channels(
                 drive_rejected_folder_id=str(
                     resolved.get("drive_rejected_folder_id") or ""
                 ).strip(),
+                shorts_folder_id=str(resolved.get("shorts_folder_id") or "").strip(),
+                thumbnails_folder_id=str(resolved.get("thumbnails_folder_id") or "").strip(),
+                seo_folder_id=str(resolved.get("seo_folder_id") or "").strip(),
                 channel_niche=str(resolved.get("channel_niche") or "").strip(),
                 channel_language=str(resolved.get("channel_language") or "").strip(),
                 privacy_status=str(resolved.get("privacy_status") or "").strip().lower(),

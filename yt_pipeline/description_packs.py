@@ -18,12 +18,12 @@ normal AI-generated title/description path runs unchanged.
 
 from __future__ import annotations
 
-import re
 from pathlib import Path
+
+from yt_pipeline.part_stitcher import PART_SUFFIX_RE
 
 _SIDECAR_SUFFIXES = (".description", ".desc", ".seo")
 _IMAGE_SUFFIXES = (".jpg", ".jpeg", ".png", ".webp")
-_PART_SUFFIX_RE = re.compile(r"\s+part\s+\d+\s*$", re.IGNORECASE)
 
 
 def normalize_stem(name: str) -> str:
@@ -36,7 +36,7 @@ def normalize_stem(name: str) -> str:
     for suffix in _SIDECAR_SUFFIXES:
         if stem.endswith(suffix):
             stem = stem[: -len(suffix)].strip()
-    stem = _PART_SUFFIX_RE.sub("", stem).strip()
+    stem = PART_SUFFIX_RE.sub("", stem).strip()
     return stem
 
 
