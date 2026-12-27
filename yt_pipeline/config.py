@@ -71,6 +71,11 @@ class PipelineConfig:
     drive_folder_id: str = ""
     drive_processed_folder_id: str = ""
     drive_rejected_folder_id: str = ""
+    # Per-role Drive folders (multi-folder channels). Empty = the single
+    # drive_folder_id is used for every role (legacy single-folder layout).
+    shorts_folder_id: str = ""
+    thumbnails_folder_id: str = ""
+    seo_folder_id: str = ""
 
     # Credentials (provided via GitHub Secrets / env or local gitignored file paths)
     google_service_account_json: str = ""

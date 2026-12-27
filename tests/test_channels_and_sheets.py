@@ -81,11 +81,11 @@ def test_load_channels_reports_bad_json_without_crashing():
 
 def test_load_channels_skips_entries_without_a_drive_folder():
     payload = compact_json(
-        {"channels": [{"id": "a", "drive_folder_id": "d"}, {"id": "b"}]}
+        {"channels": [{"id": "a", "long_folder_id": "d"}, {"id": "b"}]}
     )
     channels, problems = load_channels(env={"CHANNELS_JSON": payload})
     assert [c.channel_id for c in channels] == ["a"]
-    assert any("drive_folder_id" in p for p in problems)
+    assert any("long_folder_id" in p for p in problems)
 
 
 def test_load_channels_supports_env_indirection_for_tokens(monkeypatch):
@@ -373,3 +373,26 @@ def test_cli_emits_channels_configured_notice(monkeypatch, capsys) -> None:
     assert cli.main(["--list-channels"]) == 0
     notices = [msg for level, title, msg in captured if title == "Channels configured"]
     assert notices == ["CHANNELS_JSON not set — single-channel mode."]
+
+
+def test_load_channels_reads_four_folder_roles_and_legacy_drive_folder_alias():
+    payload = compact_json(
+        {
+            "channels": [
+                {
+                    "id": "bornbybroke",
+                    "name": "Born by Broke",
+                    "long_folder_id": "L",
+                    "shorts_folder_id": "S",
+                    "thumbnails_folder_id": "T",
+                    "seo_folder_id": "E",
+                },
+                {"id": "legacy", "drive_folder_id": "D"},
+            ]
+        }
+    )
+    channels, problems = load_channels(env={"CHANNELS_JSON": payload})
+    assert problems == []
+    born, legacy = channels
+    assert (born.drive_folder_id, born.shorts_folder_id, born.thumbnails_folder_id, born.seo_folder_id) == ("L", "S", "T", "E")
+    assert legacy.drive_folder_id == "D" and legacy.shorts_folder_id == ""

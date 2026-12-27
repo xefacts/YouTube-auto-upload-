@@ -1,124 +1,122 @@
 # Video Generation Agent — File Format Spec (YouTube Auto-Upload)
 
-Give this prompt to the video generation agent that produces the videos. It
-describes exactly what files to drop into the Google Drive folder so the
-auto-upload pipeline can stitch, describe, thumbnail and publish them.
+Give this prompt to the video generation agent. Each channel has **four Drive
+folders**: Long, Shorts, Thumbnails, SEO packs.
 
 ```text
 ================================================================
-VIDEO GENERATION AGENT — FILE FORMAT SPEC (YouTube Auto-Upload)
+VIDEO GENERATION AGENT — FILE FORMAT SPEC
 ================================================================
 
-Every video is delivered to the Google Drive folder as a "pack" of
-files that ALL share ONE base name (the video's title).
+Each channel has 4 Google Drive folders. Put every file in the right one:
+
+  1. LONG folder       -> long videos, delivered as PARTS
+  2. SHORTS folder     -> short videos, plus each short's SEO pack
+  3. THUMBNAILS folder -> one thumbnail image per long video
+  4. SEO folder        -> one SEO pack per long video
+
+Every video, its thumbnail and its SEO pack share ONE base name (the title).
 
 ----------------------------------------------------------------
-1) VIDEO PARTS — required, in order
+1) LONG VIDEOS — delivered as numbered PARTS (LONG folder)
 ----------------------------------------------------------------
-Deliver the video split into parts, each file named EXACTLY:
+Name each part EXACTLY as:
 
-    <BaseName> part 1.mp4
-    <BaseName> part 2.mp4
-    <BaseName> part 3.mp4        (as many parts as needed)
+    <BaseName> part One.mp4
+    <BaseName> part Two.mp4
+    <BaseName> part Three.mp4
+    ...
 
 Rules:
-- BaseName = the video title. Spaces are allowed
-  (example: "Famous Brands by Country").
-- NEVER use the word "part" inside BaseName itself.
-- Part numbers must start at 1 and be consecutive: 1, 2, 3 ...
-- All parts must use the SAME resolution, fps and codec
-  (MP4, H.264 video + AAC audio recommended) so they stitch cleanly.
-- The system stitches the parts IN ORDER into ONE long video and
-  uploads it as a single YouTube video.
+- Part numbers start at 1 (One) and are consecutive. Use either words
+  (One..Twenty) or digits ("part 1", "part 2") — both work. The word
+  "chapter" works the same way ("chapter One"). Keep ONE style per video.
+- BaseName = the video title (spaces OK). Never put the word "part" or
+  "chapter" inside BaseName.
+- All parts must have the same content format. The system exports the
+  stitched video at 1920x1080 HD, so 16:9 source parts are ideal.
+- The system stitches all parts in order into ONE 1080p video and uploads it
+  as a single YouTube video.
 
 ----------------------------------------------------------------
-2) SEO PACK — required, exactly one file, SAME base name
+2) SHORT VIDEOS — SHORTS folder
 ----------------------------------------------------------------
-File name:
+- Each short is ONE file: <BaseName>.mp4 (vertical 9:16, under 60 seconds).
+- Its SEO pack goes INSIDE THE SAME SHORTS FOLDER: <BaseName>.txt
+- Shorts are uploaded as they are. No stitching, and YouTube picks the
+  thumbnail automatically.
 
-    <BaseName>.txt
+----------------------------------------------------------------
+3) SEO PACK — long videos go in the SEO folder
+----------------------------------------------------------------
+File: <BaseName>.txt (plain text, same base name as the video)
 
-Content format (plain text):
-
-    Title: <the YouTube title for this video>
+    Title: <the YouTube title>
     Tags: <tag1>, <tag2>, <tag3>
 
-    <the full YouTube description: hook line, key points,
-     chapters like "00:00 Intro", hashtags, links, channel line>
+    <the full YouTube description: hook, key points, chapters such as
+     "00:00 Intro", hashtags, links, channel line>
 
-Rules:
-- First line must start with "Title:".
-- A "Tags:" line with comma-separated tags.
-- Everything after that is the description, copied to YouTube as-is.
+- The first line starts with "Title:". The "Tags:" line is comma-separated.
+- Everything after is the description, copied to YouTube as-is.
 
 ----------------------------------------------------------------
-3) THUMBNAIL — strongly recommended, SAME base name
+4) THUMBNAIL — long videos, THUMBNAILS folder
 ----------------------------------------------------------------
-File name (image file):
-
-    <BaseName>.jpg        (or .png)
-
-Rules:
-- 1280x720 pixels (16:9), minimum 640px wide, under 2 MB.
-- This image is set as the video's YouTube thumbnail.
-- If the thumbnail file is missing, the system falls back to the
-  video's first frame automatically.
+File: <BaseName>.jpg (or .png) — same base name as the video.
+- 1280x720 (16:9), at least 640px wide, under 2 MB.
+- Set as the YouTube thumbnail. Without it, the system uses the video's
+  first frame.
+- Shorts do not need a thumbnail file.
 
 ----------------------------------------------------------------
-4) UPLOAD ORDER — IMPORTANT (delivery signal)
+5) UPLOAD ORDER (long videos — the delivery signal)
 ----------------------------------------------------------------
-Upload in this exact order:
-  1. ALL part videos first  ("... part 1", "... part 2", ...)
-  2. The thumbnail image    ("<BaseName>.jpg")
-  3. The SEO .txt file LAST ("<BaseName>.txt")
+  1. ALL part videos first  (part One, part Two, ...)
+  2. The thumbnail image    (THUMBNAILS folder)
+  3. The SEO .txt LAST      (SEO folder)
 
-The system treats the appearance of <BaseName>.txt as the signal
-that the video is COMPLETE — it waits until every part and the
-thumbnail are present, then stitches and uploads.
-
-----------------------------------------------------------------
-5) CLEANUP — daily, old parts must be deleted
-----------------------------------------------------------------
-When you create a NEW video for today:
-- DELETE all files of the PREVIOUS video from the Drive folder
-  (all its "part N" files, its .txt and its thumbnail image).
-- The folder must only contain the CURRENT video's files.
+The system treats the appearance of <BaseName>.txt as "video COMPLETE". It
+waits until all parts and the thumbnail are present, then stitches and
+uploads. For shorts, upload the .mp4 first and the .txt last, in the SHORTS
+folder.
 
 ----------------------------------------------------------------
-COMPLETE EXAMPLE — what the folder should look like
+6) DAILY CLEANUP
 ----------------------------------------------------------------
-    Famous Brands by Country part 1.mp4
-    Famous Brands by Country part 2.mp4
-    Famous Brands by Country part 3.mp4
-    Famous Brands by Country.jpg
-    Famous Brands by Country.txt
+When you create a NEW video for today, DELETE all files of the PREVIOUS
+video from its folders (its parts, its thumbnail, its SEO pack and, for a
+short, its .mp4 and .txt). Every folder must contain only the current
+video's files.
 
-    Famous Brands by Country.txt content:
-    Title: Where These 15 Famous Brands Actually Come From
-    Tags: brands, geography, map, business history
-
-    Ever wondered where the world's most famous brands were born? ...
-    00:00 Intro
-    00:12 Germany ...
-    #Brands #Geography #MapChorus
+----------------------------------------------------------------
+EXAMPLE
+----------------------------------------------------------------
+LONG folder:       Famous Brands by Country part One.mp4
+                   Famous Brands by Country part Two.mp4
+                   Famous Brands by Country part Three.mp4
+THUMBNAILS folder: Famous Brands by Country.jpg
+SEO folder:        Famous Brands by Country.txt
+SHORTS folder:     Brand Fact of the Day.mp4
+                   Brand Fact of the Day.txt
 ================================================================
 ```
 
 ## How the pipeline consumes this (operator reference)
 
-- **Parts** are grouped by base name and stitched with ffmpeg (lossless
-  stream copy; re-encode fallback) into one video, then uploaded once.
-- **Completeness rule**: parts numbered `1..N` with no gaps **and** the
-  `<BaseName>.txt` pack present. Until then the run page shows
-  `[parts] waiting for ...` and nothing is uploaded.
-- **Quality gate is OFF** (`QUALITY_GATE_ENABLED=false` in the workflow):
-  no technical or AI-quality rejections — whatever arrives is analysed
-  for SEO and uploaded.
-- **Thumbnail**: `<BaseName>.jpg` is set as the custom thumbnail; without
-  one, long videos (>60s) get their first frame. (Custom thumbnails need
-  the channel to be phone-verified — otherwise a warning is emitted and
-  the upload still succeeds.)
-- **Ledger**: every part file is recorded as published, so the same part
-  set is never stitched or uploaded twice.
-- **Cleanup after upload**: parts, pack and thumbnail are moved to the
-  processed folder (when `GOOGLE_DRIVE_PROCESSED_FOLDER_ID` is set).
+- **Four folders per channel**: `long_folder_id`, `shorts_folder_id`,
+  `thumbnails_folder_id`, `seo_folder_id` in `CHANNELS_JSON`.
+- **Parts**: grouped by base name, ordered by number, stitched with ffmpeg
+  into one 1920x1080 H.264/AAC MP4 (CRF 18, high quality), uploaded once.
+- **Completeness**: parts numbered `1..N` with no gaps AND the `<BaseName>.txt`
+  pack present. Until then the run logs `waiting for ...` and nothing uploads.
+- **Quality gate is OFF** (`QUALITY_GATE_ENABLED=false`): nothing is rejected
+  for quality.
+- **Thumbnail**: `<BaseName>.jpg` from the thumbnails folder. Without it,
+  long videos (>60s) get their first frame. Shorts never get a first frame.
+  Custom thumbnails need a phone-verified channel; otherwise a warning is
+  logged and the upload still succeeds.
+- **Pacing**: one stitched long video counts as ONE upload toward the daily cap.
+- **Ledger**: every part is recorded, so a part set is never uploaded twice.
+- **After upload**: parts, pack and thumbnail move to the processed folder
+  (when `GOOGLE_DRIVE_PROCESSED_FOLDER_ID` is set).

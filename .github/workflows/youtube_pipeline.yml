@@ -144,6 +144,17 @@ jobs:
           GEMINI_KEY_ROLES: ${{ vars.GEMINI_KEY_ROLES }}
           # Multi-channel: one JSON blob declares every channel (optional)
           CHANNELS_JSON: ${{ secrets.CHANNELS_JSON || vars.CHANNELS_JSON }}
+          # Per-channel secrets (4 Drive folders + YouTube token per channel).
+          BORNBYBROKE_YT_REFRESH_TOKEN: ${{ secrets.BORNBYBROKE_YT_REFRESH_TOKEN }}
+          BORNBYBROKE_LONG_FOLDER_ID: ${{ secrets.BORNBYBROKE_LONG_FOLDER_ID }}
+          BORNBYBROKE_SHORTS_FOLDER_ID: ${{ secrets.BORNBYBROKE_SHORTS_FOLDER_ID }}
+          BORNBYBROKE_THUMBNAILS_FOLDER_ID: ${{ secrets.BORNBYBROKE_THUMBNAILS_FOLDER_ID }}
+          BORNBYBROKE_SEO_FOLDER_ID: ${{ secrets.BORNBYBROKE_SEO_FOLDER_ID }}
+          NOBITCELL1_YT_REFRESH_TOKEN: ${{ secrets.NOBITCELL1_YT_REFRESH_TOKEN }}
+          NOBITCELL1_LONG_FOLDER_ID: ${{ secrets.NOBITCELL1_LONG_FOLDER_ID }}
+          NOBITCELL1_SHORTS_FOLDER_ID: ${{ secrets.NOBITCELL1_SHORTS_FOLDER_ID }}
+          NOBITCELL1_THUMBNAILS_FOLDER_ID: ${{ secrets.NOBITCELL1_THUMBNAILS_FOLDER_ID }}
+          NOBITCELL1_SEO_FOLDER_ID: ${{ secrets.NOBITCELL1_SEO_FOLDER_ID }}
           # Per-channel secrets referenced by CHANNELS_JSON "env:NAME" fields.
           # Add one line per channel as new channels are created.
           MAPCHORUS_FOLDER_ID: ${{ secrets.MAPCHORUS_FOLDER_ID }}
@@ -176,6 +187,17 @@ jobs:
         if: steps.mode.outputs.paused != 'true'
         env:
           CHANNELS_JSON: ${{ secrets.CHANNELS_JSON || vars.CHANNELS_JSON }}
+          # Per-channel secrets (4 Drive folders + YouTube token per channel).
+          BORNBYBROKE_YT_REFRESH_TOKEN: ${{ secrets.BORNBYBROKE_YT_REFRESH_TOKEN }}
+          BORNBYBROKE_LONG_FOLDER_ID: ${{ secrets.BORNBYBROKE_LONG_FOLDER_ID }}
+          BORNBYBROKE_SHORTS_FOLDER_ID: ${{ secrets.BORNBYBROKE_SHORTS_FOLDER_ID }}
+          BORNBYBROKE_THUMBNAILS_FOLDER_ID: ${{ secrets.BORNBYBROKE_THUMBNAILS_FOLDER_ID }}
+          BORNBYBROKE_SEO_FOLDER_ID: ${{ secrets.BORNBYBROKE_SEO_FOLDER_ID }}
+          NOBITCELL1_YT_REFRESH_TOKEN: ${{ secrets.NOBITCELL1_YT_REFRESH_TOKEN }}
+          NOBITCELL1_LONG_FOLDER_ID: ${{ secrets.NOBITCELL1_LONG_FOLDER_ID }}
+          NOBITCELL1_SHORTS_FOLDER_ID: ${{ secrets.NOBITCELL1_SHORTS_FOLDER_ID }}
+          NOBITCELL1_THUMBNAILS_FOLDER_ID: ${{ secrets.NOBITCELL1_THUMBNAILS_FOLDER_ID }}
+          NOBITCELL1_SEO_FOLDER_ID: ${{ secrets.NOBITCELL1_SEO_FOLDER_ID }}
           # Per-channel secrets for "env:NAME" references (see validate step)
           MAPCHORUS_FOLDER_ID: ${{ secrets.MAPCHORUS_FOLDER_ID }}
           MAPCHORUS_YT_CLIENT_ID: ${{ secrets.MAPCHORUS_YT_CLIENT_ID }}
@@ -200,6 +222,17 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # Multi-channel: one JSON blob declares every channel (empty = single channel)
           CHANNELS_JSON: ${{ secrets.CHANNELS_JSON || vars.CHANNELS_JSON }}
+          # Per-channel secrets (4 Drive folders + YouTube token per channel).
+          BORNBYBROKE_YT_REFRESH_TOKEN: ${{ secrets.BORNBYBROKE_YT_REFRESH_TOKEN }}
+          BORNBYBROKE_LONG_FOLDER_ID: ${{ secrets.BORNBYBROKE_LONG_FOLDER_ID }}
+          BORNBYBROKE_SHORTS_FOLDER_ID: ${{ secrets.BORNBYBROKE_SHORTS_FOLDER_ID }}
+          BORNBYBROKE_THUMBNAILS_FOLDER_ID: ${{ secrets.BORNBYBROKE_THUMBNAILS_FOLDER_ID }}
+          BORNBYBROKE_SEO_FOLDER_ID: ${{ secrets.BORNBYBROKE_SEO_FOLDER_ID }}
+          NOBITCELL1_YT_REFRESH_TOKEN: ${{ secrets.NOBITCELL1_YT_REFRESH_TOKEN }}
+          NOBITCELL1_LONG_FOLDER_ID: ${{ secrets.NOBITCELL1_LONG_FOLDER_ID }}
+          NOBITCELL1_SHORTS_FOLDER_ID: ${{ secrets.NOBITCELL1_SHORTS_FOLDER_ID }}
+          NOBITCELL1_THUMBNAILS_FOLDER_ID: ${{ secrets.NOBITCELL1_THUMBNAILS_FOLDER_ID }}
+          NOBITCELL1_SEO_FOLDER_ID: ${{ secrets.NOBITCELL1_SEO_FOLDER_ID }}
           # Per-channel secrets referenced by CHANNELS_JSON "env:NAME" fields.
           # Add one line per channel as new channels are created.
           MAPCHORUS_FOLDER_ID: ${{ secrets.MAPCHORUS_FOLDER_ID }}

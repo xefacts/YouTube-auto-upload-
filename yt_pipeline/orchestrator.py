@@ -14,6 +14,8 @@ from yt_pipeline.ai_analyzer import (
     GeminiVideoAnalyzer,
     VideoAnalyzerProtocol,
 )
+from dataclasses import replace
+
 from yt_pipeline.config import PipelineConfig
 from yt_pipeline.deduplicator import check_duplicate_topic
 from yt_pipeline.drive_client import DriveProviderProtocol, GoogleDriveClient
@@ -550,9 +552,14 @@ class PipelineOrchestrator:
         quota_tracker: QuotaTracker | None = None,
         now_utc: datetime | None = None,
         persist_ledger_in_dry_run: bool = False,
+        folder_drives: dict[str, DriveProviderProtocol] | None = None,
     ) -> None:
         self.config = config
         self.drive = drive
+        # Drive providers for the shorts/thumbnails/SEO folders (keyed by folder id).
+        self._folder_drives: dict[str, DriveProviderProtocol] = dict(folder_drives or {})
+        # Which provider listed each file id, so downloads/moves reach the right folder.
+        self._file_routes: dict[str, DriveProviderProtocol] = {}
         self.analyzer = analyzer
         self.uploader = uploader
         self.ledger = ledger or StateLedger(config.state_ledger_path, niche=config.channel_niche)
@@ -567,6 +574,22 @@ class PipelineOrchestrator:
         # Loaded lazily on the first run so constructing an orchestrator stays cheap.
         self._seo_rows: list = []
         self._seo_rows_loaded = False
+
+    def _drive_for_folder(self, folder_id: str) -> DriveProviderProtocol:
+        """Provider bound to one Drive folder (the main provider for the long folder)."""
+        if not folder_id or folder_id == self.config.drive_folder_id:
+            return self.drive
+        if folder_id not in self._folder_drives:
+            self._folder_drives[folder_id] = GoogleDriveClient(
+                replace(self.config, drive_folder_id=folder_id)
+            )
+        return self._folder_drives[folder_id]
+
+    def _provider_for_file(self, file_id: str) -> DriveProviderProtocol:
+        return self._file_routes.get(file_id, self.drive)
+
+    def _download(self, video: DriveVideo, dest_path: Path) -> Path:
+        return self._provider_for_file(video.file_id).download_video(video, dest_path)
 
     def _current_utc(self) -> datetime:
         return self.now_utc or datetime.now(timezone.utc)
@@ -665,7 +688,7 @@ class PipelineOrchestrator:
                         local_part = workspace / (
                             Path(part_video.name).name or f"part_{part_video.file_id}.mp4"
                         )
-                        self.drive.download_video(part_video, local_part)
+                        self._download(part_video, local_part)
                         part_paths.append(local_part)
 
                     stitched_path = workspace / f"{base}.mp4"
@@ -687,7 +710,7 @@ class PipelineOrchestrator:
 
                     # The description pack provides the final title/description.
                     pack_local = workspace / "description_pack.txt"
-                    self.drive.download_video(
+                    self._download(
                         DriveVideo(file_id=pack_id, name="description_pack.txt"),
                         pack_local,
                     )
@@ -751,7 +774,7 @@ class PipelineOrchestrator:
                     try:
                         if thumb_image_id:
                             thumb_local = workspace / "thumbnail.jpg"
-                            self.drive.download_video(
+                            self._download(
                                 DriveVideo(file_id=thumb_image_id, name="thumbnail.jpg"),
                                 thumb_local,
                             )
@@ -854,7 +877,7 @@ class PipelineOrchestrator:
         if not dest_folder_id:
             return
         try:
-            self.drive.move_video(file_id, dest_folder_id)
+            self._provider_for_file(file_id).move_video(file_id, dest_folder_id)
         except Exception as exc:  # noqa: BLE001
             warn = f"Could not move Drive file {file_id}: {describe_error(exc)}"
             report.warnings.append(warn)
@@ -885,7 +908,10 @@ class PipelineOrchestrator:
             raise RuntimeError("Live mode requires a configured YouTube uploader.")
 
         try:
-            discovered = self.drive.list_videos()
+            long_provider = self._drive_for_folder(self.config.drive_folder_id)
+            discovered = long_provider.list_videos()
+            for video in discovered:
+                self._file_routes[video.file_id] = long_provider
         except Exception as exc:
             err = f"Failed to list Google Drive folder: {describe_error(exc)}"
             report.errors.append(err)
@@ -894,27 +920,52 @@ class PipelineOrchestrator:
             emit_annotation("error", "Drive discovery failed", err)
             return report
 
-        report.discovered_count = len(discovered)
-        part_groups, standalone_discovered = group_video_parts(discovered)
+        # Shorts folder (separate from the long folder when configured).
+        shorts_videos: list[DriveVideo] = []
+        if self.config.shorts_folder_id and self.config.shorts_folder_id != self.config.drive_folder_id:
+            try:
+                shorts_provider = self._drive_for_folder(self.config.shorts_folder_id)
+                shorts_videos = shorts_provider.list_videos()
+                for video in shorts_videos:
+                    self._file_routes[video.file_id] = shorts_provider
+                print(f"[discover] Shorts folder: {len(shorts_videos)} video(s).")
+            except Exception as exc:  # noqa: BLE001
+                warn = f"Shorts folder could not be listed: {describe_error(exc)}"
+                print(f"[discover] {warn}")
+                report.warnings.append(warn)
+
+        report.discovered_count = len(discovered) + len(shorts_videos)
+        part_groups, standalone_long = group_video_parts(discovered)
+        standalone_discovered = standalone_long + shorts_videos
         drive_by_id: dict[str, DriveVideo] = {v.file_id: v for v in standalone_discovered}
-        print(f"[discover] Found {len(discovered)} video file(s) in Drive folder.")
+        print(
+            f"[discover] Found {len(discovered)} long-folder file(s) "
+            f"and {len(shorts_videos)} shorts file(s)."
+        )
         if part_groups:
             print(
                 f"[discover] {len(part_groups)} part-based video(s): "
                 + ", ".join(f"'{g.base_name}' x{len(g.parts)}" for g in part_groups)
             )
 
-        # Optional description packs: plain-text files shipped next to their
-        # videos ("My Video.txt" beside "My Video.mp4"). Best-effort — listing
-        # them must never stop the pipeline.
+        # Description packs: '<Name>.txt' beside the video. Long videos use the
+        # SEO folder, shorts keep their pack inside the shorts folder. Best-effort.
         description_packs: dict[str, str] = {}
+        pack_folders = [
+            self.config.drive_folder_id,
+            self.config.seo_folder_id,
+            self.config.shorts_folder_id,
+        ]
         try:
             from yt_pipeline.description_packs import sidecar_stem
 
-            for text_file in self.drive.list_text_files():
-                stem = sidecar_stem(text_file.name)
-                if stem:
-                    description_packs[stem] = text_file.file_id
+            for folder_id in dict.fromkeys(f for f in pack_folders if f):
+                provider = self._drive_for_folder(folder_id)
+                for text_file in provider.list_text_files():
+                    stem = sidecar_stem(text_file.name)
+                    if stem:
+                        description_packs[stem] = text_file.file_id
+                        self._file_routes.setdefault(text_file.file_id, provider)
             if description_packs:
                 print(f"[packs] Found {len(description_packs)} description pack(s) in Drive.")
         except Exception as exc:  # noqa: BLE001
@@ -922,15 +973,19 @@ class PipelineOrchestrator:
             print(f"[packs] {warn}")
             report.warnings.append(warn)
 
-        # Optional thumbnail images: '<BaseName>.jpg' beside '<BaseName>.mp4'.
+        # Thumbnail images: '<Name>.jpg' from the thumbnails folder (or the long folder).
         thumbnail_images: dict[str, str] = {}
         try:
             from yt_pipeline.description_packs import image_stem
 
-            for image_file in self.drive.list_image_files():
+            thumb_provider = self._drive_for_folder(
+                self.config.thumbnails_folder_id or self.config.drive_folder_id
+            )
+            for image_file in thumb_provider.list_image_files():
                 stem = image_stem(image_file.name)
                 if stem:
                     thumbnail_images[stem] = image_file.file_id
+                    self._file_routes.setdefault(image_file.file_id, thumb_provider)
             if thumbnail_images:
                 print(f"[images] Found {len(thumbnail_images)} thumbnail image(s) in Drive.")
         except Exception as exc:  # noqa: BLE001
@@ -977,7 +1032,7 @@ class PipelineOrchestrator:
                     stats=self.cleanup_stats,
                 ) as workspace:
                     local_video = workspace / (Path(video.name).name or f"{video.file_id}.mp4")
-                    self.drive.download_video(video, local_video)
+                    self._download(video, local_video)
 
                     # Step 1A: Zero-API-cost technical A/V quality gate
                     tech = inspect_video_quality(
@@ -1083,7 +1138,7 @@ class PipelineOrchestrator:
                     if pack_file_id:
                         try:
                             pack_local = workspace / "description_pack.txt"
-                            self.drive.download_video(
+                            self._download(
                                 DriveVideo(file_id=pack_file_id, name="description_pack.txt"),
                                 pack_local,
                             )
@@ -1364,7 +1419,7 @@ class PipelineOrchestrator:
                     stats=self.cleanup_stats,
                 ) as upload_ws:
                     upload_path = upload_ws / (Path(cand.filename).name or f"{cand.drive_file_id}.mp4")
-                    self.drive.download_video(drive_video, upload_path)
+                    self._download(drive_video, upload_path)
 
                     yt_id = self.uploader.upload(
                         video_path=upload_path,
@@ -1385,7 +1440,7 @@ class PipelineOrchestrator:
                         try:
                             if thumb_image_id:
                                 thumb_local = upload_ws / "thumbnail.jpg"
-                                self.drive.download_video(
+                                self._download(
                                     DriveVideo(file_id=thumb_image_id, name="thumbnail.jpg"),
                                     thumb_local,
                                 )
