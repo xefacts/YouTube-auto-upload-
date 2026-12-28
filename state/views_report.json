@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-27T00:27:14.569675+00:00",
+  "generated_at": "2026-12-28T00:37:44.585387+00:00",
   "rows": [
     {
       "video_id": "E_vzg7-J6Fc",
-      "title": "Why Being 'Very Good' Makes You Go Broke",
-      "status": "error",
-      "views": 0,
+      "title": "Why Being &#39;Very Good&#39; Makes You Go Broke",
+      "status": "public",
+      "views": 2,
       "likes": 0,
-      "error": "HTTP Error 429: Too Many Requests; HTTP Error 429: Too Many Requests; www.youtube-nocookie.com: no counts in page"
+      "error": ""
     },
     {
       "video_id": "Kk7tXiRKqOM",
       "title": "Where the World's Biggest Apps Were Actually Made",
-      "status": "error",
-      "views": 0,
-      "likes": 0,
-      "error": "HTTP Error 429: Too Many Requests; HTTP Error 429: Too Many Requests; www.youtube-nocookie.com: no counts in page"
+      "status": "public",
+      "views": 128,
+      "likes": 4,
+      "error": ""
     },
     {
       "video_id": "I6b3YkHByx8",
@@ -23,7 +23,7 @@
       "status": "error",
       "views": 0,
       "likes": 0,
-      "error": "HTTP Error 429: Too Many Requests; HTTP Error 429: Too Many Requests; www.youtube-nocookie.com: no counts in page"
+      "error": "www.youtube.com: no counts in page; m.youtube.com: no counts in page; www.youtube-nocookie.com: no counts in page"
     },
     {
       "video_id": "URPDxFzKsU0",
@@ -31,23 +31,23 @@
       "status": "error",
       "views": 0,
       "likes": 0,
-      "error": "HTTP Error 429: Too Many Requests; HTTP Error 429: Too Many Requests; www.youtube-nocookie.com: no counts in page"
+      "error": "www.youtube.com: no counts in page; m.youtube.com: no counts in page; www.youtube-nocookie.com: no counts in page"
     },
     {
       "video_id": "aTpX1J3t1PI",
       "title": "Where Iconic Sneaker Brands Actually Come From",
-      "status": "error",
-      "views": 0,
-      "likes": 0,
-      "error": "HTTP Error 429: Too Many Requests; HTTP Error 429: Too Many Requests; www.youtube-nocookie.com: no counts in page"
+      "status": "public",
+      "views": 952,
+      "likes": 2,
+      "error": ""
     },
     {
       "video_id": "uDvIdjleyIc",
       "title": "Iconic Motorcycle Brands by Country of Origin | Global Superbikes Map",
-      "status": "error",
-      "views": 0,
+      "status": "public",
+      "views": 6,
       "likes": 0,
-      "error": "HTTP Error 429: Too Many Requests; HTTP Error 429: Too Many Requests; www.youtube-nocookie.com: no counts in page"
+      "error": ""
     }
   ]
 }
