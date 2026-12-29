@@ -396,3 +396,13 @@ def test_load_channels_reads_four_folder_roles_and_legacy_drive_folder_alias():
     born, legacy = channels
     assert (born.drive_folder_id, born.shorts_folder_id, born.thumbnails_folder_id, born.seo_folder_id) == ("L", "S", "T", "E")
     assert legacy.drive_folder_id == "D" and legacy.shorts_folder_id == ""
+
+
+def test_shorts_only_channel_uses_shorts_folder_as_inbox():
+    payload = compact_json(
+        {"channels": [{"id": "nobitcell1", "name": "No Bit Cell Science 1", "shorts_folder_id": "S"}]}
+    )
+    channels, problems = load_channels(env={"CHANNELS_JSON": payload})
+    assert problems == []
+    (cell,) = channels
+    assert cell.drive_folder_id == "S" and cell.shorts_folder_id == "S"

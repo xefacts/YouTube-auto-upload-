@@ -275,12 +275,17 @@ def load_channels(
             )
             continue
 
-        # Long folder: accepts the new "long_folder_id" or the legacy "drive_folder_id".
+        # Long folder: "long_folder_id" or the legacy "drive_folder_id". A
+        # shorts-only channel (no long folder) uses its shorts folder as the
+        # single inbox, so its shorts + their .txt packs are processed there.
+        shorts_folder = str(resolved.get("shorts_folder_id") or "").strip()
         drive_folder_id = str(
-            resolved.get("long_folder_id") or resolved.get("drive_folder_id") or ""
+            resolved.get("long_folder_id") or resolved.get("drive_folder_id") or shorts_folder or ""
         ).strip()
         if not drive_folder_id:
-            problems.append(f"Channel '{channel_id}' has no long_folder_id; skipped.")
+            problems.append(
+                f"Channel '{channel_id}' has no long_folder_id or shorts_folder_id; skipped."
+            )
             continue
 
         seen_ids.add(channel_id)

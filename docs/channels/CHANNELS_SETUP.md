@@ -1,11 +1,9 @@
-# Channel setup: 2 channels × 4 Drive folders
+# Channel setup: two channels
 
-## Channels
-
-| Channel | Channel id | Secret prefix |
-|---|---|---|
-| Born by Broke (existing MapChorus channel) | `mapchorus` | `BORNBYBROKE_` |
-| No Bit Cell Science 1 | `nobitcell1` | `NOBITCELL1_` |
+| Channel | Channel id | Uploads | Secret prefix |
+|---|---|---|---|
+| Born by Broke | `mapchorus` | long videos (parts) + shorts | `BORNBYBROKE_` |
+| No Bit Cell Science 1 | `nobitcell1` | shorts only | `NOBITCELL1_` |
 
 The channel id keeps the existing ledger file (`state/published_history_mapchorus.json`).
 
@@ -21,7 +19,7 @@ The channel id keeps the existing ledger file (`state/published_history_mapchoru
 | `MAPCHORUS_DRIVE_REFRESH_TOKEN` | Drive account token (reads all folders) |
 | `GOOGLE_DRIVE_PROCESSED_FOLDER_ID` | Optional: where finished files move |
 
-**Born by Broke:**
+**Born by Broke** (long + shorts):
 
 | Secret | Folder / purpose |
 |---|---|
@@ -31,15 +29,12 @@ The channel id keeps the existing ledger file (`state/published_history_mapchoru
 | `BORNBYBROKE_THUMBNAILS_FOLDER_ID` | Thumbnails for long videos |
 | `BORNBYBROKE_SEO_FOLDER_ID` | SEO packs for long videos |
 
-**No Bit Cell Science 1:**
+**No Bit Cell Science 1** (shorts only):
 
 | Secret | Folder / purpose |
 |---|---|
 | `NOBITCELL1_YT_REFRESH_TOKEN` | YouTube token for this channel |
-| `NOBITCELL1_LONG_FOLDER_ID` | Long videos (parts) |
 | `NOBITCELL1_SHORTS_FOLDER_ID` | Shorts (+ their `.txt` SEO pack) |
-| `NOBITCELL1_THUMBNAILS_FOLDER_ID` | Thumbnails for long videos |
-| `NOBITCELL1_SEO_FOLDER_ID` | SEO packs for long videos |
 
 ## CHANNELS_JSON (secret)
 
@@ -66,10 +61,7 @@ The channel id keeps the existing ledger file (`state/published_history_mapchoru
     {
       "id": "nobitcell1",
       "name": "No Bit Cell Science 1",
-      "long_folder_id": "env:NOBITCELL1_LONG_FOLDER_ID",
       "shorts_folder_id": "env:NOBITCELL1_SHORTS_FOLDER_ID",
-      "thumbnails_folder_id": "env:NOBITCELL1_THUMBNAILS_FOLDER_ID",
-      "seo_folder_id": "env:NOBITCELL1_SEO_FOLDER_ID",
       "youtube_client_id": "env:YOUTUBE_CLIENT_ID",
       "youtube_client_secret": "env:YOUTUBE_CLIENT_SECRET",
       "youtube_refresh_token": "env:NOBITCELL1_YT_REFRESH_TOKEN",
@@ -88,8 +80,8 @@ A channel whose `env:` secret is empty is skipped, so it never uploads to anothe
 
 ## Behaviour
 
-- Long folder: parts are stitched in order into one 1920×1080 video, then uploaded.
-- Shorts folder: each `.mp4` uploads as is. Its `.txt` must be in the same folder.
-- Thumbnails folder: `<name>.jpg` becomes the custom thumbnail of the video with the same name.
-- SEO folder: `<name>.txt` is the title, tags and description of the long video with the same name.
+- Born by Broke, long folder: parts are stitched in order into one 1920×1080 video, then uploaded.
+- Shorts folders (both channels): each `.mp4` uploads as is. Its `.txt` must be in the same folder.
+- Born by Broke, thumbnails folder: `<name>.jpg` becomes the custom thumbnail of the video with the same name.
+- Born by Broke, SEO folder: `<name>.txt` is the title, tags and description of the long video with the same name.
 - Quality gate is OFF (`QUALITY_GATE_ENABLED=false`).
